@@ -26,7 +26,7 @@ Out of scope: publishing to registries, pushing to remotes, changelogs and relea
 - **Anchor**: the git tag of the unit's current version. It is the commit that change detection diffs from.
 - **Release commit**: a commit that a unit tag points to.
 - **Target**: a package name or a group name given on the command line.
-- **Seed**: a selected unit whose reason is not `dependent` (§9.4).
+- **Seed**: a unit that step 1 of §9.3 selects. Its reason is not `dependent` (§9.4).
 - **Dependent**: a selected unit that has a runtime dependency on another selected unit, and is not a seed.
 - **Preid**: the identifier of a prerelease line, for example `next` in `1.3.0-next.2`.
 - **Git top level**: the output of `git rev-parse --show-toplevel`, with symlinks resolved.
@@ -433,7 +433,7 @@ If no unit is selected, print `nothing to release` and exit 0. With `--json`, se
 
 ### 9.4 Reasons
 
-Each selected unit has exactly one reason. When several apply, the first in this list wins:
+Each selected unit has exactly one reason. A seed gets the first reason in this list that applies:
 
 1. `target`: named on the command line.
 2. `first`: version `0.0.0` with no tag.
@@ -441,6 +441,10 @@ Each selected unit has exactly one reason. When several apply, the first in this
 4. `changed`: files changed since the anchor.
 5. `all`: `--all`.
 6. `dependent`: a runtime dependency is released.
+
+A unit that only step 2 of §9.3 selects is always `dependent`, also when it is `first`, `adopted`, or changed. So with targets, every unit that is not a target is `dependent`.
+
+Example: `bump minor app`, where `cli` depends on `app` and also changed. `app` is `target` and gets `minor`. `cli` is `dependent` and gets a type from §10.5, not `minor`: the command's type describes the targets, not their dependents.
 
 ### 9.5 Applied type
 
