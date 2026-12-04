@@ -73,6 +73,24 @@ export function repo(files: Record<string, string>, opts: { tag?: string | false
 }
 
 /**
+ * Run `fn` in this process with the environment of the repository, then restore the environment.
+ * @example let result = await within(r, () => version('minor', { cwd: r.dir }));
+ */
+export async function within<T>(r: Repo, fn: () => Promise<T>): Promise<T> {
+	let saved = { ...process.env };
+	let set = (env: Record<string, string | undefined>) => {
+		for (let key of Object.keys(process.env)) if (env[key] === undefined) delete process.env[key];
+		for (let [key, value] of Object.entries(env)) if (value !== undefined) process.env[key] = value;
+	};
+	set(r.env);
+	try {
+		return await fn();
+	} finally {
+		set(saved);
+	}
+}
+
+/**
  * Run git in the repository, and return its trimmed output.
  * @example git(r, 'log', '-1', '--format=%s') //=> 'v1.1.0'
  */

@@ -2,6 +2,7 @@ import { afterEach, beforeAll, describe, expect, test } from 'bun:test';
 
 import * as bump from './index';
 import * as h from './harness';
+import * as shell from './shell';
 
 beforeAll(h.build);
 afterEach(h.clean);
@@ -425,7 +426,16 @@ describe('api', () => {
 	test('the no-tag error names the cwd option in its --adopt command', async () => {
 		let r = lockstep({}, '1.4.0');
 		h.git(r, 'tag', '-d', 'v1.4.0');
-		await expect(bump.version('minor', { cwd: r.dir, all: true })).rejects.toThrow(`\n  bump minor --all --cwd ${r.dir} --adopt   →   1.5.0`);
+		let command = shell.command(['minor', '--all', '--cwd', r.dir, '--adopt']);
+		await expect(h.within(r, () => bump.version('minor', { cwd: r.dir, all: true }))).rejects.toThrow(`\n  ${command}   →   1.5.0`);
+	});
+
+	test('git sees the environment of the process at call time', async () => {
+		let r = lockstep();
+		h.commit(r, { 'packages/a/x.js': '1' });
+		let live = { ...r, env: { ...r.env, GIT_COMMITTER_NAME: 'Live Name' } };
+		let result = await h.within(live, () => bump.version('minor', { cwd: r.dir }));
+		expect(h.git(r, 'log', '-1', '--format=%cn', result.commit ?? '')).toBe('Live Name');
 	});
 
 	// Windows has no signals to send: kill() ends the process at once.
@@ -436,7 +446,7 @@ describe('api', () => {
 		h.write(r, { '.home/pid': String(process.pid) });
 		h.hook(r, 'pre-commit', 'kill -TERM "$(cat .home/pid)"');
 
-		let error = await bump.version('minor', { cwd: r.dir }).catch(err => err);
+		let error = await h.within(r, () => bump.version('minor', { cwd: r.dir })).catch(err => err);
 		expect(error).toBeInstanceOf(bump.Interrupt);
 		expect(error).toMatchObject({ signal: 'SIGTERM', message: 'Stopped by SIGTERM\nThe release was undone: no files, commits, or tags changed.' });
 		expect(h.git(r, 'rev-parse', 'HEAD')).toBe(head);

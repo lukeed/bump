@@ -19,6 +19,7 @@ export async function raw(cwd: string, args: string[], input?: string): Promise<
 	try {
 		var proc = Bun.spawn(['git', ...args], {
 			cwd,
+			env: process.env,
 			stdin: input === undefined ? 'ignore' : new Blob([input]),
 			stdout: 'pipe',
 			stderr: 'pipe',

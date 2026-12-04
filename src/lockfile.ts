@@ -20,7 +20,7 @@ const MANAGERS: [file: string, binary: string, args: string[]][] = [
 
 async function exec(cwd: string, binary: string, args: string[]): Promise<{ code: number; stdout: string; stderr: string }> {
 	try {
-		var proc = Bun.spawn([binary, ...args], { cwd, stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' });
+		var proc = Bun.spawn([binary, ...args], { cwd, env: process.env, stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' });
 	} catch {
 		return { code: 127, stdout: '', stderr: '' };
 	}
