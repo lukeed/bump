@@ -123,12 +123,12 @@ A dry run does not stop. It prints the list as a warning, then the release. See 
 
 ```console
 $ bump patch
-FAIL A merge is in progress; finish it first
+FAIL A bisect is in progress; finish it first
 ```
 
-**Cause:** a merge, rebase, cherry-pick, revert, or bisect is in progress. The message names it.
+**Cause:** a merge, rebase, cherry-pick, revert, or bisect is in progress. The message names it. A merge with conflicts, or with changes that are not committed, gives the [dirty tree](#dirty-tree) error first.
 
-**Fix:** finish it or abort it, for example with `git merge --continue` or `git merge --abort`.
+**Fix:** finish it or abort it, for example with `git bisect reset`, `git merge --continue`, or `git merge --abort`.
 
 ## Untracked files
 
@@ -298,7 +298,7 @@ These errors come from the manifests:
 | `Invalid version "1.2" in "<file>"` | A version is not a full semver version. |
 | `Two packages are named "@acme/ui": "<file>" and "<file>"` | Two manifests have the same name. |
 
-A manifest without a name is not an error. bump skips it with a warning:
+A manifest without a name is not an error. bump skips it with a warning. Here `packages/core/package.json` has no `name`, and the only other package, `@acme/docs`, has no version:
 
 ```console
 $ bump patch --dryrun

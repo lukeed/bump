@@ -80,7 +80,7 @@ resolver = "2"
 
 [workspace.package]
 version = "0.3.0"
-edition = "2021"
+edition = "2024"
 
 [workspace.dependencies]
 acme-core = { path = "crates/core", version = "0.3.0" }
@@ -192,7 +192,7 @@ One repository can hold npm packages and crates. One folder can hold both, such 
 [package]
 name = "acme-fast"
 version = "1.2.0"
-edition = "2021"
+edition = "2024"
 
 [lib]
 crate-type = ["cdylib"]

@@ -89,7 +89,7 @@ bump releases each target, changed or not, and each unit that depends on a targe
 
 ```console
 $ bump -v --foo
-bump, v1.0.0-rc.0
+bump, v1.0.0
 ```
 
 An unknown option, an option without its value, and a value for an option that takes none are errors:
@@ -112,9 +112,8 @@ These combinations are errors:
 | `--all` with targets | `Cannot combine --all with targets` |
 | `--preid` with `major`, `minor`, `patch`, or an exact version | `Cannot use --preid with "patch"` |
 | Targets in lockstep mode | `Targets need "independent": true in bump.json` |
-| A preid that does not start with a letter | `Invalid --preid value: "1rc"` |
 
-A preid starts with a letter, and has only letters, digits, and `-`.
+A preid must match `^[A-Za-z][0-9A-Za-z-]*$`: a letter, then only letters, digits, and `-`. Else bump stops with `Invalid --preid value: "1rc"`.
 
 ## Output
 

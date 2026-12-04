@@ -7,7 +7,7 @@ order: 4
 
 A prerelease is a version such as `1.3.0-next.0`. A **prerelease line** is a run of prereleases of one version with one preid: `1.3.0-next.0`, `1.3.0-next.1`, and so on. The **preid** is the name of the line, here `next`.
 
-bump makes prereleases of one form only: `<version>-<preid>.<number>`.
+The `pre*` types make prereleases of one form only: `<version>-<preid>.<number>`. An [exact version](#exact-versions) can be any valid prerelease, such as `1.3.0-0`.
 
 The examples on this page release one package, `app`, at `1.2.0`, with the tag `v1.2.0`. Each release follows a new commit.
 

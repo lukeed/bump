@@ -9,7 +9,7 @@ bump runs in CI as it runs on your machine. It needs three things there: the ful
 
 ## Full clone
 
-bump finds changes with the git history and the tags. A shallow clone has neither, so bump stops:
+bump finds changes with the git history and the tags. A shallow clone lacks most of the history and tags. bump stops because the clone is shallow:
 
 ```console
 $ bump patch
@@ -102,7 +102,7 @@ When there is nothing to release, bump exits with `0`, and the push has nothing 
 GitHub does not start other workflows for a push that uses the default `GITHUB_TOKEN`. So a workflow that runs on tag pushes, such as a publish workflow, does not start after this push. Publish in the same job after the push, or push with a token that is not `GITHUB_TOKEN`.
 </bongo:note>
 
-If a rule protects your branch from direct pushes, the push fails. Then let the GitHub Actions app bypass the rule, or push with a token that the rule allows.
+If a rule protects your branch from direct pushes, the push fails. Then push with a GitHub App token or a deploy key that the rule lets bypass.
 
 ## Lockfiles in CI
 
