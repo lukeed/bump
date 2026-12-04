@@ -37,6 +37,16 @@ jobs:
       - run: bun run build
       - run: bun run test
 
+      - name: (www) build
+        if: runner.os == 'Linux'
+        run: bun run --cwd www build
+      - name: (www) types
+        if: runner.os == 'Linux'
+        run: bun run --cwd www types
+      - name: (www) lint
+        if: runner.os == 'Linux'
+        run: bun run --cwd www lint --format ci
+
   # https://docs.npmjs.com/trusted-publishers
   publish:
     name: Publish to npm
