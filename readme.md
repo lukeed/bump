@@ -93,7 +93,7 @@ Returns: `Promise<Result>`
 
 The `input` is a type or an exact version, same as the CLI.
 
-The `options` take every config key (except `$schema`), plus `cwd`, `targets`, `all`, `adopt`, `dryrun`, and `log`. An inline key wins over the config file. Without `log`, nothing is printed.
+The `options` take every config key except `$schema` and `preid`, plus `cwd`, `targets`, `all`, `preid`, `adopt`, `dryrun`, `log`, and `color`. An inline key wins over the config file. Here `preid` is the `--preid` flag, not the config default. Without `log`, nothing is printed.
 
 If a `SIGINT` or `SIGTERM` stops a release, the release is undone and `version()` throws an `Interrupt` error with its `signal`.
 
