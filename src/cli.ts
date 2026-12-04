@@ -5,6 +5,7 @@ import pkg from '../package.json' with { type: 'json' };
 
 import * as bump from './index';
 import * as paint from './paint';
+import * as shell from './shell';
 
 const HELP = `
   Usage
@@ -116,5 +117,5 @@ try {
 	else if (quiet && result.commit) process.stdout.write(result.units.map(unit => unit.tag).join('\n') + '\n');
 } catch (err) {
 	let signal = err instanceof bump.Interrupt ? err.signal : undefined;
-	fail(err instanceof Error ? err.message : String(err), signal === 'SIGINT' ? 130 : signal === 'SIGTERM' ? 143 : 1);
+	fail(shell.adopt(err instanceof Error ? err.message : String(err), argv), signal === 'SIGINT' ? 130 : signal === 'SIGTERM' ? 143 : 1);
 }

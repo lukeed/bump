@@ -12,6 +12,7 @@ import * as paint from './paint';
 import * as plan from './plan';
 import * as release from './release';
 import * as semver from './semver';
+import * as shell from './shell';
 import * as units from './units';
 
 import type { Kind, Options, Result, Type } from '..';
@@ -121,9 +122,17 @@ export async function version(input: Type | string, options: Options = {}): Prom
 		];
 		try {
 			let preview = plan.plan({ ...request, adopt: true });
-			let args = [raw, ...targets, ...options.all ? ['--all'] : [], ...options.preid ? ['--preid', options.preid] : [], ...options.dryrun ? ['--dryrun'] : [], '--adopt'];
+			let args = [
+				raw,
+				...targets,
+				...options.all ? ['--all'] : [],
+				...options.preid ? ['--preid', options.preid] : [],
+				...options.dryrun ? ['--dryrun'] : [],
+				...options.cwd !== undefined ? ['--cwd', options.cwd] : [],
+				'--adopt',
+			];
 			let summary = preview.map(pick => pick.unit.name ? `${pick.unit.name} ${pick.to}` : pick.to).join(', ');
-			lines.push('', `To use the manifest ${missing.length === 1 ? 'version' : 'versions'} as the base, run again with --adopt:`, `  bump ${args.join(' ')}   →   ${summary}`);
+			lines.push('', `To use the manifest ${missing.length === 1 ? 'version' : 'versions'} as the base, run again with --adopt:`, `  ${shell.command(args)}   →   ${summary}`);
 		} catch {}
 		throw new Error(lines.join('\n'));
 	}

@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, test } from 'bun:test';
 
+import * as bump from './index';
 import * as h from './harness';
 
 beforeAll(h.build);
@@ -407,5 +408,13 @@ describe('ownership and formats', () => {
 		let sha = () => h.git(r, 'rev-parse', '--short', 'HEAD');
 		let run = h.bump(r, 'patch');
 		expect(run.stdout).toBe(`BUMP 1.0.0 → 1.0.1  (changed)\nDONE Committed ${sha()} v1.0.1\n     Tagged v1.0.1\n`);
+	});
+});
+
+describe('api', () => {
+	test('the no-tag error names the cwd option in its --adopt command', async () => {
+		let r = lockstep({}, '1.4.0');
+		h.git(r, 'tag', '-d', 'v1.4.0');
+		await expect(bump.version('minor', { cwd: r.dir, all: true })).rejects.toThrow(`\n  bump minor --all --cwd ${r.dir} --adopt   →   1.5.0`);
 	});
 });

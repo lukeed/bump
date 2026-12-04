@@ -1,3 +1,5 @@
+import { symlinkSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test } from 'bun:test';
 
 import * as h from './harness';
@@ -84,6 +86,9 @@ describe('independent', () => {
 			'│      bump minor --adopt   →   app 3.5.0, api 1.2.0',
 			'',
 		].join('\n'));
+		let spaced = join(r.dir, '.home', 'my repo');
+		symlinkSync(r.dir, spaced, 'junction');
+		expect(h.bump(r, 'minor', '-C', spaced, '-q', '--json').stderr).toEndWith(`│      bump minor -C '${spaced}' -q --json --adopt   →   app 3.5.0, api 1.2.0\n`);
 		expect(h.bump(r, 'minor', '--adopt').code).toBe(0);
 		expect(versions(r, 'app', 'api')).toEqual(['3.5.0', '1.2.0']);
 	});
