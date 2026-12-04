@@ -250,8 +250,7 @@ describe('git', () => {
 		h.tag(r, 'b@1.0.0');
 		h.commit(r, { 'packages/a/x.js': '1', 'packages/b/x.js': '1' });
 		let head = h.git(r, 'rev-parse', 'HEAD');
-		h.write(r, { '.git/hooks/reference-transaction': '#!/bin/sh\n[ "$1" = prepared ] && grep -q "refs/tags/b@" && exit 1\nexit 0\n' });
-		Bun.spawnSync(['chmod', '+x', `${r.dir}/.git/hooks/reference-transaction`]);
+		h.hook(r, 'reference-transaction', '[ "$1" = prepared ] && grep -q "refs/tags/b@" && exit 1\nexit 0');
 		let run = h.bump(r, 'minor');
 		expect(run.code).toBe(1);
 		expect(h.git(r, 'rev-parse', 'HEAD')).toBe(head);
@@ -262,8 +261,7 @@ describe('git', () => {
 	test('a post-commit hook that moves HEAD does not move the tags', () => {
 		let r = lockstep();
 		h.commit(r, { 'packages/a/x.js': '1' });
-		h.write(r, { '.git/hooks/post-commit': '#!/bin/sh\n[ -f .home/done ] && exit 0\ntouch .home/done\ngit commit --quiet --no-gpg-sign --allow-empty -m extra\n' });
-		Bun.spawnSync(['chmod', '+x', `${r.dir}/.git/hooks/post-commit`]);
+		h.hook(r, 'post-commit', '[ -f .home/done ] && exit 0\ntouch .home/done\ngit commit --quiet --no-gpg-sign --allow-empty -m extra');
 		expect(h.bump(r, 'minor').code).toBe(0);
 		expect(h.git(r, 'log', '-1', '--format=%s', 'v1.1.0')).toBe('v1.1.0');
 	});
@@ -271,8 +269,7 @@ describe('git', () => {
 	test('a failing pre-commit hook undoes the files', () => {
 		let r = lockstep();
 		h.commit(r, { 'packages/a/x.js': '1' });
-		h.write(r, { '.git/hooks/pre-commit': '#!/bin/sh\necho nope >&2\nexit 1\n' });
-		Bun.spawnSync(['chmod', '+x', `${r.dir}/.git/hooks/pre-commit`]);
+		h.hook(r, 'pre-commit', 'echo nope >&2\nexit 1');
 		let run = h.bump(r, 'minor');
 		expect(run.code).toBe(1);
 		expect(run.stderr).toContain('nope');

@@ -100,6 +100,15 @@ export function write(r: Repo, files: Record<string, string>): void {
 }
 
 /**
+ * Install `script` as the git hook `name`.
+ * @example hook(r, 'pre-commit', 'exit 1');
+ */
+export function hook(r: Repo, name: string, script: string): void {
+	write(r, { [`.git/hooks/${name}`]: `#!/bin/sh\n${script}\n` });
+	chmodSync(join(r.dir, '.git/hooks', name), 0o755);
+}
+
+/**
  * Write `files`, and commit all changes.
  * @example commit(r, { 'packages/a/x.js': '1' });
  */

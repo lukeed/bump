@@ -117,8 +117,7 @@ describe('lockfiles', () => {
 		require('node:fs').writeFileSync(join(r.dir, 'bun.lockb'), bytes);
 		h.commit(r, { 'packages/a/x.js': '1' });
 		h.shim(r, 'bun', "if (process.argv[2] === '--version') console.log('1.4.4');\nelse require('node:fs').writeFileSync('bun.lockb', 'changed');\n");
-		h.write(r, { '.git/hooks/pre-commit': '#!/bin/sh\nexit 1\n' });
-		chmodSync(join(r.dir, '.git/hooks/pre-commit'), 0o755);
+		h.hook(r, 'pre-commit', 'exit 1');
 
 		expect(h.bump(r, 'minor').code).toBe(1);
 		expect(require('node:fs').readFileSync(join(r.dir, 'bun.lockb')).equals(bytes)).toBe(true);

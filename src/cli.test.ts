@@ -62,8 +62,7 @@ describe('cli', () => {
 	test.skipIf(process.platform === 'win32')('SIGINT during the release undoes it, and exits 130', async () => {
 		let r = lockstep();
 		let head = h.git(r, 'rev-parse', 'HEAD');
-		h.write(r, { '.git/hooks/pre-commit': '#!/bin/sh\ntouch .home/waiting\nsleep 5\n' });
-		Bun.spawnSync(['chmod', '+x', join(r.dir, '.git/hooks/pre-commit')]);
+		h.hook(r, 'pre-commit', 'touch .home/waiting\nsleep 5');
 
 		let proc = Bun.spawn([process.execPath, join(import.meta.dirname, '..', 'bin.js'), 'minor'], { cwd: r.dir, env: r.env, stderr: 'pipe' });
 		while (!(await Bun.file(join(r.dir, '.home/waiting')).exists())) await Bun.sleep(20);
@@ -78,8 +77,7 @@ describe('cli', () => {
 
 	test.skipIf(process.platform === 'win32')('SIGTERM during the release undoes it, and exits 143', async () => {
 		let r = lockstep();
-		h.write(r, { '.git/hooks/pre-commit': '#!/bin/sh\ntouch .home/waiting\nsleep 5\n' });
-		Bun.spawnSync(['chmod', '+x', join(r.dir, '.git/hooks/pre-commit')]);
+		h.hook(r, 'pre-commit', 'touch .home/waiting\nsleep 5');
 		let proc = Bun.spawn([process.execPath, join(import.meta.dirname, '..', 'bin.js'), 'minor'], { cwd: r.dir, env: r.env, stderr: 'pipe' });
 		while (!(await Bun.file(join(r.dir, '.home/waiting')).exists())) await Bun.sleep(20);
 		proc.kill('SIGTERM');
