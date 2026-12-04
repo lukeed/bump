@@ -499,7 +499,7 @@ For the prerelease forms that §10.4 accepts, these rules match node-semver `inc
 
 ### 10.4 Prerelease format
 
-- A preid matches `[0-9A-Za-z-]+` and is not only digits.
+- A preid matches `^[A-Za-z][0-9A-Za-z-]*$`: it starts with a letter.
 - `bump` makes only prereleases of the form `X-<preid>.<n>`.
 - To continue a current prerelease:
   - `X-<id>.<n>` gives `X-<id>.<n+1>`;
@@ -520,7 +520,7 @@ First compute the new versions of all seeds. Then compute the dependents as a fi
 | stable | yes | `prepatch` | see below |
 | prerelease | either | `prerelease` | its own current preid; `--preid` does not apply to dependents |
 
-The preid of a stable, pre-triggered dependent: collect the preids of the new versions of every seed and every already-prerelease dependent that it depends on, directly or through other selected units. If there is exactly one preid, use it. Else use the command preid (§10.3).
+The preid of a stable, pre-triggered dependent: collect the preids of the new versions of every seed and every already-prerelease dependent that it depends on, directly or through other selected units. Skip each preid that does not follow §10.4. If there is exactly one preid, use it. Else use the command preid (§10.3).
 
 Examples, with trigger `app` and dependent `cli`:
 

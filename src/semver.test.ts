@@ -16,9 +16,9 @@ describe('parse', () => {
 });
 
 describe('identifier', () => {
-	test('allows letters, digits, and hyphens, but not only digits', () => {
-		expect(['next', 'rc', 'beta-2', 'a1'].map(semver.identifier)).toEqual([true, true, true, true]);
-		expect(['1', '', 'rc.1', 'r c'].map(semver.identifier)).toEqual([false, false, false, false]);
+	test('starts with a letter, then allows letters, digits, and hyphens', () => {
+		expect(['next', 'rc', 'beta-2', 'a1', 'A-'].map(semver.identifier)).toEqual([true, true, true, true, true]);
+		expect(['1', '', 'rc.1', 'r c', '1rc', '-rc'].map(semver.identifier)).toEqual([false, false, false, false, false, false]);
 	});
 });
 
@@ -68,7 +68,7 @@ describe('inc', () => {
 	});
 
 	test('refuses to continue other prerelease forms', () => {
-		for (let input of ['1.3.0-0', '1.3.0-a.b.c', '1.3.0-a.b']) {
+		for (let input of ['1.3.0-0', '1.3.0-a.b.c', '1.3.0-a.b', '1.3.0-1a.0', '1.3.0--a.0']) {
 			expect(() => semver.inc(input, 'prerelease')).toThrow(`Cannot continue the "${input}" prerelease; use an exact version`);
 		}
 		expect(semver.inc('1.3.0-0', 'prerelease', 'rc')).toBe('1.3.0-rc.0');

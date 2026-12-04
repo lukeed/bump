@@ -80,6 +80,7 @@ describe('load', () => {
 			[{ independent: true, groups: { g: [] } }, '"groups.g" must be a non-empty array of package names'],
 			[{ groups: { g: ['a'] } }, '"groups" needs "independent": true'],
 			[{ preid: '1' }, 'Invalid "preid" value: "1"'],
+			[{ preid: '1rc' }, 'Invalid "preid" value: "1rc"'],
 			[{ tag: '' }, '"tag" must be a non-empty string'],
 			[{ tag: 'v{name}{version}' }, 'Unknown "{name}" placeholder in "tag"'],
 			[{ tag: 'release' }, 'Missing "{version}" placeholder in "tag"'],
@@ -125,6 +126,6 @@ describe('schema', () => {
 		expect(Object.keys(properties).sort()).toEqual([...config.KEYS].sort());
 		expect(additionalProperties).toBe(false);
 		expect(new RegExp(properties.preid.pattern).test('rc')).toBe(true);
-		expect(new RegExp(properties.preid.pattern).test('7')).toBe(false);
+		expect(['7', '1rc'].map(id => new RegExp(properties.preid.pattern).test(id))).toEqual([false, false]);
 	});
 });

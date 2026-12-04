@@ -53,10 +53,10 @@ export function preid(version: string): string | undefined {
 /**
  * Whether `id` can name a prerelease line.
  * @example identifier('rc') //=> true
- * @example identifier('1') //=> false
+ * @example identifier('1rc') //=> false
  */
 export function identifier(id: string): boolean {
-	return /^[0-9A-Za-z-]+$/.test(id) && !/^\d+$/.test(id);
+	return /^[A-Za-z][0-9A-Za-z-]*$/.test(id);
 }
 
 /**
@@ -87,7 +87,7 @@ export function inc(version: string, type: Type, preid?: string, base = 'next'):
 	let core = `${major}.${minor}.${patch}`;
 	let [name, count, ...rest] = pre;
 	if (preid && preid !== name) return `${core}-${preid}.0`;
-	if (rest.length || /^\d+$/.test(name) || (count !== undefined && !/^\d+$/.test(count))) {
+	if (rest.length || !identifier(name) || (count !== undefined && !/^\d+$/.test(count))) {
 		throw new Error(`Cannot continue the "${version}" prerelease; use an exact version`);
 	}
 	return `${core}-${name}.${count === undefined ? 0 : +count + 1}`;

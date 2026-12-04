@@ -28,7 +28,7 @@ export type Config = {
 	groups?: Record<string, [string, ...string[]]>;
 	/**
 	 * The id of a new prerelease line.
-	 * @pattern ^(?![0-9]+$)[0-9A-Za-z-]+$
+	 * @pattern ^[A-Za-z][0-9A-Za-z-]*$
 	 * @default "next"
 	 */
 	preid?: string;

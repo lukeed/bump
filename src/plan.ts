@@ -128,7 +128,7 @@ export function plan(input: Input): Pick[] {
 			seen.add(dep);
 			let fixed = seeds.has(dep) ? next.get(dep) : pre(dep.version) ? dep.version : undefined;
 			let id = fixed && semver.preid(fixed);
-			if (fixed && id && pre(fixed)) ids.add(id);
+			if (id && semver.identifier(id)) ids.add(id);
 			queue.push(...[...dep.deps].filter(other => selected.has(other)));
 		}
 		let id = ids.size === 1 ? [...ids][0] : input.preid ?? input.base;

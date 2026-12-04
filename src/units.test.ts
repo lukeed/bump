@@ -110,6 +110,13 @@ describe('dependents of prereleases', () => {
 		expect(JSON.parse(h.read(r, 'packages/cli/package.json')).dependencies).toEqual({ app: '^2.0.0-rc.0' });
 	});
 
+	test('a stable dependent ignores a trigger preid that does not start with a letter', () => {
+		let r = independent({ app: ['1.2.0'], cli: ['0.4.1', { dependencies: { app: '^1.2.0' } }] }, { preid: 'alpha' });
+		for (let exact of ['2.0.0-1', '2.0.0-0.5', '2.0.0-1a.0']) {
+			expect(h.bump(r, exact, 'app', '--dryrun', '--json').stdout).toContain('"to": "0.4.2-alpha.0"');
+		}
+	});
+
 	test('a prerelease dependent continues its own preid', () => {
 		let r = independent({ app: ['1.3.0-next.0'], cli: ['0.4.2-beta.0', { dependencies: { app: '1.3.0-next.0' } }] });
 		h.commit(r, { 'packages/app/x.js': '1' });
