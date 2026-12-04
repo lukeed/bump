@@ -3,6 +3,7 @@
   "version": "1.0.0-rc.0",
   "license": "MIT",
   "repository": "lukeed/bump",
+  "homepage": "https://bump.lukeed.com",
   "workspaces": [
     "www"
   ],

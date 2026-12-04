@@ -14,6 +14,13 @@
 
 <div align="center">Version, commit, and tag the packages that changed.</div>
 
+<div align="center">
+  <a href="https://bump.lukeed.com">Docs</a> ·
+  <a href="https://bump.lukeed.com/quick-start/">Quick start</a> ·
+  <a href="https://bump.lukeed.com/config/">Config</a> ·
+  <a href="https://bump.lukeed.com/cli/">CLI</a>
+</div>
+
 <br />
 
 `bump` looks at what changed since your last release, bumps those packages (and the ones that depend on them), then makes **one** commit with a tag per release. Publishing and pushing are up to you.
