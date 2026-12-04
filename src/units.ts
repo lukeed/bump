@@ -24,11 +24,11 @@ export function label(unit: Unit): string {
 }
 
 /**
- * The tag of `unit` at `version`.
- * @example tag(config, unit, '1.2.0') //=> 'app@1.2.0'
+ * The tag of `unit` at `version`, without build metadata.
+ * @example tag(config, unit, '1.2.0+b1') //=> 'app@1.2.0'
  */
 export function tag(config: Config, unit: Unit, version: string): string {
-	return config.tag.replaceAll('{name}', () => unit.name ?? '').replaceAll('{version}', () => version);
+	return config.tag.replaceAll('{name}', () => unit.name ?? '').replaceAll('{version}', () => semver.strip(version));
 }
 
 /**

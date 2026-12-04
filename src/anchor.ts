@@ -24,7 +24,7 @@ export async function resolve(config: Config, scope: Unit[]): Promise<Map<Unit, 
 	let states = new Map<Unit, State>();
 
 	for (let unit of scope) {
-		let current = unit.version;
+		let current = semver.strip(unit.version);
 		for (let name of reachable) {
 			let found = unit.pattern.exec(name)?.[1];
 			if (found && semver.compare(found, current) > 0) throw new Error(`"${name}" is released, but the manifest says ${current}`);

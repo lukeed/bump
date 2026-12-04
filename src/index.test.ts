@@ -148,6 +148,22 @@ describe('anchors', () => {
 		expect(h.version(r, 'packages/a')).toBe('1.0.1');
 	});
 
+	test('drops build metadata of the manifest to find the anchor', () => {
+		let r = lockstep({}, '1.2.0+b1');
+		h.git(r, 'tag', '-d', 'v1.2.0+b1');
+		h.tag(r, 'v1.2.0');
+		h.commit(r, { 'packages/a/x.js': '1' });
+		expect(h.bump(r, 'patch').stdout).toStartWith('BUMP 1.2.0+b1 → 1.2.1  (changed)\n');
+
+		let first = lockstep({}, '0.0.0+b1');
+		h.git(first, 'tag', '-d', 'v0.0.0+b1');
+		expect(h.bump(first, 'minor').stdout).toStartWith('BUMP 0.0.0+b1 → 0.1.0  (first)\n');
+
+		let missing = lockstep({}, '1.4.0+b1');
+		h.git(missing, 'tag', '-d', 'v1.4.0+b1');
+		expect(h.bump(missing, 'minor').stderr).toContain('│      git tag -a v1.4.0 -m v1.4.0 <commit>\n');
+	});
+
 	test('refuses a shallow clone', () => {
 		let r = lockstep();
 		h.commit(r, { 'packages/a/x.js': '1' });

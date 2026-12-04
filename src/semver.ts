@@ -35,6 +35,14 @@ export function parse(input: string): Version | undefined {
 }
 
 /**
+ * The `version` without its build metadata.
+ * @example strip('1.2.0+b1') //=> '1.2.0'
+ */
+export function strip(version: string): string {
+	return version.replace(/\+.*$/, '');
+}
+
+/**
  * Order two valid versions by semver precedence.
  * @example compare('1.3.0-next.2', '1.3.0') //=> -1
  */

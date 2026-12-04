@@ -15,6 +15,12 @@ describe('parse', () => {
 	});
 });
 
+describe('strip', () => {
+	test('drops build metadata only', () => {
+		expect(['1.2.0+b1', '1.2.0-rc.0+b.1', '1.2.0'].map(semver.strip)).toEqual(['1.2.0', '1.2.0-rc.0', '1.2.0']);
+	});
+});
+
 describe('identifier', () => {
 	test('starts with a letter, then allows letters, digits, and hyphens', () => {
 		expect(['next', 'rc', 'beta-2', 'a1', 'A-'].map(semver.identifier)).toEqual([true, true, true, true, true]);
