@@ -75,8 +75,9 @@ describe('independent', () => {
 		let run = h.bump(r, 'minor');
 		expect(run.stderr).toBe([
 			'FAIL No tag found for 2 units whose manifests are past 0.0.0',
-			'│    app   manifest 3.4.0   expected tag app@3.4.0',
-			'│    api   manifest 1.1.0   expected tag api@1.1.0',
+			'│',
+			'│      app   manifest 3.4.0   expected tag app@3.4.0',
+			'│      api   manifest 1.1.0   expected tag api@1.1.0',
 			'│',
 			'│    To continue from the last release, tag the commit that released it:',
 			'│      git tag -a app@3.4.0 -m app@3.4.0 <commit>',

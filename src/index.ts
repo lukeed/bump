@@ -112,7 +112,8 @@ export async function version(input: Type | string, options: Options = {}): Prom
 		let width = Math.max(...missing.map(unit => units.label(unit).length));
 		let lines = [
 			missing.length === 1 ? 'No tag found for 1 unit whose manifest is past 0.0.0' : `No tag found for ${missing.length} units whose manifests are past 0.0.0`,
-			...missing.map(unit => `${units.label(unit).padEnd(width)}   manifest ${unit.version}   expected tag ${units.tag(conf, unit, unit.version)}`),
+			'',
+			...missing.map(unit => `  ${units.label(unit).padEnd(width)}   manifest ${unit.version}   expected tag ${units.tag(conf, unit, unit.version)}`),
 			'',
 			'To continue from the last release, tag the commit that released it:',
 			...missing.map(unit => {

@@ -107,7 +107,8 @@ describe('anchors', () => {
 		expect(run.code).toBe(1);
 		expect(run.stderr).toBe([
 			'FAIL No tag found for 1 unit whose manifest is past 0.0.0',
-			'│    (lockstep)   manifest 1.4.0   expected tag v1.4.0',
+			'│',
+			'│      (lockstep)   manifest 1.4.0   expected tag v1.4.0',
 			'│',
 			'│    To continue from the last release, tag the commit that released it:',
 			'│      git tag -a v1.4.0 -m v1.4.0 <commit>',

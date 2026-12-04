@@ -362,7 +362,7 @@ Example for unit `app`:
 Collect **all** units in scope that match rule 5, then print one error:
 
 ```
-error: no tag found for 2 units whose manifests are past 0.0.0
+No tag found for 2 units whose manifests are past 0.0.0
 
   app   manifest 3.4.0   expected tag app@3.4.0
   api   manifest 1.1.0   expected tag api@1.1.0
@@ -376,7 +376,7 @@ To use the manifest versions as the base, run again with --adopt:
 ```
 
 - The first column is the unit name. The lockstep unit uses `(lockstep)`.
-- The last line repeats the original arguments with `--adopt` added. It lists every unit that this command would release with `--adopt`, dependents too, in unit order, with their new versions.
+- The last line repeats the original arguments with `--adopt` added, quoted for a shell. From the JS API, the arguments come from the options. It lists every unit that this command would release with `--adopt`, dependents too, in unit order, with their new versions.
 
 ### 8.4 Scope
 
