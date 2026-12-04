@@ -57,7 +57,7 @@ export function dirs(root: string, include: string[], exclude: string[] = []): s
 			if (parts.some(part => part === 'node_modules' || part.startsWith('.'))) continue;
 			if (parts.some((_, index) => excluded.some(glob => glob.match(parts.slice(0, index + 1).join('/'))))) continue;
 			let dir = join(root, rel);
-			if (statSync(dir).isDirectory()) found.add(parts.join('/'));
+			if (statSync(dir, { throwIfNoEntry: false })?.isDirectory()) found.add(parts.join('/'));
 		}
 	}
 

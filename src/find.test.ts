@@ -1,3 +1,4 @@
+import { symlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test } from 'bun:test';
 
@@ -27,6 +28,12 @@ describe('dirs', () => {
 		let rel = (dirs: string[]) => dirs.map(dir => dir.slice(r.dir.length + 1).split('\\').join('/') || '.');
 		expect(rel(find.dirs(r.dir, ['packages/*', './packages/a/', '.']))).toEqual(['.', 'packages/a', 'packages/internal-b']);
 		expect(rel(find.dirs(r.dir, ['packages/**'], ['packages/internal-*']))).toEqual(['packages/a']);
+	});
+
+	test('skips a broken symlink', () => {
+		let r = h.repo({ 'packages/a/x': '' });
+		symlinkSync(join(r.dir, 'nowhere'), join(r.dir, 'packages/broken'), 'junction');
+		expect(find.dirs(r.dir, ['packages/*']).map(dir => dir.slice(r.dir.length + 1).split('\\').join('/'))).toEqual(['packages/a']);
 	});
 });
 
