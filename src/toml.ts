@@ -1,7 +1,8 @@
 import type { Path, Span } from './edit';
 
 /**
- * Find the span of every one-line string value in a valid TOML `text`, inside its quotes.
+ * Find the span of every string value in a valid TOML `text`, inside its quotes.
+ * A multi-line span starts after the newline that TOML trims after the opening quotes.
  * Arrays of tables and array items use their index in the path.
  * @example scan('[package]\nversion = "1.0.0"') //=> [{ path: ['package', 'version'], start: 21, end: 26 }]
  */
@@ -9,7 +10,7 @@ export function scan(text: string): Span[] {
 	let spans: Span[] = [];
 	let arrays = new Map<string, number>();
 	let table: Path = [];
-	let i = 0;
+	let i = text.startsWith('\uFEFF') ? 1 : 0;
 
 	let blank = (lines: boolean) => {
 		while (i < text.length) {
@@ -69,12 +70,16 @@ export function scan(text: string): Span[] {
 		if (text.startsWith('"""', i) || text.startsWith("'''", i)) {
 			let close = text.slice(i, i + 3);
 			i += 3;
+			if (text.startsWith('\n', i)) i += 1;
+			else if (text.startsWith('\r\n', i)) i += 2;
+			let start = i;
 			while (!text.startsWith(close, i)) {
 				if (i >= text.length) throw new Error('Unterminated TOML string');
 				i += close === '"""' && text[i] === '\\' ? 2 : 1;
 			}
 			i += 3;
 			while (text[i] === close[0]) i++;
+			spans.push({ path, start, end: i - 3 });
 			return;
 		}
 

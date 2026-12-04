@@ -212,6 +212,20 @@ describe('more cargo layouts', () => {
 		expect(h.read(r, 'b/Cargo.lock')).toBe(lock(['b', '1.0.1']));
 	});
 
+	test('releases a Cargo.toml with a BOM and a multi-line version string', () => {
+		let r = h.repo({
+			'bump.json': JSON.stringify({ independent: true, packages: ['crates/*'] }),
+			'crates/a/Cargo.toml': '\uFEFF' + h.crate('a', '1.0.0'),
+			'crates/b/Cargo.toml': h.crate('b', '{ placeholder }').replace('{ placeholder }', '"""\n2.0.0"""'),
+		});
+		h.tag(r, 'a@1.0.0');
+		h.tag(r, 'b@2.0.0');
+		h.commit(r, { 'crates/a/x.rs': '', 'crates/b/x.rs': '' });
+		expect(h.bump(r, 'patch').code).toBe(0);
+		expect(h.read(r, 'crates/a/Cargo.toml')).toBe('\uFEFF' + h.crate('a', '1.0.1'));
+		expect(h.read(r, 'crates/b/Cargo.toml')).toContain('version = """\n2.0.1"""\n');
+	});
+
 	test('skips a member folder without a Cargo.toml', () => {
 		let r = h.repo({ 'Cargo.toml': '[workspace]\nmembers = ["crates/*"]\n', 'crates/a/Cargo.toml': h.crate('a', '1.0.0'), 'crates/assets/x.png': '' }, { tag: 'v1.0.0' });
 		h.commit(r, { 'crates/a/src/lib.rs': '' });

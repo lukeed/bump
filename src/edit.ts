@@ -27,8 +27,14 @@ export function edit(file: string, text: string, changes: Change[]): string {
 	let isJSON = file.endsWith('.json');
 	let parse = isJSON ? (input: string) => jsonc.parse<unknown>(input.replace(/^\uFEFF/, '')) : Bun.TOML.parse;
 
+	try {
+		var scanned = isJSON ? json.scan(jsonc.toJSON(text)) : toml.scan(text);
+	} catch (err) {
+		throw new Error(`Cannot read "${file}": ${err instanceof Error ? err.message : err}`);
+	}
+
 	let spans = new Map<string, Span>();
-	for (let span of isJSON ? json.scan(jsonc.toJSON(text)) : toml.scan(text)) spans.set(JSON.stringify(span.path), span);
+	for (let span of scanned) spans.set(JSON.stringify(span.path), span);
 
 	let found = changes.map(change => {
 		if (/["'\\\n\r]/.test(change.value)) throw new Error(`Cannot write "${change.value}" into "${file}"`);

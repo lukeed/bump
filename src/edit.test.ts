@@ -69,8 +69,15 @@ describe('toml.scan', () => {
 			['package.0.dependencies.0', 'b 1.0.0'],
 			['package.0.dependencies.1', 'c'],
 			['package.1.name', 'b'],
+			['package.1.notes', 'version = "fake"\r\n'],
+			['package.1.raw', 'x'],
 			['package.1.meta.k', 'v'],
 		]);
+	});
+
+	test('skips a BOM, and finds multi-line strings without their first newline', () => {
+		let text = '\uFEFFa = """1.0.0"""\nb = """\n2.0.0"""\nc = \'\'\'\r\n3.0.0\'\'\'\nd = """4"""""\n';
+		expect(paths(toml.scan(text), text)).toEqual([['a', '1.0.0'], ['b', '2.0.0'], ['c', '3.0.0'], ['d', '4""']]);
 	});
 });
 
@@ -100,6 +107,19 @@ describe('edit', () => {
 			{ path: ['package', 0, 'dependencies', 0], value: 'b 1.1.0' },
 		]);
 		expect(out).toBe('[[package]]\nname = "a"\nversion = "1.0.0"\ndependencies = [\n "b 1.1.0",\n]\n\n[[package]]\nname = "b"\nversion = "1.1.0"\n');
+	});
+
+	test('keeps a BOM, and edits multi-line strings in TOML', () => {
+		let text = '\uFEFF[package]\nversion = """\n1.0.0"""\n[dependencies]\nb = { version = \'\'\'1.0\'\'\' }\n';
+		let out = edit.edit('Cargo.toml', text, [
+			{ path: ['package', 'version'], value: '1.1.0' },
+			{ path: ['dependencies', 'b', 'version'], value: '1.1' },
+		]);
+		expect(out).toBe('\uFEFF[package]\nversion = """\n1.1.0"""\n[dependencies]\nb = { version = \'\'\'1.1\'\'\' }\n');
+	});
+
+	test('names the file when it cannot scan it', () => {
+		expect(() => edit.edit('a/Cargo.toml', '= 1\n', [])).toThrow('Cannot read "a/Cargo.toml": Expected a TOML key at 0');
 	});
 
 	test('throws for a missing path or an unsafe value', () => {
