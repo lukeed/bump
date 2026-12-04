@@ -86,6 +86,7 @@ export async function load(cwd: string, inline: Inline = {}): Promise<Config> {
 
 	let { independent = false, packages, groups = {}, preid = 'next' } = input;
 
+	if (input.$schema !== undefined && typeof input.$schema !== 'string') fail('"$schema" must be a string', '$schema');
 	if (typeof independent !== 'boolean') fail('"independent" must be a boolean', 'independent');
 
 	if (typeof packages === 'string') packages = [packages];

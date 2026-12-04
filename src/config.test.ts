@@ -73,6 +73,7 @@ describe('load', () => {
 			[{ single: true }, '"single" was removed: use "packages": ["."]'],
 			[{ all: true }, '"all" was removed: use --all'],
 			[{ nope: 1 }, 'Unknown "nope" key'],
+			[{ $schema: 42 }, '"$schema" must be a string'],
 			[{ independent: 'yes' }, '"independent" must be a boolean'],
 			[{ packages: [] }, '"packages" must be a string or a non-empty array of strings'],
 			[{ packages: [1] }, '"packages" must be a string or a non-empty array of strings'],
