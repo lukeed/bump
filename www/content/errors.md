@@ -5,7 +5,7 @@ group: Reference
 order: 5
 ---
 
-When bump stops, it prints a `FAIL` block on stderr and exits with `1`. Most checks run before bump writes a file, so the repository stays as it was. When a step of the release itself fails, bump undoes it. See [Undo](#undo).
+When bump stops, it prints a `FAIL` block on stderr and exits with `1`, or with `130` or `143` after a signal. Most checks run before bump writes a file, so the repository stays as it was. When a step of the release itself fails, bump undoes it. See [Undo](#undo).
 
 The errors for config keys are in [Config](/config/#validation). The errors for arguments and options are in CLI: [Type or version](/cli/#type-or-version), [Parsing rules](/cli/#parsing-rules), and [Conflicts](/cli/#conflicts).
 
@@ -208,7 +208,7 @@ FAIL Crates "acme-cli", "acme-core" share [workspace.package] version; name them
 ```console
 $ bump minor --dryrun
 BUMP acme 1.2.0 → 1.3.0  (changed)
-     acme-cli, acme-core
+     acme-core, acme-cli
 DONE Dry run; no files were written
 ```
 

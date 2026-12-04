@@ -2,7 +2,7 @@
 
 > {{{ $site.description }}}
 
-bump releases the packages of a git repository. It finds the packages that changed since their last release, bumps their versions and the versions of the packages that depend on them, then makes one commit with one annotated tag per release. It works with `package.json` and `Cargo.toml` packages. Each page below links to its Markdown copy.
+bump releases the packages of a git repository. It finds the packages that changed since their last release, bumps their versions and the versions of the packages that depend on them, then makes one commit with one annotated tag per released unit. It works with `package.json` and `Cargo.toml` packages. Each page below links to its Markdown copy.
 {{#each $utils.nav($pages, '') as group}}
 
 ## {{{ group.title }}}

@@ -115,7 +115,7 @@ FAIL Cannot use --preid with "minor"
 
 ### Other forms
 
-bump cannot continue a prerelease of another form, such as `1.3.0-0` or `1.3.0-a.b.c`:
+bump cannot continue a prerelease of another form, such as `1.3.0-0` or `1.3.0-a.b.c`. Here `app` is at `1.3.0-0`:
 
 ```console
 $ bump prerelease
@@ -126,7 +126,7 @@ Give an exact version, such as `bump 1.3.0-next.0`. Or start a new line with `bu
 
 ## Exact versions
 
-Give the version in place of the type:
+Give the version in place of the type. These examples start at `1.3.0-rc.0`, before the [graduate](#graduate) step:
 
 ```console
 $ bump 1.3.0-rc.5 --dryrun
@@ -160,7 +160,7 @@ DONE Committed f1625fc release: @acme/core@1.3.0-next.0, @acme/cli@0.4.2-next.0
      Tagged @acme/core@1.3.0-next.0, @acme/cli@0.4.2-next.0
 ```
 
-The dependent takes the preid of its dependencies. If they have different preids, it takes the [command preid](#which-preid). An exact version works the same way:
+The dependent takes the preid of its dependencies. If they have different preids, it takes the [command preid](#which-preid). An exact version works the same way. This dry run starts from the same versions as the release above, `1.2.0` and `0.4.1`:
 
 ```console
 $ bump 2.0.0-rc.0 @acme/core --dryrun

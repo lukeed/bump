@@ -5,7 +5,7 @@ group: Start
 order: 1
 ---
 
-bump releases the packages of a git repository. It finds the packages that changed since their last release and computes their next versions. It writes the new versions into the manifests. Then it makes one release commit, with one annotated tag per release.
+bump releases the packages of a git repository. It finds the packages that changed since their last release and computes their next versions. It writes the new versions into the manifests. Then it makes one release commit, with one annotated tag per released unit.
 
 It works with `package.json` and `Cargo.toml` packages, also mixed in one repository.
 
@@ -51,7 +51,7 @@ The tag of the current version, such as `v1.2.0` or `@acme/core@1.2.0`, marks th
 
 bump releases **units**, not single packages. A unit is a set of packages that always release together, with one version and one tag.
 
-- In **lockstep** mode, the default, all packages are one unit.
+- In **lockstep** mode, the default, all versioned packages are one unit.
 - In **independent** mode, each [group](/groups/) is a unit, and each versioned package outside a group is a unit.
 
 See [Lockstep and independent](/modes/).

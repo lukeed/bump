@@ -2,7 +2,7 @@ const PLAN = [
 	'BUMP @acme/core 1.2.0 → 1.3.0  (changed)',
 	'BUMP @acme/cli 0.4.1 → 0.4.2  (dependent)',
 	'EDIT @acme/cli dependencies["@acme/core"] ^1.2.0 → ^1.3.0',
-	'EDIT @acme/ui devDependencies["@acme/core"] ^1.2.0 → ^1.3.0',
+	'EDIT @acme/docs devDependencies["@acme/core"] ^1.2.0 → ^1.3.0',
 ];
 
 export default {
@@ -10,7 +10,7 @@ export default {
 	released: [
 		'$ bump minor',
 		...PLAN,
-		'DONE Committed e2f0c8f release: @acme/core@1.3.0, @acme/cli@0.4.2',
+		'DONE Committed 0394e49 release: @acme/core@1.3.0, @acme/cli@0.4.2',
 		'     Tagged @acme/core@1.3.0, @acme/cli@0.4.2',
 	].join('\n'),
 	config: [

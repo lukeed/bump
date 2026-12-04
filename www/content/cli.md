@@ -126,7 +126,7 @@ Each line of the log starts with a 4-letter label:
 | `EDIT` | stdout | A dependency range that changes. |
 | `DONE` | stdout | The result: the commit and the tags, the end of a dry run, or nothing to release. |
 | `WARN` | stderr | A warning. The release continues. |
-| `FAIL` | stderr | An error. Nothing changed. |
+| `FAIL` | stderr | An error. bump changed nothing, or undid its changes. |
 
 With `--json`, every log line goes to stderr, and stdout holds only the JSON.
 

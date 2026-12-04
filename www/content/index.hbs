@@ -38,7 +38,7 @@ summary: bump looks at what changed since your last release, bumps those package
 				<div><span class="k">package.json + Cargo.toml</span><h3>JS and Rust, in one repo</h3><p>Works with <code>package.json</code> and <code>Cargo.toml</code> packages, even mixed in one repository. <a href="/cargo/">Cargo workspaces</a></p></div>
 				<div><span class="k">lockstep | independent</span><h3>One version, or one each</h3><p>Lockstep gives every package one version. Independent gives each package, or each group, its own. <a href="/modes/">Modes</a></p></div>
 				<div><span class="k">"version": "1.3.0"</span><h3>Only the versions change</h3><p>bump edits the version strings in place. Your comments and formatting stay put.</p></div>
-				<div><span class="k">Cargo.lock · bun.lock · pnpm-lock.yaml</span><h3>Lockfiles in the same commit</h3><p>Also <code>package-lock.json</code> and <code>yarn.lock</code> (Yarn 2+), so a frozen install still passes. <a href="/lockfiles/">Lockfiles</a></p></div>
+				<div><span class="k">Cargo.lock · bun.lock · pnpm-lock.yaml</span><h3>Lockfiles in the same commit</h3><p>Also <code>bun.lockb</code>, <code>package-lock.json</code>, and <code>yarn.lock</code> (Yarn 2+), so a frozen install still passes. <a href="/lockfiles/">Lockfiles</a></p></div>
 				<div><span class="k">@acme/core → @acme/cli</span><h3>Dependents follow</h3><p>A package that depends on a released one gets a patch, and its range is rewritten to match.</p></div>
 				<div><span class="k">undo</span><h3>All or nothing</h3><p>If any step fails, bump undoes the files, the commit, and the tags. Try it first with <code>--dryrun</code>.</p></div>
 			</div>
