@@ -40,12 +40,31 @@ for (let stream of [process.stdout, process.stderr]) {
 
 let argv = process.argv.slice(2);
 
-if (argv.some(arg => arg === '-h' || arg === '--help')) {
+const OPTIONS = {
+	all: { type: 'boolean', short: 'A' },
+	preid: { type: 'string' },
+	adopt: { type: 'boolean' },
+	dryrun: { type: 'boolean', short: 'D' },
+	json: { type: 'boolean' },
+	quiet: { type: 'boolean', short: 'q' },
+	cwd: { type: 'string', short: 'C' },
+} as const;
+
+let { tokens } = parseArgs({
+	args: argv,
+	allowPositionals: true,
+	strict: false,
+	tokens: true,
+	options: { ...OPTIONS, help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' } },
+});
+let flags = tokens.filter(token => token.kind === 'option');
+
+if (flags.some(token => token.name === 'help')) {
 	process.stdout.write(HELP + '\n');
 	process.exit(0);
 }
 
-if (argv.some(arg => arg === '-v' || arg === '--version')) {
+if (flags.some(token => token.name === 'version')) {
 	process.stdout.write(`${pkg.name}, v${pkg.version}\n`);
 	process.exit(0);
 }
@@ -58,27 +77,16 @@ let fail = (message: string, code = 1): never => {
 	process.exit(code);
 };
 
+let unknown = flags.find(token => !Object.hasOwn(OPTIONS, token.name));
+if (unknown) fail(`Unknown option "${unknown.rawName}"`);
+
 let parsed = (() => {
 	try {
-		return parseArgs({
-			args: argv,
-			allowPositionals: true,
-			strict: true,
-			options: {
-				all: { type: 'boolean', short: 'A' },
-				preid: { type: 'string' },
-				adopt: { type: 'boolean' },
-				dryrun: { type: 'boolean', short: 'D' },
-				json: { type: 'boolean' },
-				quiet: { type: 'boolean', short: 'q' },
-				cwd: { type: 'string', short: 'C' },
-			},
-		});
+		return parseArgs({ args: argv, allowPositionals: true, strict: true, options: OPTIONS });
 	} catch (err) {
 		let message = err instanceof Error ? err.message : String(err);
 		let code = Reflect.get(Object(err), 'code');
 		let option = /(--[\w-]+)/.exec(message)?.[1] ?? /'(-[^']+)'/.exec(message)?.[1] ?? '';
-		if (code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') fail(`Unknown option "${/'([^']+)'/.exec(message)?.[1] ?? option}"`);
 		if (code === 'ERR_PARSE_ARGS_INVALID_OPTION_VALUE' && message.includes('does not take an argument')) fail(`Option ${option} takes no value`);
 		if (code === 'ERR_PARSE_ARGS_INVALID_OPTION_VALUE') fail(`Missing value for ${option}`);
 		return fail(message);

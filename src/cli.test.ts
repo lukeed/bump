@@ -25,6 +25,9 @@ describe('cli', () => {
 		expect(help.stdout).toStartWith('\n  Usage\n    bump <type | version> [...targets] [options]\n');
 		expect(h.bump(r, '-h').stdout).toBe(help.stdout);
 		expect(h.bump(r, '--bad', '--version')).toMatchObject({ code: 0, stdout: `bump, v${pkg.version}\n` });
+		expect(h.bump(r, 'patch', '-Dh').stdout).toBe(help.stdout);
+		expect(h.bump(r, '-qv')).toMatchObject({ code: 0, stdout: `bump, v${pkg.version}\n` });
+		expect(h.bump(r, '-Chome')).toMatchObject({ code: 1, stdout: '' });
 	});
 
 	test('refuses unknown options, missing values, and bad positionals', () => {
@@ -32,6 +35,7 @@ describe('cli', () => {
 		let cases: [string[], string][] = [
 			[['patch', '--nope'], 'Unknown option "--nope"'],
 			[['patch', '-x'], 'Unknown option "-x"'],
+			[['patch', '-Dx'], 'Unknown option "-x"'],
 			[['patch', '--preid'], 'Missing value for --preid'],
 			[['patch', '-C'], 'Missing value for --cwd'],
 			[['patch', '--all=1'], 'Option --all takes no value'],
