@@ -1,6 +1,6 @@
 ---
 title: Install
-summary: Add bump to a project, run it with bunx or a package.json script, and check the tools that it needs.
+summary: Add bump to a project with Bun or mise, run it with bunx or a package.json script, and check the tools that it needs.
 group: Start
 order: 2
 ---
@@ -13,7 +13,33 @@ bump is a dev dependency of the repository that you release.
 bun add --dev bump
 ```
 
-bump runs on [Bun](https://bun.sh) 1.4 or later. The `bump` command runs with Bun, also when npm, pnpm, or Yarn installs it, so Bun must be on your `PATH`.
+bump runs on [Bun](https://bun.sh) 1.4 or later. The `bump` command runs with Bun, also when npm, pnpm, or Yarn installs it, so Bun must be on your `PATH`. [mise](#with-mise) can install Bun for you.
+
+## With mise
+
+[mise](https://mise.jdx.dev) can pin Bun and bump for a project. In the project folder:
+
+```sh
+mise use bun@1.4 npm:bump@1
+```
+
+mise writes both tools to `mise.toml`, so each clone of the repository gets the same versions:
+
+```toml [mise.toml]
+[tools]
+bun = "1.4"
+"npm:bump" = "1"
+```
+
+In a shell where mise is active, run `bump` with no prefix:
+
+```console
+$ bump minor --dryrun
+BUMP 0.0.0 → 0.1.0  (first)
+DONE Dry run; no files were written
+```
+
+In a shell where mise is not active, such as a CI step, use `mise exec -- bump minor`.
 
 ## Run bump
 
