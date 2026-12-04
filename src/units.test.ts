@@ -72,6 +72,16 @@ describe('independent', () => {
 		]);
 	});
 
+	test('--all releases unchanged units with the all reason', () => {
+		let r = independent({ a: ['1.0.0'], b: ['2.0.0'] });
+		h.commit(r, { 'packages/a/x.js': '1' });
+		expect(h.bump(r, 'minor', '--all').stdout.split('\n').slice(0, 2)).toEqual([
+			'BUMP a 1.0.0 → 1.1.0  (changed)',
+			'BUMP b 2.0.0 → 2.1.0  (all)',
+		]);
+		expect(versions(r, 'a', 'b')).toEqual(['1.1.0', '2.1.0']);
+	});
+
 	test('targets need a known name, and a versioned package', () => {
 		let r = independent({ a: ['1.0.0'] });
 		h.commit(r, { 'packages/site/package.json': h.manifest('site', undefined) });

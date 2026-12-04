@@ -103,6 +103,12 @@ describe('cli', () => {
 		expect(stderr).toContain(`│      commit ${h.git(r, 'rev-parse', 'HEAD')}\n`);
 	}, 20_000);
 
+	test('refuses to run without git on PATH', () => {
+		let r = lockstep();
+		let bare = { ...r, env: { ...r.env, PATH: join(r.dir, '.home', 'bin') } };
+		expect(h.bump(bare, 'patch')).toEqual({ code: 1, stdout: '', stderr: 'FAIL Missing "git" binary\n' });
+	});
+
 	test('--json prints an error on stderr only', () => {
 		let r = lockstep();
 		h.git(r, 'tag', '-d', 'v1.0.0');

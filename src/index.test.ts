@@ -129,6 +129,13 @@ describe('anchors', () => {
 		expect(h.bump(r, 'patch').stderr).toBe('FAIL "v1.1.0" is released, but the manifest says 1.0.0\n');
 	});
 
+	test('refuses a first release when a release of it is reachable', () => {
+		let r = lockstep({}, '0.0.0');
+		h.git(r, 'tag', '-d', 'v0.0.0');
+		h.tag(r, 'v1.0.0');
+		expect(h.bump(r, 'patch').stderr).toBe('FAIL "v1.0.0" is released, but the manifest says 0.0.0\n');
+	});
+
 	test('refuses an anchor that is not in the history of HEAD', () => {
 		let r = lockstep();
 		h.git(r, 'tag', '-d', 'v1.0.0');
@@ -419,5 +426,22 @@ describe('api', () => {
 		let r = lockstep({}, '1.4.0');
 		h.git(r, 'tag', '-d', 'v1.4.0');
 		await expect(bump.version('minor', { cwd: r.dir, all: true })).rejects.toThrow(`\n  bump minor --all --cwd ${r.dir} --adopt   →   1.5.0`);
+	});
+
+	// Windows has no signals to send: kill() ends the process at once.
+	test.skipIf(process.platform === 'win32')('a signal during the release undoes it, and throws an Interrupt', async () => {
+		let r = lockstep();
+		h.commit(r, { 'packages/a/x.js': '1' });
+		let head = h.git(r, 'rev-parse', 'HEAD');
+		h.write(r, { '.home/pid': String(process.pid) });
+		h.hook(r, 'pre-commit', 'kill -TERM "$(cat .home/pid)"');
+
+		let error = await bump.version('minor', { cwd: r.dir }).catch(err => err);
+		expect(error).toBeInstanceOf(bump.Interrupt);
+		expect(error).toMatchObject({ signal: 'SIGTERM', message: 'Stopped by SIGTERM\nThe release was undone: no files, commits, or tags changed.' });
+		expect(h.git(r, 'rev-parse', 'HEAD')).toBe(head);
+		expect(h.git(r, 'status', '--porcelain')).toBe('');
+		expect(h.git(r, 'tag', '--list')).toBe('v1.0.0');
+		expect(process.listenerCount('SIGTERM')).toBe(0);
 	});
 });

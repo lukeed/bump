@@ -167,6 +167,32 @@ describe('cargo workspaces', () => {
 		expect(h.read(r, 'Cargo.toml')).toContain('version = "1.0.1"');
 	});
 
+	test('each cargo workspace in a repository has its own shared version', () => {
+		let root = (version: string) => `[workspace]\nmembers = ["*"]\n\n[workspace.package]\nversion = "${version}"\n`;
+		let r = h.repo({
+			'bump.json': JSON.stringify({ independent: true, packages: ['one/*', 'two/*'], groups: { one: ['a'], two: ['c'] } }),
+			'one/Cargo.toml': root('1.0.0'),
+			'one/a/Cargo.toml': h.crate('a', '{ workspace = true }'),
+			'one/b/Cargo.toml': h.crate('b', '{ workspace = true }'),
+			'two/Cargo.toml': root('2.0.0'),
+			'two/c/Cargo.toml': h.crate('c', '{ workspace = true }'),
+			'two/d/Cargo.toml': h.crate('d', '{ workspace = true }'),
+		});
+		h.tag(r, 'one@1.0.0');
+		h.tag(r, 'two@2.0.0');
+		h.commit(r, { 'one/b/src/lib.rs': '' });
+
+		let run = h.bump(r, 'minor');
+		expect(run.code).toBe(0);
+		expect(run.stdout).toStartWith('BUMP one 1.0.0 → 1.1.0  (changed)\n     a, b\nDONE ');
+		expect(h.read(r, 'one/Cargo.toml')).toBe(root('1.1.0'));
+		expect(h.read(r, 'two/Cargo.toml')).toBe(root('2.0.0'));
+
+		h.commit(r, { 'two/d/src/lib.rs': '' });
+		expect(h.bump(r, 'patch').stdout).toStartWith('BUMP two 2.0.0 → 2.0.1  (changed)\n     c, d\nDONE ');
+		expect(h.read(r, 'two/Cargo.toml')).toBe(root('2.0.1'));
+	});
+
 	test('discovers path dependencies as members, and honors exclude', () => {
 		let r = h.repo({
 			'Cargo.toml': '[workspace]\nmembers = ["app"]\nexclude = ["vendor"]\n',
