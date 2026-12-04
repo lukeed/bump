@@ -377,6 +377,7 @@ To use the manifest versions as the base, run again with --adopt:
 ```
 
 - The first column is the unit name. The lockstep unit uses `(lockstep)`.
+- Each `git tag` command quotes the tag name for a shell when it needs quotes. Before this error, each expected tag must be a valid ref name (§5.3); else stop with `Invalid tag name: "<tag>"`.
 - The last line repeats the original arguments with `--adopt` added, quoted for a shell. From the JS API, the arguments come from the options. It lists every unit that this command would release with `--adopt`, dependents too, in unit order, with their new versions.
 
 ### 8.4 Scope
