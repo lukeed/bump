@@ -51,22 +51,11 @@ bunx bump --help
 
 `git` must be on your `PATH`. If it is not, bump stops with `Missing "git" binary`.
 
-bump reads the full history and all tags. A shallow clone stops with an error. In CI, fetch all history and tags. See [CI](/ci/).
+bump reads the full history and all tags. A shallow clone stops with an error. See [Full clone](/ci/#full-clone).
 
 ### Package managers
 
-When a release edits an npm package, bump updates each npm lockfile that git tracks in the root. It runs the package manager of that lockfile, so that tool must be on your `PATH`:
-
-| Lockfile | Tool |
-| --- | --- |
-| `package-lock.json` | `npm` |
-| `bun.lock` or `bun.lockb` | `bun` |
-| `pnpm-lock.yaml` | `pnpm` |
-| `yarn.lock` | `yarn`, version 2 or later |
-
-bump checks each tool before it writes a file. A missing tool stops the release, and the error names the tool and the lockfile. Yarn 1 cannot update a lockfile without an install, so bump prints a warning and does not update a Yarn 1 `yarn.lock`.
-
-bump edits `Cargo.lock` as text, so it does not need `cargo`. See [Lockfiles](/lockfiles/).
+When a release edits an npm package, bump updates each npm lockfile that git tracks in the root. It runs the package manager of that lockfile, so that tool must be on your `PATH`. bump edits `Cargo.lock` as text, so it does not need `cargo`. See [Lockfiles](/lockfiles/) for each lockfile and its tool, a missing tool, and Yarn 1.
 
 ## Editor support
 

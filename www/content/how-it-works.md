@@ -32,9 +32,7 @@ The examples on this page use an npm workspace in independent mode:
 
 ## Root
 
-bump starts in the current folder, or in the folder of `--cwd`. It finds the git top level of that folder. Outside a git repository, it stops with `Not a git repository`.
-
-Then it searches up for `bump.json` or `bump.jsonc`, and stops at the git top level. The first folder with a config file is the **root**. Without a config file, the root is the git top level. A folder with both files is an error.
+The **root** is the first folder with a config file, from the `--cwd` folder up to the git top level. Without a config file, the root is the git top level. See [Config file](/config/#config-file). Outside a git repository, bump stops with `Not a git repository`.
 
 The root matters for three things:
 
@@ -46,26 +44,7 @@ The root matters for three things:
 
 A package is one manifest file with a `name`: a `package.json` or a `Cargo.toml`. One folder can hold both.
 
-### With `packages`
-
-The `packages` key of the config is a list of folder globs. A glob that starts with `!` excludes a folder and all folders below it. The glob `.` is the root folder:
-
-```jsonc [bump.json]
-{
-  "packages": [".", "packages/*", "crates/*", "!packages/internal-*"]
-}
-```
-
-bump looks for a `package.json` and a `Cargo.toml` in each matched folder. It does not search the subfolders of a match.
-
-### Without `packages`
-
-Each ecosystem uses its own workspace files:
-
-- **npm**: `workspaces` in the root `package.json`, and `packages` in the root `pnpm-workspace.yaml`. Without either, the root folder only.
-- **Cargo**: `members` and `exclude` of `[workspace]` in the root `Cargo.toml`, and the path dependencies of the members inside the root. Without `[workspace]`, the root folder only. See [Cargo workspaces](/cargo/).
-
-bump always skips `node_modules` and folders whose names start with `.`.
+bump finds the packages with the `packages` globs of the config. Without `packages`, it reads the workspace files of each ecosystem. See [`packages`](/config/#packages) for the globs and the npm workspace files, and [Cargo workspaces](/cargo/#find-the-crates) for the Cargo rules.
 
 ### Package rules
 
@@ -153,7 +132,7 @@ bump finds anchors only for the units that the command can release. Without targ
 
 ### History
 
-bump needs the full history and all tags. A shallow clone stops with `A full clone is needed`. A repository with no commits stops too. A detached HEAD is allowed. See [CI](/ci/).
+bump needs the full history and all tags. A shallow clone stops with `A full clone is needed`. See [Full clone](/ci/#full-clone). A repository with no commits stops too. A detached HEAD is allowed.
 
 ## Changes
 
@@ -217,17 +196,7 @@ A unit that bump selects only because of a dependency is always `dependent`, als
 
 ## Versions
 
-Each unit that step 1 of the selection picks gets the type or the exact version of the command. From `1.2.3`, with the default preid `next`:
-
-| Type | New version |
-| --- | --- |
-| `major` | `2.0.0` |
-| `minor` | `1.3.0` |
-| `patch` | `1.2.4` |
-| `premajor` | `2.0.0-next.0` |
-| `preminor` | `1.3.0-next.0` |
-| `prepatch` | `1.2.4-next.0` |
-| `prerelease` | `1.2.4-next.0` |
+Each unit that step 1 of the selection picks gets the type or the exact version of the command. See [Type or version](/cli/#type-or-version) for the new version that each type gives.
 
 A dependent gets a patch or a prerelease. See [Lockstep and independent](/modes/#dependents) and [Prereleases](/prereleases/).
 
@@ -278,26 +247,7 @@ These checks run before bump writes a file:
 - Each new tag is a valid git ref name.
 - Each edit passes the parse check.
 
-A tracked file with changes stops a release:
-
-```console
-$ bump patch
-FAIL Commit or stash the changes to tracked files first:
-│    packages/cli/index.js
-```
-
-A dry run does the same checks, but a tracked file with changes gives only a warning:
-
-```console
-$ bump patch --dryrun
-WARN A release needs a clean tree; these tracked files have changes:
-│    packages/cli/index.js
-BUMP @acme/core 1.3.0 → 1.3.1  (changed)
-BUMP @acme/cli 0.4.2 → 0.4.3  (dependent)
-EDIT @acme/cli dependencies["@acme/core"] ^1.3.0 → ^1.3.1
-EDIT @acme/docs devDependencies["@acme/core"] ^1.3.0 → ^1.3.1
-DONE Dry run; no files were written
-```
+A tracked file with changes stops a release. A dry run does the same checks, but a tracked file with changes gives only a warning. See [Dirty tree](/errors/#dirty-tree).
 
 ## Commit and tags
 
@@ -306,7 +256,7 @@ A release does these steps, in this order:
 1. Write the files.
 2. Update the npm lockfiles.
 3. Stage the written files, and commit only those files. The commit message is the `message` template of the config. Your git hooks run.
-4. Add one annotated tag per unit on the release commit. The message of each tag is its own name. Git config such as `tag.gpgSign` applies.
+4. Add one annotated tag per unit on the release commit, with the [tag message](/config/#message). Git config such as `tag.gpgSign` applies.
 
 The default tag and message depend on the mode. See [Lockstep and independent](/modes/#tags-and-messages).
 
@@ -326,4 +276,4 @@ FAIL Could not commit: lint failed: packages/cli/index.js
 
 Here a `pre-commit` hook failed. The same undo happens when a tag signature fails, when a lockfile command fails, or when the process gets `SIGINT` or `SIGTERM`. After a signal, bump exits with `130` or `143`.
 
-If the undo itself fails, bump prints both errors, what remains (tags, the commit, changed files), and the commands to clean up by hand.
+If the undo itself fails, bump prints both errors. The message says `The undo failed too:`, then lists what remains (the tags, the commit, the changed files), and the git commands to clean up by hand.

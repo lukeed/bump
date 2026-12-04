@@ -101,7 +101,7 @@ FAIL No tag found for 1 unit whose manifest is past 0.0.0
 │      bump patch --adopt   →   web 3.1.1
 ```
 
-Tag the last release commit with the new name, as the error shows. bump then finds the changes after that commit. Or run once with `--adopt`. See [Anchors](/how-it-works/#anchors).
+See [No tag found](/errors/#no-tag-found) for the two ways out.
 
 ## Errors
 

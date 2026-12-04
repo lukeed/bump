@@ -17,7 +17,7 @@ Without `packages` in the config, bump reads `[workspace]` in the root `Cargo.to
 
 Without `[workspace]`, bump looks only for a `Cargo.toml` in the root folder.
 
-With `packages` in the config, bump looks for a `Cargo.toml` in each matched folder. See [Packages](/how-it-works/#packages).
+With `packages` in the config, bump looks for a `Cargo.toml` in each matched folder. See [`packages`](/config/#packages).
 
 A virtual manifest, with `[workspace]` and no `[package]`, is not a crate. bump skips it with no warning.
 
@@ -139,12 +139,7 @@ An edit in `[workspace.dependencies]` belongs to no crate. Its `EDIT` line shows
 
 ## Cargo.lock
 
-bump updates each `Cargo.lock` that git tracks, in the Cargo workspace root of any crate. A path dependency can cross workspaces, so bump checks every lockfile, not only the one of the released crates. In each lockfile, it sets:
-
-- the `version` of each `[[package]]` entry with no `source` and the name of a released crate;
-- the version part of each `"<name> <version>"` string in a `dependencies` list, for a released crate.
-
-From the example above:
+bump edits each `Cargo.lock` that git tracks. See [Lockfiles](/lockfiles/#cargolock) for the rules. From the example above:
 
 ```toml [Cargo.lock]
 [[package]]
@@ -154,8 +149,6 @@ dependencies = [
  "acme-core",
 ]
 ```
-
-An untracked `Cargo.lock` is not written. Cargo makes it again. See [Lockfiles](/lockfiles/).
 
 ## Publish
 

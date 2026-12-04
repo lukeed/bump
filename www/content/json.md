@@ -280,10 +280,8 @@ The `DONE` line is on stderr.
 With `--json`, an error prints a `FAIL` block on stderr, and nothing on stdout. The exit code is `1`:
 
 ```console
-$ bump patch --json
-FAIL Commit or stash the changes to tracked files first:
-│    notes.md
-│    packages/core/index.js
+$ bump patch @acme/nope --json
+FAIL Unknown targets: "@acme/nope"
 ```
 
 So a script can check the exit code before it parses stdout:

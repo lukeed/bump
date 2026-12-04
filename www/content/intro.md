@@ -41,11 +41,11 @@ Here `@acme/core` changed, so it gets the `minor` release. `@acme/cli` depends o
 
 ## Main ideas
 
-### The manifest is the truth
+### Versions come from the manifests
 
 The version in each manifest is the current version. bump reads no version from tags or from its config.
 
-### The tag is the anchor
+### Tags mark the last release
 
 The tag of the current version, such as `v1.2.0` or `@acme/core@1.2.0`, marks the last release commit. bump compares HEAD with that commit to find changes. The manifest and the tag must agree. If they do not, bump stops and tells you why. See [Anchors](/how-it-works/#anchors).
 

@@ -124,15 +124,7 @@ With an error, stdout is empty, and the exit code is `1`.
 
 ### Quiet
 
-With `--quiet`, bump prints only the new tags, one on each line, and the warnings and failures on stderr:
-
-```console
-$ bump minor --quiet
-@acme/core@1.3.0
-@acme/cli@0.4.2
-```
-
-To keep the tags in a shell variable:
+With `--quiet`, bump prints only the new tags on stdout, one on each line. See [Quiet](/cli/#quiet). To keep the tags in a shell variable:
 
 ```sh
 tags=$(bunx bump minor --quiet)
@@ -140,11 +132,4 @@ tags=$(bunx bump minor --quiet)
 
 ### Exit codes
 
-| Code | Meaning |
-| --- | --- |
-| `0` | A release, a dry run, or nothing to release. |
-| `1` | An error. |
-| `130` | `SIGINT` stopped the release. bump undid it. |
-| `143` | `SIGTERM` stopped the release. bump undid it. |
-
-When a `SIGINT` or `SIGTERM` stops bump during a release, bump undoes the release before it exits. So a canceled job does not leave a half-made release in the clone. See [Exit codes](/cli/#exit-codes).
+bump exits with `0`, `1`, `130`, or `143`. See [Exit codes](/cli/#exit-codes). When a `SIGINT` or `SIGTERM` stops bump during a release, bump undoes the release before it exits. So a canceled job does not leave a half-made release in the clone.

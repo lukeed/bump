@@ -78,7 +78,7 @@ There is no `json` or `quiet` option. The function always returns the result, an
 
 ## Log
 
-Without `log`, bump prints nothing. With `log`, bump calls it once for each line, with the line and its kind:
+With `log`, bump calls it once for each line, with the line and its kind:
 
 | Kind | Lines |
 | --- | --- |

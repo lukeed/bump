@@ -72,13 +72,7 @@ The `tag` and `message` keys of the config set the tag name and the commit subje
 | Lockstep | `v{version}` | `v{version}` | `v1.3.0` | `v1.3.0` |
 | Independent | `{name}@{version}` | `release: {tags}` | `@acme/cli@0.4.2` | `release: @acme/core@1.3.0, @acme/cli@0.4.2` |
 
-- `{version}` is the new version. It is required in `tag`. In `message`, only lockstep allows it.
-- `{name}` is the unit name: the package name, or the group name. Independent mode requires it in `tag`. Lockstep does not allow it.
-- `{tags}` is the list of new tags, joined with `, `.
-
-Each annotated tag uses its own name as its message.
-
-bump also reads the tags back with this template, to find each anchor. When you change `tag`, your old tags no longer match. Tag the last release with the new form, or run once with `--adopt`. See [Config](/config/#tag).
+`{version}` is the new version, `{name}` is the unit name, and `{tags}` is the list of new tags. See [Templates](/config/#templates) for the rules of each placeholder, and [`tag`](/config/#tag) for how bump finds earlier releases by the tag name.
 
 ## Targets
 
@@ -129,7 +123,7 @@ The command's type is for the changed units and the targets, not for their depen
 
 See [Prereleases](/prereleases/#dependents) for the preid of a dependent.
 
-A unit that is released only because of a dependency has the reason `dependent`, also when it changed too. Here `@acme/cli` changed, but the target is `@acme/core`:
+A unit that is released only because of a dependency has the reason `dependent`. See [Reasons](/how-it-works/#reasons). Here `@acme/cli` changed, but the target is `@acme/core`:
 
 ```console
 $ bump minor @acme/core --dryrun

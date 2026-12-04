@@ -111,14 +111,7 @@ Group names, each with a list of package names. The packages of a group release 
 }
 ```
 
-- Groups need `"independent": true`. An empty `{}` is allowed in lockstep mode.
-- Each list must have at least one package.
-- Each member must be a package that bump finds, and it must have a version.
-- A package can be in only one group.
-- A group can have the name of one of its own members, but not the name of another package.
-- All members must have the same version in their manifests.
-
-Crates that share `[workspace.package] version` must be in one unit. See [Cargo](/cargo/).
+Groups need `"independent": true`. See [Groups](/groups/) for the rules.
 
 ### `preid`
 
@@ -135,7 +128,7 @@ The name of each release tag. See [Templates](#templates).
 }
 ```
 
-bump finds earlier releases by this name. A tag belongs to a unit only when the full tag name matches the template. When you change `tag`, bump does not find the tags of the old form. Tag the last release commit with the new name, or run once with `--adopt`. See [No tag found](/errors/#no-tag-found).
+bump finds earlier releases by this name. A tag belongs to a unit only when the full tag name matches the template. When you change `tag`, bump does not find the tags of the old form. See [No tag found](/errors/#no-tag-found).
 
 ### `message`
 
@@ -157,15 +150,19 @@ Each annotated tag uses its own tag name as its message.
 | Placeholder | Value | `tag` | `message` |
 | --- | --- | --- | --- |
 | `{version}` | The new version of the unit. | Required. | Lockstep mode only. |
-| `{name}` | The name of the unit. | Required in independent mode. Not allowed in lockstep mode. | Not allowed. |
+| `{name}` | The name of the unit: the package name, or the group name. | Required in independent mode. Not allowed in lockstep mode. | Not allowed. |
 | `{tags}` | The new tags, in release order, joined with `, `. | Not allowed. | Allowed. |
 
 - Placeholders are case-sensitive: `{Version}` is an error.
 - A placeholder can occur more than one time.
 - There is no escape for a literal brace. Any other text in braces is an error.
 
-A lockstep unit has no name, so a lockstep tag cannot use `{name}`.
-
+>>>
+@@@ config.md
+<<<
+- **Cargo**: `members` and `exclude` of `[workspace]` in the root `Cargo.toml`. The root is a member too when the same file has a `[package]`. Each path dependency of a member inside the root is a member too, as in Cargo. Without `[workspace]`, the root directory.
+===
+- **Cargo**: `[workspace]` in the root `Cargo.toml`. Without `[workspace]`, the root directory. See [Find the crates](/cargo/#find-the-crates).
 Before a release, bump checks each new tag with `git check-ref-format`. A scoped name such as `@acme/cli@0.4.2` is valid. A tag with a space or a `:` is not:
 
 ```console
@@ -203,18 +200,7 @@ FAIL "version" was removed: versions come from the manifests in "/private/tmp/ac
 
 Each message in the table ends with ` in "<file>"`, except the last two, which name the file at the start.
 
-The group rules of [`groups`](#groups) give errors that name the package and the group:
-
-```console
-$ bump patch --dryrun
-FAIL Unknown package "@acme/web" in group "web"
-$ bump patch --dryrun
-FAIL Package "@acme/ui" in group "web" has no version
-$ bump patch --dryrun
-FAIL Package "@acme/core" is in groups "web" and "base"
-$ bump patch --dryrun
-FAIL Group "@acme/ui" has the name of a package that is not its member
-```
+The group rules give more errors, which name the package and the group. See [Groups](/groups/#errors).
 
 The [JS API](/api/) takes the same keys as options, except `$schema` and `preid`. Its `preid` option is the `--preid` flag, not this key. An error in an option ends with `in the options`.
 

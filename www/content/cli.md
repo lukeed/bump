@@ -165,23 +165,15 @@ A `WARN` or `FAIL` block has the label and the first line of the message. Each o
 
 ```console
 $ bump patch
-FAIL Commit or stash the changes to tracked files first:
-│    notes.md
-│    packages/core/index.js
-```
-
-A dry run on a tree with changes does not stop. It prints the same list as a warning, then the release:
-
-```console
-$ bump patch --dryrun
-WARN A release needs a clean tree; these tracked files have changes:
-│    notes.md
-│    packages/core/index.js
-BUMP @acme/core 1.3.0 → 1.3.1  (changed)
-BUMP @acme/cli 0.4.2 → 0.4.3  (dependent)
-EDIT app devDependencies["@acme/core"] ^1.3.0 → ^1.3.1
-EDIT @acme/cli dependencies["@acme/core"] ^1.3.0 → ^1.3.1
-DONE Dry run; no files were written
+FAIL No tag found for 1 unit whose manifest is past 0.0.0
+│
+│      (lockstep)   manifest 1.2.0   expected tag v1.2.0
+│
+│    To continue from the last release, tag the commit that released it:
+│      git tag -a v1.2.0 -m v1.2.0 <commit>
+│
+│    To use the manifest version as the base, run again with --adopt:
+│      bump patch --adopt   →   1.2.1
 ```
 
 ### Quiet

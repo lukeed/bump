@@ -78,13 +78,7 @@ FAIL A full clone is needed: the history and tags are used to find changes (in C
 
 **Cause:** the repository is a shallow clone. bump needs the full history and all tags.
 
-**Fix:** fetch the rest:
-
-```sh
-git fetch --unshallow --tags
-```
-
-In GitHub Actions, set `fetch-depth: 0` on `actions/checkout`. See [CI](/ci/#full-clone).
+**Fix:** fetch all history and tags. See [Full clone](/ci/#full-clone).
 
 ## No commits
 
@@ -117,7 +111,19 @@ FAIL Commit or stash the changes to tracked files first:
 
 **Fix:** commit or stash the listed files. Untracked files do not count.
 
-A dry run does not stop. It prints the list as a warning, then the release. See [Output](/cli/#output).
+A dry run does not stop. It prints the list as a warning, then the release:
+
+```console
+$ bump patch --dryrun
+WARN A release needs a clean tree; these tracked files have changes:
+│    notes.md
+│    packages/core/index.js
+BUMP @acme/core 1.3.0 → 1.3.1  (changed)
+BUMP @acme/cli 0.4.2 → 0.4.3  (dependent)
+EDIT app devDependencies["@acme/core"] ^1.3.0 → ^1.3.1
+EDIT @acme/cli dependencies["@acme/core"] ^1.3.0 → ^1.3.1
+DONE Dry run; no files were written
+```
 
 ## Merge in progress
 
@@ -205,7 +211,7 @@ FAIL Crates "acme-cli", "acme-core" share [workspace.package] version; name them
 }
 ```
 
-The group tag is then `acme@<version>`. Tag the last release commit with that name, or use `--adopt`. With the tag `acme@1.2.0` in place, and a change in `acme-core`:
+The group tag is then `acme@<version>`, so the group needs that tag. See [No tag found](#no-tag-found). With the tag `acme@1.2.0` in place, and a change in `acme-core`:
 
 ```console
 $ bump minor --dryrun
@@ -308,14 +314,7 @@ FAIL No versioned packages found
 
 ## Undo
 
-After the checks pass, bump writes the files, updates the lockfiles, commits, and tags. If one of these steps fails, bump undoes all of them: it deletes the new tags, removes the commit, and restores each file. The message names the step and the cause, then adds a line:
-
-```console
-$ bump patch
-BUMP 1.2.0 → 1.2.1  (changed)
-FAIL Could not commit: lint: 2 problems in a.js
-│    The release was undone: no files, commits, or tags changed.
-```
+When a step of the release fails, bump undoes the release. See [Undo](/how-it-works/#undo). The message names the step and the cause:
 
 | Message | Cause |
 | --- | --- |
@@ -335,4 +334,4 @@ FAIL Could not create tag "v1.2.1": gpg failed to sign the data
 
 Fix the cause, then run bump again. Hooks run as usual, and bump has no option to skip them.
 
-If the undo itself fails, the message says `The undo failed too:`. It then lists each part of the release that remains, the commit, the tags, and the files, and the git commands to clean them up by hand.
+If the undo itself fails, the message says `The undo failed too:`. See [Undo](/how-it-works/#undo).
