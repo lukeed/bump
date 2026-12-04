@@ -138,7 +138,7 @@ kbd {
 }
 
 ::selection {
-	background: color-mix(in oklch, var(--accent) 30%, transparent);
+	background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 :focus-visible {

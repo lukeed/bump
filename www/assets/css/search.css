@@ -112,7 +112,7 @@
 
 .find li a mark {
 	border-radius: 3px;
-	background: color-mix(in oklch, var(--accent) 28%, transparent);
+	background: color-mix(in srgb, var(--accent) 28%, transparent);
 	color: inherit;
 }
 
