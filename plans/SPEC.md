@@ -99,6 +99,7 @@ Conflicts, each an error:
 
 - An error prints a `FAIL` block to stderr, and a warning prints a `WARN` block to stderr. A block is the label, a space, and the first line of the message; each other line of the message follows a gutter, `│` and 4 spaces, so it lines up with the first line. An empty line is the gutter alone.
 - A message starts with a capital letter, and names the item and the file it comes from, where there is one.
+- A message names a unit by its name. The lockstep unit has no name, so a message about it names no unit: `The next version must be greater than …`, and `All packages must share one version in lockstep mode` (§7.5).
 - Color: on when `FORCE_COLOR` is set to anything but `0`; else off when `NO_COLOR` is set to a non-empty value; else on only when both stdout and stderr are terminals. With `--json`, the log has no color.
 - Colors: `FAIL` and its gutter red, `WARN` and its gutter yellow, `DONE` green, `BUMP` blue, `EDIT` dim; labels are bold. New versions are bold green, old versions and arrows dim, unit names bold, tags blue, the commit SHA magenta.
 - A closed stdout or stderr (`EPIPE`, as in `bump patch | head -1`) is ignored, so it never stops a release.

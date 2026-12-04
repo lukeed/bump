@@ -84,12 +84,18 @@ describe('lockstep', () => {
 		expect(h.bump(r, '2.0.0-rc.0').code).toBe(0);
 		expect(h.version(r, 'packages/a')).toBe('2.0.0-rc.0');
 		h.commit(r, { 'packages/a/x.js': '2' });
-		expect(h.bump(r, '1.5.0').stderr).toBe('FAIL The next version of "(lockstep)" must be greater than 2.0.0-rc.0, but is 1.5.0\n');
+		expect(h.bump(r, '1.5.0').stderr).toBe('FAIL The next version must be greater than 2.0.0-rc.0, but is 1.5.0\n');
+	});
+
+	test('a lockstep prerelease of another form names no unit', () => {
+		let r = lockstep({}, '1.3.0-0');
+		h.commit(r, { 'packages/a/x.js': '1' });
+		expect(h.bump(r, 'prerelease').stderr).toBe('FAIL Cannot continue the "1.3.0-0" prerelease; use an exact version\n');
 	});
 
 	test('refuses members with different versions', () => {
 		let r = h.repo({ ...ROOT, 'packages/a/package.json': h.manifest('a', '1.0.0'), 'packages/b/package.json': h.manifest('b', '1.1.0') }, { tag: 'v1.0.0' });
-		expect(h.bump(r, 'patch').stderr).toBe('FAIL The members of the release must share one version:\n│    a  1.0.0\n│    b  1.1.0\n');
+		expect(h.bump(r, 'patch').stderr).toBe('FAIL All packages must share one version in lockstep mode:\n│    a  1.0.0\n│    b  1.1.0\n');
 	});
 
 	test('does not release packages without a version, but updates their ranges', () => {
