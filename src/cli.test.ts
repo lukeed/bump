@@ -116,7 +116,7 @@ describe('cli', () => {
 		let r = lockstep();
 		expect(h.bump(r, 'minor', '--quiet', '--dryrun')).toEqual({ code: 0, stdout: '', stderr: '' });
 		h.write(r, { 'packages/a/x.js': 'dirty' });
-		expect(h.bump(r, 'minor', '-q', '--dryrun')).toEqual({ code: 0, stdout: '', stderr: 'WARN A release needs a clean tree; these tracked files have changes:\n│    M packages/a/x.js\n' });
+		expect(h.bump(r, 'minor', '-q', '--dryrun')).toEqual({ code: 0, stdout: '', stderr: 'WARN A release needs a clean tree; these tracked files have changes:\n│    packages/a/x.js\n' });
 		h.git(r, 'checkout', '--', '.');
 		expect(h.bump(r, 'minor', '-q')).toEqual({ code: 0, stdout: 'v1.1.0\n', stderr: '' });
 		expect(h.bump(r, 'minor', '-q')).toEqual({ code: 0, stdout: '', stderr: '' });

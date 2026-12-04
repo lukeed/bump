@@ -135,11 +135,18 @@ export async function touched(cwd: string, shas: string[]): Promise<Set<string>>
 }
 
 /**
- * The tracked files with changes that are not committed, as `git status --porcelain` lists them.
- * @example await dirty('repo') //=> [' M packages/a/index.js']
+ * The tracked files with changes that are not committed, relative to the top level, sorted.
+ * A rename or copy lists its new path.
+ * @example await dirty('repo') //=> ['packages/a/index.js']
  */
 export async function dirty(cwd: string): Promise<string[]> {
-	return split(await raw(cwd, ['status', '--porcelain', '--untracked-files=no']), '\n');
+	let fields = split(await raw(cwd, ['status', '--porcelain', '-z', '--untracked-files=no']), '\0');
+	let files: string[] = [];
+	for (let index = 0; index < fields.length; index++) {
+		files.push(fields[index].slice(3));
+		if (/^[RC]/.test(fields[index])) index++;
+	}
+	return files.sort();
 }
 
 /**

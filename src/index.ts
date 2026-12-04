@@ -176,7 +176,7 @@ export async function version(input: Type | string, options: Options = {}): Prom
 	let npm = picks.some(pick => pick.unit.members.some(pkg => pkg.ecosystem === 'npm')) || ranges.some(range => range.file.endsWith('package.json'));
 	let locked = npm ? await lockfile.find(root, top, warn) : [];
 
-	let dirty = (await git.dirty(top)).map(line => line.trimStart());
+	let dirty = await git.dirty(top);
 	if (dirty.length) {
 		if (!options.dryrun) throw new Error(`Commit or stash the changes to tracked files first:\n${dirty.join('\n')}`);
 		warn(`A release needs a clean tree; these tracked files have changes:\n${dirty.join('\n')}`);

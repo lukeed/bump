@@ -321,13 +321,15 @@ describe('git', () => {
 
 	test('refuses a dirty tree, but a dry run warns and writes nothing', () => {
 		let r = lockstep();
-		h.commit(r, { 'packages/a/x.js': '1' });
-		h.write(r, { 'packages/a/x.js': '2' });
-		expect(h.bump(r, 'minor').stderr).toBe('FAIL Commit or stash the changes to tracked files first:\n│    M packages/a/x.js\n');
+		h.commit(r, { 'packages/a/x.js': '1', 'packages/a/é.js': '1', 'packages/a/old.js': '1' });
+		h.write(r, { 'packages/a/x.js': '2', 'packages/a/é.js': '2' });
+		h.git(r, 'mv', 'packages/a/old.js', 'packages/a/new.js');
+		let files = '│    packages/a/new.js\n│    packages/a/x.js\n│    packages/a/é.js\n';
+		expect(h.bump(r, 'minor').stderr).toBe(`FAIL Commit or stash the changes to tracked files first:\n${files}`);
 
 		let dry = h.bump(r, 'minor', '--dryrun');
 		expect(dry.code).toBe(0);
-		expect(dry.stderr).toBe('WARN A release needs a clean tree; these tracked files have changes:\n│    M packages/a/x.js\n');
+		expect(dry.stderr).toBe(`WARN A release needs a clean tree; these tracked files have changes:\n${files}`);
 		expect(dry.stdout).toEndWith('DONE Dry run; no files were written\n');
 		expect(h.version(r, 'packages/a')).toBe('1.0.0');
 		expect(h.git(r, 'tag', '--list')).toBe('v1.0.0');
