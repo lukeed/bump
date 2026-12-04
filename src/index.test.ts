@@ -258,6 +258,46 @@ describe('git', () => {
 		expect(h.git(r, 'status', '--porcelain')).toBe('');
 	});
 
+	test('a failed undo prints both errors, what remains, and how to clean up', () => {
+		let r = h.repo({ 'bump.json': '{ "independent": true, "packages": "packages/*" }', 'packages/a/package.json': h.manifest('a', '1.0.0'), 'packages/b/package.json': h.manifest('b', '1.0.0') });
+		h.tag(r, 'a@1.0.0');
+		h.tag(r, 'b@1.0.0');
+		h.commit(r, { 'packages/a/x.js': '1', 'packages/b/x.js': '1' });
+		let head = h.git(r, 'rev-parse', 'HEAD');
+		h.hook(r, 'reference-transaction', [
+			'[ "$1" = prepared ] || exit 0',
+			'while read old new ref; do',
+			'  case "$ref" in refs/tags/b@*) exit 1;; esac',
+			'  case "$ref:$new" in refs/tags/*:000000*) exit 1;; esac',
+			`  [ "$ref:$new" = "refs/heads/main:${head}" ] && exit 1`,
+			'done',
+			'exit 0',
+		].join('\n'));
+
+		let run = h.bump(r, 'minor');
+		let commit = h.git(r, 'rev-parse', 'HEAD');
+		expect(run.code).toBe(1);
+		expect(commit).not.toBe(head);
+		expect(run.stderr).toStartWith('FAIL Could not create tag "b@1.1.0": ');
+		expect(run.stderr).toContain([
+			'│    The undo failed too:',
+			'│      Could not delete tag "a@1.1.0": ',
+		].join('\n'));
+		expect(run.stderr).toContain(`│      Could not reset to ${head}: `);
+		expect(run.stderr).toEndWith([
+			'│    These parts of the release remain:',
+			`│      commit ${commit}`,
+			'│      tag a@1.1.0',
+			'│',
+			'│    To clean up by hand:',
+			'│      git tag -d a@1.1.0',
+			`│      git reset --soft ${head}`,
+			'',
+		].join('\n'));
+		expect(h.git(r, 'diff', 'HEAD~1', 'HEAD', '--name-only', '--', 'packages').split('\n')).toEqual(['packages/a/package.json', 'packages/b/package.json']);
+		expect(h.version(r, 'packages/a')).toBe('1.0.0');
+	});
+
 	test('a post-commit hook that moves HEAD does not move the tags', () => {
 		let r = lockstep();
 		h.commit(r, { 'packages/a/x.js': '1' });

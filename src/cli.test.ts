@@ -85,6 +85,20 @@ describe('cli', () => {
 		expect(h.git(r, 'status', '--porcelain')).toBe('');
 	}, 20_000);
 
+	test.skipIf(process.platform === 'win32')('a signal keeps its exit code when the undo fails', async () => {
+		let r = lockstep();
+		let head = h.git(r, 'rev-parse', 'HEAD');
+		h.hook(r, 'pre-commit', 'touch .home/waiting\nsleep 2');
+		h.hook(r, 'reference-transaction', `[ "$1" = prepared ] && grep -q " ${head} refs/heads/main" && exit 1\nexit 0`);
+		let proc = Bun.spawn([process.execPath, join(import.meta.dirname, '..', 'bin.js'), 'minor'], { cwd: r.dir, env: r.env, stderr: 'pipe' });
+		while (!(await Bun.file(join(r.dir, '.home/waiting')).exists())) await Bun.sleep(20);
+		proc.kill('SIGINT');
+		expect(await proc.exited).toBe(130);
+		let stderr = await new Response(proc.stderr).text();
+		expect(stderr).toStartWith('FAIL Stopped by SIGINT\n│\n│    The undo failed too:\n');
+		expect(stderr).toContain(`│      commit ${h.git(r, 'rev-parse', 'HEAD')}\n`);
+	}, 20_000);
+
 	test('--json prints an error on stderr only', () => {
 		let r = lockstep();
 		h.git(r, 'tag', '-d', 'v1.0.0');
