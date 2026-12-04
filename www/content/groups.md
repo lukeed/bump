@@ -80,7 +80,7 @@ To make a group from packages with different versions, first set one version in 
 
 ## Group names
 
-- The group name goes into each tag of the group, so the tag must be a valid git ref name. A name such as `my web` gives tags such as `my web@3.2.0`, and stops with `Invalid tag name`.
+- The group name goes into each tag of the group, so the tag must be a valid git ref name. A name such as `my web` gives tags such as `my web@3.1.0`, and bump stops with `Invalid tag name: "my web@3.1.0"`.
 - A group can have the name of one of its own members. For example, `"@acme/ui": ["@acme/ui", "@acme/app"]` gives the tags `@acme/ui@3.1.0`, `@acme/ui@3.2.0`, and so on.
 - A group cannot have the name of a package that is not its member.
 

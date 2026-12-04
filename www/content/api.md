@@ -83,7 +83,7 @@ Without `log`, bump prints nothing. With `log`, bump calls it once for each line
 | Kind | Lines |
 | --- | --- |
 | `'plan'` | The `BUMP` and `EDIT` lines, and the member lines below a `BUMP` line. |
-| `'done'` | The `DONE` lines. |
+| `'done'` | The `DONE` line, and the `Tagged` line below it. |
 | `'warn'` | Each line of a `WARN` block. |
 
 The CLI prints `plan` and `done` lines on stdout and `warn` lines on stderr. To do the same:
@@ -247,5 +247,5 @@ See [JSON output](/json/#fields) for each field of `Result`.
 | Export | File |
 | --- | --- |
 | `bump` | `index.js`, with the types in `index.d.ts` |
-| `bump/schema.json` | The JSON schema of the config file. See [Schema](/config/#schema). |
+| `bump/schema.json` | The JSON schema of the config file. See [Schema file](/config/#schema-file). |
 | `bump/package.json` | The package manifest. |

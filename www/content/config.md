@@ -216,9 +216,9 @@ $ bump patch --dryrun
 FAIL Group "@acme/ui" has the name of a package that is not its member
 ```
 
-The [JS API](/api/) takes the same keys as options. An error in an option ends with `in the options`.
+The [JS API](/api/) takes the same keys as options, except `$schema` and `preid`. Its `preid` option is the `--preid` flag, not this key. An error in an option ends with `in the options`.
 
-## Schema
+## Schema file
 
 The package ships the schema as `bump/schema.json`. The URL `https://unpkg.com/bump/schema.json` serves the latest version. To pin the schema to your installed version, use the local file:
 

@@ -156,7 +156,7 @@ DONE Committed 068fce4 v1.3.0
 The rules:
 
 - One `BUMP` line for each unit, in release order: dependencies before the units that depend on them.
-- Below a `BUMP` line, a line with the member names, when the unit has more than one member, or when its only member has a name that is not the unit name.
+- Below a `BUMP` line, a line with the member names, when the unit has more than one member, or when a named unit has one member with another name.
 - One `EDIT` line for each range edit: the package, the field, the dependency, and the old and new ranges. For an edit in `[workspace.dependencies]`, the path of the `Cargo.toml` file replaces the package name.
 - The log does not list lockfiles. See [Lockfiles](/lockfiles/).
 

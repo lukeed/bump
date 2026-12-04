@@ -103,7 +103,7 @@ With `--quiet`, warnings still go to stderr.
 | `message` | string or `null` | The subject of the release commit. For a dry run, the subject that bump would use. `null` when nothing is released. |
 | `units` | array | The released units, in release order. Empty when nothing is released. |
 | `ranges` | array | Every range edit, in the order of the log. |
-| `files` | string[] | Every file that bump wrote, sorted. For a dry run, every file that it would write. |
+| `files` | string[] | Every file that bump wrote, sorted. For a dry run, every file that it would write, and each npm lockfile that it would run a command for, changed or not. |
 
 There is no `prerelease` field. A version with a `-` part, such as `1.3.0-next.0`, is a prerelease.
 
@@ -185,7 +185,7 @@ $ bump minor --json 2>/dev/null
 
 ## Dry run
 
-With `--dryrun`, `dryrun` is `true` and `commit` is `null`. `message` and `files` show what a release would do. bump does not run the lockfile commands in a dry run, so `files` lists each lockfile that a release would update. This repository tracks a `package-lock.json`:
+With `--dryrun`, `dryrun` is `true` and `commit` is `null`. `message` and `files` show what a release would do. bump does not run the lockfile commands in a dry run, so `files` lists each npm lockfile that bump would run a command for, changed or not. A release lists only the npm lockfiles whose text changed. This repository tracks a `package-lock.json`:
 
 ```console
 $ bump minor --dryrun --json 2>/dev/null

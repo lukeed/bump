@@ -52,7 +52,7 @@ The tag of the current version, such as `v1.2.0` or `@acme/core@1.2.0`, marks th
 bump releases **units**, not single packages. A unit is a set of packages that always release together, with one version and one tag.
 
 - In **lockstep** mode, the default, all packages are one unit.
-- In **independent** mode, each package is a unit, and each [group](/groups/) is a unit.
+- In **independent** mode, each [group](/groups/) is a unit, and each versioned package outside a group is a unit.
 
 See [Lockstep and independent](/modes/).
 

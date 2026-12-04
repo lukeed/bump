@@ -36,9 +36,10 @@ bump starts in the current folder, or in the folder of `--cwd`. It finds the git
 
 Then it searches up for `bump.json` or `bump.jsonc`, and stops at the git top level. The first folder with a config file is the **root**. Without a config file, the root is the git top level. A folder with both files is an error.
 
-The root matters for two things:
+The root matters for three things:
 
 - The globs in `packages` are relative to the root.
+- bump reads the workspace files in the root: `workspaces` in `package.json`, `pnpm-workspace.yaml`, and `[workspace]` in `Cargo.toml`.
 - bump looks for npm lockfiles in the root. See [Lockfiles](/lockfiles/).
 
 ## Packages

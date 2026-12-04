@@ -8,7 +8,7 @@ order: 2
 bump releases **units**. A unit is a set of packages that release together, with one version and one tag. The mode decides the units:
 
 - **Lockstep**, the default: all versioned packages are one unit.
-- **Independent**: each package is a unit, and each [group](/groups/) is a unit.
+- **Independent**: each [group](/groups/) is a unit, and each versioned package outside a group is a unit.
 
 All units are dense: when a unit is released, every package in it gets the new version, changed or not.
 
@@ -61,7 +61,7 @@ DONE Committed 8022289 release: @acme/core@1.3.0, @acme/cli@0.4.2, @acme/utils@0
 
 The changed units get `minor`. Their dependents get a patch. All of them share one commit, and each gets its own tag.
 
-bump lists the units so that each comes after the units it depends on. Between units that do not depend on each other, the smaller name comes first. The tags and the commit message use the same order.
+bump lists the units so that each comes after the units it depends on. Among the units whose dependencies are already listed, the smallest name comes first. The tags and the commit message use the same order.
 
 ## Tags and messages
 
@@ -143,7 +143,7 @@ DONE Dry run; no files were written
 
 `@acme/cli` gets a patch, not `minor`. To give it `minor` too, name it: `bump minor @acme/core @acme/cli`.
 
-Dependencies can form a cycle. bump releases every unit in the cycle, and continues the order at the smallest name.
+Dependencies can form a cycle. bump releases every unit in the cycle, and continues the order at the smallest remaining name.
 
 ## Reasons
 

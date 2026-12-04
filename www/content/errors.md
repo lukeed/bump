@@ -7,7 +7,7 @@ order: 5
 
 When bump stops, it prints a `FAIL` block on stderr and exits with `1`. Most checks run before bump writes a file, so the repository stays as it was. When a step of the release itself fails, bump undoes it. See [Undo](#undo).
 
-The errors for config keys are in [Config](/config/#validation). The errors for arguments and options are in [CLI](/cli/#parsing-rules).
+The errors for config keys are in [Config](/config/#validation). The errors for arguments and options are in CLI: [Type or version](/cli/#type-or-version), [Parsing rules](/cli/#parsing-rules), and [Conflicts](/cli/#conflicts).
 
 ## No tag found
 
@@ -317,10 +317,12 @@ FAIL Could not commit: lint: 2 problems in a.js
 
 | Message | Cause |
 | --- | --- |
-| `Could not commit: <output>` | A git hook, such as `pre-commit`, failed, or git has no identity. The output is the first line of the hook output, or the first `error:` or `fatal:` line of git. |
+| `Could not commit: <output>` | A git hook, such as `pre-commit`, failed, or git has no identity. |
 | `Could not create tag "v1.2.1": <output>` | git could not make the tag. Often, tag signing failed. |
 | `Could not update "package-lock.json": <output>` | The lockfile command failed. See [Lockfiles](/lockfiles/#failures). |
 | `Stopped by SIGINT`, `Stopped by SIGTERM` | A signal stopped the release. The exit code is `130` or `143`. |
+
+`<output>` is the first `error:` or `fatal:` line of the output of git or of the tool, without that prefix. Without such a line, it is the first line.
 
 ```console
 $ bump patch

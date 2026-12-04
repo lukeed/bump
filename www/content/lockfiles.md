@@ -195,4 +195,4 @@ FAIL Could not update "package-lock.json": npm error code E404
 │    The release was undone: no files, commits, or tags changed.
 ```
 
-The error gives the first line of the tool's output, or its first `error:` line. Here, a dependency of `app` is not in the npm registry. Run the command of the table yourself to see the full output, fix the cause, and run bump again.
+The error gives the first `error:` or `fatal:` line of the tool's output, without that prefix, else its first line. bump reads stderr, and stdout only when stderr is empty. Here, a dependency of `app` is not in the npm registry. Run the command of the table yourself to see the full output, fix the cause, and run bump again.
