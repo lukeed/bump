@@ -61,7 +61,7 @@ The new version must be greater than the current one. Prerelease ids sort as tex
 
 ```console
 $ bump prerelease --preid beta
-FAIL The next version of "(lockstep)" must be greater than 1.3.0-rc.0, but is 1.3.0-beta.0
+FAIL The next version must be greater than 1.3.0-rc.0, but is 1.3.0-beta.0
 ```
 
 ## Graduate
@@ -119,7 +119,7 @@ bump cannot continue a prerelease of another form, such as `1.3.0-0` or `1.3.0-a
 
 ```console
 $ bump prerelease
-FAIL Cannot continue the "1.3.0-0" prerelease of "(lockstep)"; use an exact version
+FAIL Cannot continue the "1.3.0-0" prerelease; use an exact version
 ```
 
 Give an exact version, such as `bump 1.3.0-next.0`. Or start a new line with `bump prerelease --preid next`.
@@ -138,7 +138,7 @@ An exact version has no `v` prefix and no build metadata (`+…`). It must be gr
 
 ```console
 $ bump 1.3.0-rc.0
-FAIL The next version of "(lockstep)" must be greater than 1.3.0-rc.0, but is 1.3.0-rc.0
+FAIL The next version must be greater than 1.3.0-rc.0, but is 1.3.0-rc.0
 ```
 
 In independent mode, every released unit that is not a dependent gets the same exact version. Dependents follow the [rules below](#dependents).

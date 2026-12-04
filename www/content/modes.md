@@ -29,7 +29,7 @@ DONE Committed d7a31fe v1.3.0
 
 The `BUMP` line has no name, because the lockstep unit has none. The line below it lists the packages of the unit. Both packages get `1.3.0`.
 
-Every package must have the same version. If not, bump stops with `The members of the release must share one version`, and lists each package and its version. Set one version in all manifests, and commit. Then tag that commit, or run once with `--adopt`. See [Anchors](/how-it-works/#anchors).
+Every package must have the same version. If not, bump stops with `All packages must share one version in lockstep mode`, and lists each package and its version. Set one version in all manifests, and commit. Then tag that commit, or run once with `--adopt`. See [Anchors](/how-it-works/#anchors).
 
 Lockstep has no targets. A target stops with `Targets need "independent": true in bump.json`.
 

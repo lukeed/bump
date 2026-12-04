@@ -175,12 +175,12 @@ FAIL Invalid tag name: "@acme/core:0.1.0"
 
 ```console
 $ bump minor
-FAIL The members of the release must share one version:
+FAIL All packages must share one version in lockstep mode:
 │    @acme/cli  0.9.0
 │    @acme/core  1.2.0
 ```
 
-**Cause:** all members of a unit must have the same version in their manifests. In lockstep mode, the unit is the whole repository, and the message says `the release`. In a group, it names the group:
+**Cause:** all members of a unit must have the same version in their manifests. In lockstep mode, the unit is all versioned packages, and the message names no unit. In a group, it names the group:
 
 ```console
 $ bump minor
@@ -226,14 +226,14 @@ A root `Cargo.toml` with a `[package]` that inherits the version names the group
 
 ```console
 $ bump prerelease --preid beta
-FAIL The next version of "(lockstep)" must be greater than 1.3.0-next.2, but is 1.3.0-beta.0
+FAIL The next version must be greater than 1.3.0-next.2, but is 1.3.0-beta.0
 ```
 
 **Cause:** each new version must be greater than the current one. A preid that sorts lower gives a lower version: `beta` sorts before `next`. An exact version that is not higher gives the same error:
 
 ```console
 $ bump 1.2.0
-FAIL The next version of "(lockstep)" must be greater than 1.3.0-next.2, but is 1.2.0
+FAIL The next version must be greater than 1.3.0-next.2, but is 1.2.0
 ```
 
 **Fix:** use a preid that sorts higher, such as `rc`, or a higher exact version. In independent mode, the message names the unit.
@@ -242,7 +242,7 @@ FAIL The next version of "(lockstep)" must be greater than 1.3.0-next.2, but is 
 
 ```console
 $ bump prerelease
-FAIL Cannot continue the "1.3.0-0" prerelease of "(lockstep)"; use an exact version
+FAIL Cannot continue the "1.3.0-0" prerelease; use an exact version
 ```
 
 **Cause:** bump continues only a prerelease of the form `1.3.0-next.2` or `1.3.0-next`. It cannot continue other forms, such as `1.3.0-0` or `1.3.0-a.b.c`.

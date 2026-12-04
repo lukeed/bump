@@ -49,7 +49,7 @@ In lockstep mode, all crates are one unit already. But every crate must have the
 
 ```console
 $ bump patch --dryrun
-FAIL The members of the release must share one version:
+FAIL All packages must share one version in lockstep mode:
 │    acme-cli  0.3.0
 │    acme-core  0.3.0
 │    acme-macros  1.0.0
