@@ -53,6 +53,25 @@ describe('independent', () => {
 		expect(run.stdout).toStartWith('BUMP a 1.0.0 → 2.0.0  (target)\nBUMP b 1.0.0 → 1.0.1  (dependent)\n');
 	});
 
+	test('with targets, every other selected unit is a dependent, also when it changed or has no tag', () => {
+		let r = independent({
+			app: ['1.2.0'],
+			cli: ['0.4.1', { dependencies: { app: '^1.2.0' } }],
+			new: ['0.0.0', { dependencies: { app: '^1.2.0' } }],
+			old: ['2.0.0', { dependencies: { app: '^1.2.0' } }],
+		});
+		h.git(r, 'tag', '-d', 'new@0.0.0');
+		h.git(r, 'tag', '-d', 'old@2.0.0');
+		h.commit(r, { 'packages/cli/x.js': '1' });
+		let run = h.bump(r, 'minor', 'app', '--adopt', '--dryrun');
+		expect(run.stdout.split('\n').slice(0, 4)).toEqual([
+			'BUMP app 1.2.0 → 1.3.0  (target)',
+			'BUMP cli 0.4.1 → 0.4.2  (dependent)',
+			'BUMP new 0.0.0 → 0.0.1  (dependent)',
+			'BUMP old 2.0.0 → 2.0.1  (dependent)',
+		]);
+	});
+
 	test('targets need a known name, and a versioned package', () => {
 		let r = independent({ a: ['1.0.0'] });
 		h.commit(r, { 'packages/site/package.json': h.manifest('site', undefined) });
