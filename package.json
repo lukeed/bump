@@ -3,6 +3,9 @@
   "version": "1.0.0-rc.0",
   "license": "MIT",
   "repository": "lukeed/bump",
+  "workspaces": [
+    "www"
+  ],
   "type": "module",
   "exports": {
     ".": {
