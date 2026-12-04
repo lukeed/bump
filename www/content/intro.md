@@ -9,6 +9,8 @@ bump releases the packages of a git repository. It finds the packages that chang
 
 It works with `package.json` and `Cargo.toml` packages, also mixed in one repository.
 
+This example uses [independent mode](/modes/#independent):
+
 ```console
 $ bump minor
 BUMP @acme/core 1.2.0 → 1.3.0  (changed)

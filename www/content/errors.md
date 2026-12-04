@@ -205,6 +205,8 @@ FAIL Crates "acme-cli", "acme-core" share [workspace.package] version; name them
 }
 ```
 
+The group tag is then `acme@<version>`. Tag the last release commit with that name, or use `--adopt`. With the tag `acme@1.2.0` in place, and a change in `acme-core`:
+
 ```console
 $ bump minor --dryrun
 BUMP acme 1.2.0 → 1.3.0  (changed)
@@ -212,7 +214,7 @@ BUMP acme 1.2.0 → 1.3.0  (changed)
 DONE Dry run; no files were written
 ```
 
-The group tag is then `acme@<version>`. Tag the last release commit with that name, or use `--adopt`. A root `Cargo.toml` with a `[package]` that inherits the version names the group too, with no config. See [Cargo](/cargo/).
+A root `Cargo.toml` with a `[package]` that inherits the version names the group too, with no config. See [Cargo](/cargo/).
 
 ## Must be greater
 

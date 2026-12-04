@@ -115,7 +115,7 @@ A unit depends on another unit when one of its packages has a runtime dependency
 
 Dev dependencies (`devDependencies`, `[dev-dependencies]`) cause no release. They still get [range edits](/how-it-works/#range-rewrite).
 
-When a unit is released, bump also releases each unit that depends on it, directly or through other units. In the example above, `web` depends on `@acme/core` only through `@acme/cli`, and it is released too.
+When a unit is released, bump also releases each unit that depends on it, directly or through other units. In the first example of [Independent](#independent), `web` depends on `@acme/core` only through `@acme/cli`, and it is released too.
 
 ### The type of a dependent
 

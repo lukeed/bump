@@ -22,9 +22,10 @@ Give a new package the version `0.0.0`. bump reads it as a package that was neve
 }
 ```
 
-Commit your files. bump works only on committed history, and a release needs a clean tree:
+Add a file, and commit your files. bump works only on committed history, and a release needs a clean tree:
 
 ```sh
+echo 'export const hello = () => "hello";' > index.js
 git add -A
 git commit -m "feat: hello"
 ```
