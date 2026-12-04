@@ -130,6 +130,8 @@ describe('cli', () => {
 		expect(run({ FORCE_COLOR: '1' }, 'nope').stderr.toString()).toBe(`${ESC}31m${ESC}1mFAIL${ESC}22m${ESC}39m Invalid <type> argument: "nope"\n`);
 		expect(run({ NO_COLOR: '1' }, 'minor', '--dryrun').stdout.toString()).not.toContain(ESC);
 		expect(run({ FORCE_COLOR: '1' }, 'minor', '--dryrun', '--json').stderr.toString()).not.toContain(ESC);
+		expect(run({ FORCE_COLOR: '1' }, 'nope', '--json').stderr.toString()).toBe('FAIL Invalid <type> argument: "nope"\n');
+		expect(run({ FORCE_COLOR: '1' }, '--json', '--bad').stderr.toString()).toBe('FAIL Unknown option "--bad"\n');
 		expect(run({}, 'minor', '--dryrun').stdout.toString()).not.toContain(ESC);
 	});
 

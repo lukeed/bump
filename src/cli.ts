@@ -70,7 +70,8 @@ if (flags.some(token => token.name === 'version')) {
 }
 
 let { FORCE_COLOR, NO_COLOR } = process.env;
-let color = FORCE_COLOR !== undefined ? FORCE_COLOR !== '0' : !NO_COLOR && !!process.stdout.isTTY && !!process.stderr.isTTY;
+let json = flags.some(token => token.name === 'json');
+let color = !json && (FORCE_COLOR !== undefined ? FORCE_COLOR !== '0' : !NO_COLOR && !!process.stdout.isTTY && !!process.stderr.isTTY);
 
 let fail = (message: string, code = 1): never => {
 	process.stderr.write(paint.block(paint.palette(color), 'FAIL', message).join('\n') + '\n');
@@ -95,7 +96,6 @@ let parsed = (() => {
 
 let { values, positionals } = parsed;
 let [type = '', ...targets] = positionals;
-let json = !!values.json;
 let quiet = !!values.quiet;
 
 try {
@@ -106,7 +106,7 @@ try {
 		preid: values.preid,
 		adopt: values.adopt,
 		dryrun: values.dryrun,
-		color: color && !json,
+		color,
 		log: (line, kind) => {
 			if (quiet && kind !== 'warn') return;
 			(json || kind === 'warn' ? process.stderr : process.stdout).write(line + '\n');
