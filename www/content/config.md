@@ -96,7 +96,7 @@ Without `packages`, each ecosystem uses its own workspace files:
 - **npm**: `workspaces` in the root `package.json`, an array of globs or an object with a `packages` array, and `packages` in the root `pnpm-workspace.yaml`. bump uses both when both exist. With neither, the root directory.
 - **Cargo**: `members` and `exclude` of `[workspace]` in the root `Cargo.toml`. The root is a member too when the same file has a `[package]`. Each path dependency of a member inside the root is a member too, as in Cargo. Without `[workspace]`, the root directory.
 
-See [Packages](/how-it-works/#packages).
+For which manifests count as packages, see [Package rules](/how-it-works/#package-rules).
 
 ### `groups`
 
