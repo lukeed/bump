@@ -94,7 +94,7 @@ Directory globs, relative to the root. A string is one glob.
 Without `packages`, each ecosystem uses its own workspace files:
 
 - **npm**: `workspaces` in the root `package.json`, an array of globs or an object with a `packages` array, and `packages` in the root `pnpm-workspace.yaml`. bump uses both when both exist. With neither, the root directory.
-- **Cargo**: `members` and `exclude` of `[workspace]` in the root `Cargo.toml`. The root is a member too when the same file has a `[package]`. Each path dependency of a member inside the root is a member too, as in Cargo. Without `[workspace]`, the root directory.
+- **Cargo**: `[workspace]` in the root `Cargo.toml`. Without `[workspace]`, the root directory. See [Find the crates](/cargo/#find-the-crates).
 
 For which manifests count as packages, see [Package rules](/how-it-works/#package-rules).
 
@@ -157,12 +157,6 @@ Each annotated tag uses its own tag name as its message.
 - A placeholder can occur more than one time.
 - There is no escape for a literal brace. Any other text in braces is an error.
 
->>>
-@@@ config.md
-<<<
-- **Cargo**: `members` and `exclude` of `[workspace]` in the root `Cargo.toml`. The root is a member too when the same file has a `[package]`. Each path dependency of a member inside the root is a member too, as in Cargo. Without `[workspace]`, the root directory.
-===
-- **Cargo**: `[workspace]` in the root `Cargo.toml`. Without `[workspace]`, the root directory. See [Find the crates](/cargo/#find-the-crates).
 Before a release, bump checks each new tag with `git check-ref-format`. A scoped name such as `@acme/cli@0.4.2` is valid. A tag with a space or a `:` is not:
 
 ```console
