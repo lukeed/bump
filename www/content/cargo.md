@@ -37,7 +37,7 @@ The version then comes from `[workspace.package] version` of the Cargo workspace
 
 1. the folder that `package.workspace` names, if it is set;
 2. else the crate's own folder, if its `Cargo.toml` has `[workspace]`;
-3. else the nearest parent folder, up to the git top level, whose `Cargo.toml` has `[workspace]`.
+3. else the nearest parent folder, up to the git top level, whose `Cargo.toml` has `[workspace]` and does not exclude the crate. A crate that `exclude` covers is a member only when `members` names its folder or a parent folder of it.
 
 A repository can hold several Cargo workspaces. bump handles each one alone.
 

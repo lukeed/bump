@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 
 import * as semver from './semver';
 
@@ -32,6 +32,7 @@ export function parse(file: string): Table {
 
 /**
  * The Cargo workspace root of the crate in `dir`, if it has one. The search stops at `top`.
+ * Like Cargo, it skips a workspace that excludes the crate and does not name it as a member.
  * @example root('repo/crates/a', 'repo') //=> 'repo'
  */
 export function root(dir: string, top: string): string | undefined {
@@ -40,9 +41,18 @@ export function root(dir: string, top: string): string | undefined {
 	if (typeof link === 'string') return resolve(dir, link);
 	if (manifest.workspace) return dir;
 	if (dir === top) return;
+	let under = (parent: string, paths: unknown) => Array.isArray(paths) && paths.some(path => {
+		if (typeof path !== 'string') return false;
+		let base = resolve(parent, path);
+		return dir === base || dir.startsWith(base + sep);
+	});
 	for (let parent = dirname(dir); ; parent = dirname(parent)) {
 		let file = join(parent, 'Cargo.toml');
-		if (existsSync(file) && parse(file).workspace) return parent;
+		let workspace = existsSync(file) ? parse(file).workspace : undefined;
+		if (workspace) {
+			let { members, exclude } = table(workspace);
+			if (under(parent, members) || !under(parent, exclude)) return parent;
+		}
 		if (parent === top || parent === dirname(parent)) return;
 	}
 }

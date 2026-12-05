@@ -238,6 +238,25 @@ describe('more cargo layouts', () => {
 		expect(h.read(r, 'b/Cargo.lock')).toBe(lock(['b', '1.0.1']));
 	});
 
+	test.each([
+		['', 'crates/*'],
+		['[package]\nname = "app"\nversion.workspace = true\nedition = "2021"\n\n', '.'],
+	])('a crate that a parent workspace excludes is its own workspace root, with its own lockfile (%#)', (crate, packages) => {
+		let r = h.repo({
+			'bump.json': JSON.stringify({ packages: [packages, 'crates/*', 'bench/*'] }),
+			'Cargo.toml': `${crate}[workspace]\nmembers = ["crates/*"]\nexclude = ["bench/x/"]\n\n[workspace.package]\nversion = "1.0.0"\n`,
+			'Cargo.lock': lock(['core', '1.0.0']),
+			'crates/core/Cargo.toml': h.crate('core', '{ workspace = true }'),
+			'bench/x/Cargo.toml': '[package]\nname = "x"\nedition = "2021"\n\n[dependencies]\ncore = { path = "../../crates/core" }\n',
+			'bench/x/Cargo.lock': lock(['core', '1.0.0'], ['x', '0.0.0', ['core']]),
+		});
+		h.tag(r, 'v1.0.0');
+		h.commit(r, { 'crates/core/src/lib.rs': '' });
+		expect(h.bump(r, 'minor').code).toBe(0);
+		expect(h.read(r, 'Cargo.lock')).toBe(lock(['core', '1.1.0']));
+		expect(h.read(r, 'bench/x/Cargo.lock')).toBe(lock(['core', '1.1.0'], ['x', '0.0.0', ['core']]));
+	});
+
 	test('releases a Cargo.toml with a BOM and a multi-line version string', () => {
 		let r = h.repo({
 			'bump.json': JSON.stringify({ independent: true, packages: ['crates/*'] }),
