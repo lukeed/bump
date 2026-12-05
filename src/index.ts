@@ -109,6 +109,10 @@ export async function version(input: Type | string, options: Options = {}): Prom
 
 	let missing = units.order(scope, unit => unit.name ?? '', unit => unit.deps).filter(unit => states.get(unit)?.kind === 'missing');
 	if (missing.length && !options.adopt) {
+		for (let unit of missing) {
+			let name = units.tag(conf, unit, unit.version);
+			if (!(await git.ok(top, ['check-ref-format', `refs/tags/${name}`]))) throw new Error(`Invalid tag name: "${name}"`);
+		}
 		let width = Math.max(...missing.map(unit => units.label(unit).length));
 		let lines = [
 			missing.length === 1 ? 'No tag found for 1 unit whose manifest is past 0.0.0' : `No tag found for ${missing.length} units whose manifests are past 0.0.0`,
@@ -118,7 +122,7 @@ export async function version(input: Type | string, options: Options = {}): Prom
 			'To continue from the last release, tag the commit that released it:',
 			...missing.map(unit => {
 				let name = units.tag(conf, unit, unit.version);
-				return `  git tag -a ${name} -m ${name} <commit>`;
+				return `  git tag -a ${shell.quote(name)} -m ${shell.quote(name)} <commit>`;
 			}),
 		];
 		try {

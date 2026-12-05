@@ -254,6 +254,19 @@ describe('edge cases', () => {
 		expect(h.bump(r, 'prerelease').stderr).toBe('FAIL Cannot continue the "1.3.0-0" prerelease of "app"; use an exact version\n');
 	});
 
+	test('a tag that is not a valid ref name stops before the no-tag error', () => {
+		let r = independent({ a: ['3.1.0'], b: ['3.1.0'] }, { groups: { 'my web': ['a', 'b'] } });
+		h.git(r, 'tag', '-d', 'a@3.1.0');
+		h.git(r, 'tag', '-d', 'b@3.1.0');
+		expect(h.bump(r, 'patch').stderr).toBe('FAIL Invalid tag name: "my web@3.1.0"\n');
+	});
+
+	test('the no-tag error quotes a tag name for the shell', () => {
+		let r = independent({ a: ['1.0.0'] }, { groups: { 'a$&b': ['a'] } });
+		h.git(r, 'tag', '-d', 'a@1.0.0');
+		expect(h.bump(r, 'patch').stderr).toContain("│      git tag -a 'a$&b@1.0.0' -m 'a$&b@1.0.0' <commit>\n");
+	});
+
 	test('a group name with "$" stays literal in tags', () => {
 		let r = independent({ a: ['1.0.0'] }, { groups: { 'a$&b': ['a'] } });
 		h.git(r, 'tag', '-d', 'a@1.0.0');

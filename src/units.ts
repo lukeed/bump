@@ -24,6 +24,14 @@ export function label(unit: Unit): string {
 }
 
 /**
+ * The words that name `unit` in a message: ` of "<name>"`, or nothing for the lockstep unit.
+ * @example `The next version${of(unit)} must be greater` //=> 'The next version of "app" must be greater'
+ */
+export function of(unit: Unit): string {
+	return unit.name ? ` of "${unit.name}"` : '';
+}
+
+/**
  * The tag of `unit` at `version`, without build metadata.
  * @example tag(config, unit, '1.2.0+b1') //=> 'app@1.2.0'
  */
@@ -115,7 +123,7 @@ export function build(config: Config, packages: Package[]): Unit[] {
 		let versions = [...new Set(members.map(pkg => pkg.version?.value))];
 		if (versions.length > 1) {
 			let list = members.map(pkg => `\n${pkg.name}  ${pkg.version?.value}`).join('');
-			throw new Error(`The members of ${name ? `"${name}"` : 'the release'} must share one version:${list}`);
+			throw new Error(name ? `The members of "${name}" must share one version:${list}` : `All packages must share one version in lockstep mode:${list}`);
 		}
 
 		let escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

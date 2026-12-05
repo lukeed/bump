@@ -14,6 +14,13 @@
 
 <div align="center">Version, commit, and tag the packages that changed.</div>
 
+<div align="center">
+  <a href="https://bump.lukeed.com">Docs</a> ·
+  <a href="https://bump.lukeed.com/quick-start/">Quick start</a> ·
+  <a href="https://bump.lukeed.com/config/">Config</a> ·
+  <a href="https://bump.lukeed.com/cli/">CLI</a>
+</div>
+
 <br />
 
 `bump` looks at what changed since your last release, bumps those packages (and the ones that depend on them), then makes **one** commit with a tag per release. Publishing and pushing are up to you.
@@ -23,7 +30,7 @@ And, of course, in mandatory bullet-point format:
 * Works with `package.json` _and_ `Cargo.toml` packages, even mixed in one repo
 * Lockstep (one version for all) or independent (each package or group on its own)
 * Only the version strings change ~ your comments & formatting stay put
-* Updates `Cargo.lock`, `package-lock.json`, `bun.lock`, `pnpm-lock.yaml`, and `yarn.lock` (Yarn 2+) in the same commit
+* Updates `Cargo.lock`, `package-lock.json`, `bun.lock` / `bun.lockb`, `pnpm-lock.yaml`, and `yarn.lock` (Yarn 2+) in the same commit
 * If anything fails, it undoes the files, the commit, _and_ the tags
 
 > **Heads up:** `bump` runs on [Bun](https://bun.sh) 1.4+ for now.

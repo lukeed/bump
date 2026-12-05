@@ -1,0 +1,156 @@
+.top {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: color-mix(in srgb, var(--ground) 92%, transparent);
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--rule);
+}
+
+.top-in {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	height: 60px;
+	width: min(1240px, 100% - 48px);
+	margin-inline: auto;
+}
+
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none;
+	font: 800 19px/1 var(--sans);
+	letter-spacing: -0.03em;
+}
+
+.brand .mark {
+	width: 22px;
+	height: auto;
+}
+
+.links {
+	display: flex;
+	gap: 22px;
+	font-size: 14px;
+	color: var(--ink-soft);
+}
+
+.links a {
+	text-decoration: none;
+}
+
+.links a:hover, .links a[aria-current] {
+	color: var(--ink);
+}
+
+.end {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-left: auto;
+	font-size: 13px;
+	color: var(--ink-soft);
+}
+
+.search {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 34px;
+	padding: 0 6px 0 11px;
+	margin-right: 6px;
+	border: 1px solid var(--rule);
+	border-radius: 9px;
+	background: var(--surface);
+	color: var(--ink-faint);
+	font: 500 13px/1 var(--sans);
+	cursor: pointer;
+}
+
+.search:hover {
+	color: var(--ink-soft);
+}
+
+.search svg {
+	width: 15px;
+	height: 15px;
+}
+
+.search span {
+	min-width: 72px;
+	text-align: left;
+}
+
+.ver {
+	padding: 3px 9px;
+	border: 1px solid var(--rule);
+	border-radius: 999px;
+	font: 500 12px/1.4 var(--mono);
+	text-decoration: none;
+}
+
+.ver:hover {
+	color: var(--ink);
+}
+
+.icon {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	color: var(--ink-soft);
+	cursor: pointer;
+}
+
+.icon:hover {
+	color: var(--ink);
+	background: var(--surface-2);
+}
+
+.icon svg {
+	width: 18px;
+	height: 18px;
+}
+
+.icon .moon, :root[data-theme=dark] .icon .sun {
+	display: none;
+}
+
+:root[data-theme=dark] .icon .moon {
+	display: block;
+}
+
+@media (max-width: 760px) {
+	.top-in {
+		width: calc(100% - 32px);
+		gap: 18px;
+	}
+
+	.links .wide, .ver, .search span, .search kbd {
+		display: none;
+	}
+
+	.search {
+		width: 34px;
+		padding: 0;
+		margin: 0;
+		justify-content: center;
+		border: 0;
+		background: none;
+	}
+
+	.search svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.end {
+		gap: 2px;
+	}
+}

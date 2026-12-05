@@ -85,7 +85,7 @@ export function plan(input: Input): Pick[] {
 		try {
 			next.set(unit, input.exact ?? semver.inc(unit.version, input.type ?? 'patch', input.preid, input.base));
 		} catch {
-			throw new Error(`Cannot continue the "${unit.version}" prerelease of "${units.label(unit)}"; use an exact version`);
+			throw new Error(`Cannot continue the "${unit.version}" prerelease${units.of(unit)}; use an exact version`);
 		}
 		types.set(unit, input.exact ? 'exact' : input.type ?? 'patch');
 	}
@@ -109,7 +109,7 @@ export function plan(input: Input): Pick[] {
 			try {
 				next.set(unit, semver.inc(unit.version, 'prerelease'));
 			} catch {
-				throw new Error(`Cannot continue the "${unit.version}" prerelease of "${units.label(unit)}"; release it as a target with an exact version first`);
+				throw new Error(`Cannot continue the "${unit.version}" prerelease${units.of(unit)}; release it as a target with an exact version first`);
 			}
 			types.set(unit, 'prerelease');
 		} else if (!triggered.has(unit)) {
@@ -146,7 +146,7 @@ export function plan(input: Input): Pick[] {
 
 	for (let pick of picks) {
 		if (semver.compare(pick.to, pick.from) <= 0) {
-			throw new Error(`The next version of "${units.label(pick.unit)}" must be greater than ${pick.from}, but is ${pick.to}`);
+			throw new Error(`The next version${units.of(pick.unit)} must be greater than ${pick.from}, but is ${pick.to}`);
 		}
 	}
 

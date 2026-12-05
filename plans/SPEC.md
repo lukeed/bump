@@ -99,6 +99,7 @@ Conflicts, each an error:
 
 - An error prints a `FAIL` block to stderr, and a warning prints a `WARN` block to stderr. A block is the label, a space, and the first line of the message; each other line of the message follows a gutter, `│` and 4 spaces, so it lines up with the first line. An empty line is the gutter alone.
 - A message starts with a capital letter, and names the item and the file it comes from, where there is one.
+- A message names a unit by its name. The lockstep unit has no name, so a message about it names no unit: `The next version must be greater than …`, and `All packages must share one version in lockstep mode` (§7.5).
 - Color: on when `FORCE_COLOR` is set to anything but `0`; else off when `NO_COLOR` is set to a non-empty value; else on only when both stdout and stderr are terminals. With `--json`, the log has no color.
 - Colors: `FAIL` and its gutter red, `WARN` and its gutter yellow, `DONE` green, `BUMP` blue, `EDIT` dim; labels are bold. New versions are bold green, old versions and arrows dim, unit names bold, tags blue, the commit SHA magenta.
 - A closed stdout or stderr (`EPIPE`, as in `bump patch | head -1`) is ignored, so it never stops a release.
@@ -376,6 +377,7 @@ To use the manifest versions as the base, run again with --adopt:
 ```
 
 - The first column is the unit name. The lockstep unit uses `(lockstep)`.
+- Each `git tag` command quotes the tag name for a shell when it needs quotes. Before this error, each expected tag must be a valid ref name (§5.3); else stop with `Invalid tag name: "<tag>"`.
 - The last line repeats the original arguments with `--adopt` added, quoted for a shell. From the JS API, the arguments come from the options. It lists every unit that this command would release with `--adopt`, dependents too, in unit order, with their new versions.
 
 ### 8.4 Scope

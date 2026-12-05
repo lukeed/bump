@@ -1,0 +1,13 @@
+# {{{ $site.title }}}
+
+> {{{ $site.description }}}
+
+bump releases the packages of a git repository. It finds the packages that changed since their last release, bumps their versions and the versions of the packages that depend on them, then makes one commit with one annotated tag per released unit. It works with `package.json` and `Cargo.toml` packages. Each page below links to its Markdown copy.
+{{#each $utils.nav($pages, '') as group}}
+
+## {{{ group.title }}}
+{{#each group.pages as link}}
+{{#var page = $pages.find(p => p.path === link.path)}}
+- [{{{ link.title }}}]({{{ $utils.url.abs(page.alternates['text/markdown'] ?? page.path) }}}): {{{ $utils.plain(page.summary) }}}
+{{/each}}
+{{/each}}

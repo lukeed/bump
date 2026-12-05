@@ -1,0 +1,73 @@
+---
+title: bump
+summary: bump looks at what changed since your last release, bumps those packages and the ones that depend on them, then makes one commit with a tag per release.
+---
+{{#var copy = '<svg class="dup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'}}
+<main>
+	<section class="hero">
+		<canvas data-horizon="hero" aria-hidden="true"></canvas>
+		<div class="wrap">
+			<div class="hero-copy">
+				<span class="eyebrow">release tool · bun 1.4+</span>
+				<h1>Version, commit, and tag the packages that changed.</h1>
+				<p class="lede"><b>bump</b> looks at what changed since your last release, bumps those packages (and the ones that depend on them), then makes one commit with a tag per release. Publishing and pushing are up to you.</p>
+				<div class="actions">
+					<div class="cmd"><span><i>$</i> bun add --dev bump</span><button class="cp" type="button" aria-label="Copy the install command" data-copy="bun add --dev bump">{{{ copy }}}</button></div>
+					<a class="btn" href="/intro/">Read the docs</a>
+				</div>
+			</div>
+			<div class="demo" data-demo>
+				<div class="bar"><i></i><i></i><i></i><span>~/acme</span></div>
+				<div data-out>{{{ $utils.highlight($data.demo.dry, 'console') }}}</div>
+				<template data-released>{{{ $utils.highlight($data.demo.released, 'console') }}}</template>
+				<div class="act">
+					<span class="status" data-status>2 releases · 2 range edits · 0 files written</span>
+					<button class="release" type="button" data-release>Release</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="head">
+				<span class="eyebrow">what you get</span>
+				<h2>Small tool, whole release.</h2>
+			</div>
+			<div class="grid3">
+				<div><span class="k">package.json + Cargo.toml</span><h3>JS and Rust, in one repo</h3><p>Works with <code>package.json</code> and <code>Cargo.toml</code> packages, even mixed in one repository. <a href="/cargo/">Cargo workspaces</a></p></div>
+				<div><span class="k">lockstep | independent</span><h3>One version, or one each</h3><p>Lockstep gives every package one version. Independent gives each package, or each group, its own. <a href="/modes/">Modes</a></p></div>
+				<div><span class="k">"version": "1.3.0"</span><h3>Only the versions change</h3><p>bump edits the version strings in place. Your comments and formatting stay put.</p></div>
+				<div><span class="k">Cargo.lock · bun.lock · pnpm-lock.yaml</span><h3>Lockfiles in the same commit</h3><p>Also <code>bun.lockb</code>, <code>package-lock.json</code>, and <code>yarn.lock</code> (Yarn 2+), so a frozen install still passes. <a href="/lockfiles/">Lockfiles</a></p></div>
+				<div><span class="k">@acme/core → @acme/cli</span><h3>Dependents follow</h3><p>A package that depends on a released one gets a patch (or a prerelease), and its range is rewritten to match.</p></div>
+				<div><span class="k">undo</span><h3>All or nothing</h3><p>If any step fails, bump undoes the files, the commit, and the tags. Try it first with <code>--dryrun</code>.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap">
+			<div class="head">
+				<span class="eyebrow">how it works</span>
+				<h2>Versions come from the manifests. Tags mark the last release.</h2>
+				<p>If those two ever disagree, bump stops and tells you why. <a href="/how-it-works/">How it works</a></p>
+			</div>
+			<div class="grid3">
+				<div><span class="k">01 · find</span><h3>Find what changed</h3><p>Each manifest holds its version. The tag for that version, like <code>v1.2.0</code> or <code>app@1.2.0</code>, marks the commit to diff against.</p></div>
+				<div><span class="k">02 · bump</span><h3>Bump it, and its dependents</h3><p>Changed packages get your type. Packages that depend on them get a patch (or a prerelease), and their ranges are rewritten.</p></div>
+				<div><span class="k">03 · commit</span><h3>One commit, a tag each</h3><p>Lockfiles update, then one commit lands with an annotated tag per release. Push when you are ready.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="wrap split">
+			<div class="head">
+				<span class="eyebrow">config</span>
+				<h2>Optional. Plain JSON.</h2>
+				<p>Without a config, bump reads your workspaces from <code>package.json</code>, <code>pnpm-workspace.yaml</code>, or <code>Cargo.toml</code>. <a href="/config/">Config</a></p>
+			</div>
+			<figure class="code"><div class="bar"><span>bump.json</span><span class="lang">optional</span></div>{{{ $utils.highlight($data.demo.config, 'jsonc') }}}</figure>
+		</div>
+	</section>
+</main>

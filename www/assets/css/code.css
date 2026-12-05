@@ -1,0 +1,135 @@
+.code, .term {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--radius);
+}
+
+.prose .code, .prose .term {
+	margin-top: 18px;
+	margin-bottom: 22px;
+}
+
+.code {
+	border: 1px solid var(--rule);
+	background: var(--surface);
+}
+
+.code .bar, .term .bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 8px 0 14px;
+	font: 500 12px/1 var(--mono);
+}
+
+.code .bar {
+	border-bottom: 1px solid var(--rule);
+	color: var(--ink-faint);
+}
+
+.code .bar span:first-child {
+	color: var(--ink-soft);
+}
+
+.code .lang {
+	margin-left: auto;
+}
+
+.bar .copy {
+	height: 26px;
+	padding: 0 9px;
+	border: 1px solid var(--rule);
+	border-radius: 7px;
+	background: none;
+	color: var(--ink-faint);
+	font: 500 11.5px/1 var(--sans);
+	cursor: pointer;
+}
+
+.code .bar .copy {
+	margin-left: auto;
+}
+
+.code .lang + .copy {
+	margin-left: 0;
+}
+
+.bar .copy:hover {
+	color: var(--ink);
+}
+
+.bar .copy.done {
+	color: var(--t-green);
+}
+
+.twinkleplop {
+	margin: 0;
+	padding: 16px 18px;
+	overflow-x: auto;
+	font: 400 13.5px/1.7 var(--mono);
+	tab-size: 2;
+}
+
+.twinkleplop code {
+	font: inherit;
+}
+
+.term {
+	border: 1px solid var(--t-rule);
+	background: var(--t-ground);
+	color: var(--t-ink);
+}
+
+.term .bar {
+	justify-content: space-between;
+	border-bottom: 1px solid var(--t-rule);
+	color: var(--t-dim);
+}
+
+.term .copy {
+	position: relative;
+	z-index: 3;
+	border-color: var(--t-rule);
+	color: var(--t-dim);
+}
+
+.term .copy:hover {
+	color: var(--t-ink);
+}
+
+.term .copy.is-pressed {
+	border-color: transparent;
+	color: transparent;
+}
+
+.term .l {
+	text-shadow: calc(var(--split, 0px) * -1) 0 oklch(0.7 0.25 25 / 0.85), var(--split, 0px) 0 oklch(0.8 0.15 200 / 0.85);
+}
+
+.fx-pulse {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.term .p, .demo .p { color: var(--t-dim); }
+.term .b, .demo .b { font-weight: 700; }
+.term .bl, .demo .bl { color: var(--t-blue); }
+.term .gr, .demo .gr { color: var(--t-green); }
+.term .mg, .demo .mg { color: var(--t-magenta); }
+.term .yl, .demo .yl { color: var(--t-yellow); }
+.term .rd, .demo .rd { color: var(--t-red); }
+.term .dm, .demo .dm { color: var(--t-dim); }
+.term .gutter { color: var(--t-dim); }
+
+.tok.comment { color: var(--ink-faint); font-style: italic; }
+.tok.string { color: var(--syn-string); }
+.tok.number, .tok.boolean, .tok.null { color: var(--syn-number); }
+.tok.property, .tok.key, .tok.attr-name { color: var(--syn-key); }
+.tok.keyword, .tok.builtin { color: var(--syn-keyword); }
+.tok.punctuation, .tok.operator { color: var(--ink-faint); }
+.tok.function { color: var(--ink); }
+.term .tok.comment { color: var(--t-dim); }
