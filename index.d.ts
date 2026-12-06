@@ -80,6 +80,11 @@ export type Options = Omit<Config, "$schema" | "preid"> & {
    * false
    */
   adopt?: boolean;
+  /**
+   * Release with changes to tracked files that the release does not read or
+   * write. They stay out of the release commit. @default false
+   */
+  dirty?: boolean;
   /** Do every check, and write nothing. @default false */
   dryrun?: boolean;
   /** Receives each log line and its kind. Without it, nothing is printed. */

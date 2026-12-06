@@ -19,6 +19,7 @@ const HELP = `
     -A, --all            Release every unit, changed or not
         --preid <id>     Preid for a new prerelease line  (default: "preid" of bump.json, else next)
         --adopt          Release units that have no tag, as changed
+        --dirty          Release with changes to other tracked files
     -D, --dryrun         Print the release, and write nothing
     -q, --quiet          Print only the new tags, and problems
         --json           Print the result as JSON on stdout
@@ -45,6 +46,7 @@ const OPTIONS = {
   all: { type: "boolean", short: "A" },
   preid: { type: "string" },
   adopt: { type: "boolean" },
+  dirty: { type: "boolean" },
   dryrun: { type: "boolean", short: "D" },
   json: { type: "boolean" },
   quiet: { type: "boolean", short: "q" },
@@ -127,6 +129,7 @@ try {
     all: values.all,
     preid: values.preid,
     adopt: values.adopt,
+    dirty: values.dirty,
     dryrun: values.dryrun,
     color,
     log: (line, kind) => {

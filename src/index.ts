@@ -23,6 +23,9 @@ import type { Unit } from "./units";
 
 export { Interrupt } from "./release";
 
+/** The files that list the members of a workspace. */
+const WORKSPACE_FILES = ["package.json", "pnpm-workspace.yaml", "Cargo.toml"];
+
 const TYPES: Type[] = [
   "major",
   "minor",
@@ -173,6 +176,7 @@ export async function version(
         ...targets,
         ...(options.all ? ["--all"] : []),
         ...(options.preid ? ["--preid", options.preid] : []),
+        ...(options.dirty ? ["--dirty"] : []),
         ...(options.dryrun ? ["--dryrun"] : []),
         ...(options.cwd !== undefined ? ["--cwd", options.cwd] : []),
         "--adopt",
@@ -250,13 +254,33 @@ export async function version(
   let locked = npm ? await lockfile.find(root, top, warn) : [];
 
   let dirty = await git.dirty(top);
+  if (options.dirty) {
+    let inputs = new Set(
+      [
+        ...packages.flatMap((pkg) =>
+          pkg.version ? [pkg.file, pkg.version.file] : [pkg.file],
+        ),
+        ...edits.keys(),
+        ...locked.map((lock) => lock.file),
+        ...[...WORKSPACE_FILES, ...config.FILES].map((name) =>
+          join(root, name),
+        ),
+      ].map(rel),
+    );
+    dirty = dirty.filter((file) => inputs.has(file));
+  }
   if (dirty.length) {
+    let list = dirty.join("\n");
     if (!options.dryrun)
       throw new Error(
-        `Commit or stash the changes to tracked files first:\n${dirty.join("\n")}`,
+        options.dirty
+          ? `A release reads or writes these files; commit or stash their changes first:\n${list}`
+          : `Commit or stash the changes to tracked files first, or run again with --dirty:\n${list}`,
       );
     warn(
-      `A release needs a clean tree; these tracked files have changes:\n${dirty.join("\n")}`,
+      options.dirty
+        ? `A release reads or writes these files, which have changes:\n${list}`
+        : `A release needs a clean tree; these tracked files have changes:\n${list}`,
     );
   }
   let busy = await git.busy(top);

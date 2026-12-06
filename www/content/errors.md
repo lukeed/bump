@@ -102,14 +102,22 @@ FAIL Not a git repository: "/private/tmp"
 
 ```console
 $ bump patch
-FAIL Commit or stash the changes to tracked files first:
+FAIL Commit or stash the changes to tracked files first, or run again with --dirty:
 │    notes.md
 │    packages/core/index.js
 ```
 
 **Cause:** tracked files have changes that are not committed. The list includes staged files. bump commits only its own edits, and it does not mix them with yours.
 
-**Fix:** commit or stash the listed files. Untracked files do not count.
+**Fix:** commit or stash the listed files. Untracked files do not count. Or run again with `--dirty`: bump releases, and your changes stay out of the release commit, staged or not.
+
+`--dirty` still stops a release when a listed file is one that bump reads or writes: a manifest, a lockfile, a workspace file (`package.json`, `pnpm-workspace.yaml` or `Cargo.toml` at the root), or `bump.json`. Its changes would go into the release, or into the files the release computes:
+
+```console
+$ bump patch --dirty
+FAIL A release reads or writes these files; commit or stash their changes first:
+│    packages/core/package.json
+```
 
 A dry run does not stop. It prints the list as a warning, then the release:
 

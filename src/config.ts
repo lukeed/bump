@@ -22,7 +22,8 @@ export type Config = {
   message: string;
 };
 
-const FILES = ["bump.json", "bump.jsonc"];
+/** The names of the config file. */
+export const FILES = ["bump.json", "bump.jsonc"];
 
 /** The keys that a config file can hold. */
 export const KEYS = [

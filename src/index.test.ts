@@ -466,7 +466,7 @@ describe("git", () => {
     let files =
       "│    packages/a/new.js\n│    packages/a/x.js\n│    packages/a/é.js\n";
     expect(h.bump(r, "minor").stderr).toBe(
-      `FAIL Commit or stash the changes to tracked files first:\n${files}`,
+      `FAIL Commit or stash the changes to tracked files first, or run again with --dirty:\n${files}`,
     );
 
     let dry = h.bump(r, "minor", "--dryrun");
@@ -475,6 +475,54 @@ describe("git", () => {
       `WARN A release needs a clean tree; these tracked files have changes:\n${files}`,
     );
     expect(dry.stdout).toEndWith("DONE Dry run; no files were written\n");
+    expect(h.version(r, "packages/a")).toBe("1.0.0");
+    expect(h.git(r, "tag", "--list")).toBe("v1.0.0");
+  });
+
+  test("--dirty releases, and leaves the other changes as they are", () => {
+    let r = lockstep();
+    h.commit(r, { "packages/a/x.js": "1", "notes.md": "1" });
+    h.write(r, { "packages/a/x.js": "2", "notes.md": "2" });
+    h.git(r, "add", "notes.md");
+
+    expect(h.bump(r, "minor", "--dirty")).toMatchObject({
+      code: 0,
+      stderr: "",
+    });
+    expect(h.version(r, "packages/a")).toBe("1.1.0");
+    expect(
+      h.git(r, "show", "--name-only", "--format=", "v1.1.0^{commit}"),
+    ).toBe(
+      "packages/a/package.json\npackages/b/package.json\npackages/c/package.json",
+    );
+    expect(h.git(r, "status", "--porcelain")).toBe(
+      "M  notes.md\n M packages/a/x.js",
+    );
+    expect(h.read(r, "packages/a/x.js")).toBe("2");
+  });
+
+  test("--dirty refuses changes to the files that a release reads or writes", () => {
+    let r = lockstep();
+    h.commit(r, { "packages/a/x.js": "1" });
+    h.write(r, {
+      "packages/a/x.js": "2",
+      "packages/c/package.json": h.manifest("c", "1.0.0", { private: true }),
+      "package.json": h.manifest("root", undefined, {
+        private: true,
+        workspaces: ["packages/*"],
+        license: "MIT",
+      }),
+    });
+    let files = "│    package.json\n│    packages/c/package.json\n";
+    expect(h.bump(r, "minor", "--dirty").stderr).toBe(
+      `FAIL A release reads or writes these files; commit or stash their changes first:\n${files}`,
+    );
+
+    let dry = h.bump(r, "minor", "--dirty", "--dryrun");
+    expect(dry.code).toBe(0);
+    expect(dry.stderr).toBe(
+      `WARN A release reads or writes these files, which have changes:\n${files}`,
+    );
     expect(h.version(r, "packages/a")).toBe("1.0.0");
     expect(h.git(r, "tag", "--list")).toBe("v1.0.0");
   });
