@@ -93,8 +93,8 @@ acme-macros = { path = "crates/macros", version = "1.0" }
 {
   "independent": true,
   "groups": {
-    "acme": ["acme-core"]
-  }
+    "acme": ["acme-core"],
+  },
 }
 ```
 
@@ -117,11 +117,11 @@ The release commit changes three files: `[workspace.package] version` and `[work
 
 An internal dependency is an entry whose crate is in the repository. These tables count:
 
-| Table | Kind |
-| --- | --- |
-| `[dependencies]`, `[build-dependencies]` | runtime |
+| Table                                                              | Kind    |
+| ------------------------------------------------------------------ | ------- |
+| `[dependencies]`, `[build-dependencies]`                           | runtime |
 | `[target.<cfg>.dependencies]`, `[target.<cfg>.build-dependencies]` | runtime |
-| `[dev-dependencies]`, `[target.<cfg>.dev-dependencies]` | dev |
+| `[dev-dependencies]`, `[target.<cfg>.dev-dependencies]`            | dev     |
 
 A runtime dependency makes the crate a [dependent](/modes/#dependents). A dev dependency gets range edits only.
 
@@ -145,9 +145,7 @@ bump edits each `Cargo.lock` that git tracks. See [Lockfiles](/lockfiles/#cargol
 [[package]]
 name = "acme-cli"
 version = "0.3.1"
-dependencies = [
- "acme-core",
-]
+dependencies = ["acme-core"]
 ```
 
 ## Publish

@@ -1,58 +1,117 @@
 {{#var groups = $utils.nav($pages, $page.path)}}
 {{#var near = $utils.pager($pages, $page.path)}}
-{{#var heads = $page.headings.filter(heading => heading.level === 2)}}
-{{#var md = $utils.url.ext($page.path, 'md')}}
-<div class="band" aria-hidden="true" transition:persist="band"><canvas data-horizon="band"></canvas></div>
+{{#var heads = $page.headings.filter((heading) => heading.level === 2)}}
+{{#var md = $utils.url.ext($page.path, "md")}}
+<div class="band" aria-hidden="true" transition:persist="band"><canvas
+    data-horizon="band"
+  ></canvas></div>
 <div class="shell">
-	<aside class="side" id="side" aria-label="Docs" transition:persist="sidebar">
-		{{#each groups as group}}
-		<div class="grp">
-			<div class="grp-label">{{ group.title }}</div>
-			{{#each group.pages as link}}
-			<a href="{{ link.path }}"{{#if link.current}} aria-current="{{ link.current }}"{{/if}}>{{ link.title }}</a>
-			{{/each}}
-		</div>
-		{{/each}}
-		<a class="side-llms" href="/llms.txt"><span>For AI tools</span><code>llms.txt</code></a>
-	</aside>
-	<main class="doc">
-		<div class="subbar">
-			<button class="pill" type="button" data-menu aria-controls="side" aria-expanded="false">
-				<svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-				<svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Menu
-			</button>
-			{{#if heads.length}}
-			<button class="pill otp" type="button" data-toc aria-controls="toc" aria-expanded="false">
-				On this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-			</button>
-			{{/if}}
-		</div>
-		<div class="doc-head">
-			<nav class="crumbs" aria-label="Breadcrumb"><a href="/intro/">Docs</a><span>/</span><span>{{ $page.params.group }}</span></nav>
-			{{#partial src="copy-page" href=md}}
-		</div>
-		<h1>{{ $page.title }}</h1>
-		<article class="prose">
-{{{ $page.content }}}
-		</article>
-		<nav class="pager" aria-label="Pages">
-			{{#if near.prev}}<a href="{{ near.prev.path }}" rel="prev"><small>Previous</small><b>{{ near.prev.title }}</b></a>{{/if}}
-			{{#if near.next}}<a class="next" href="{{ near.next.path }}" rel="next"><small>Next</small><b>{{ near.next.title }}</b></a>{{/if}}
-		</nav>
-		<div class="edit">
-			<a href="{{ $utils.source($page.path) }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>Edit this page on GitHub</a>
-		</div>
-	</main>
-	{{#if heads.length}}
-	<aside class="toc" id="toc" aria-label="On this page">
-		<div class="toc-box">
-			<div class="toc-label">On this page</div>
-			<ol>
-				{{#each heads as head}}
-				<li><a href="#{{ head.id }}">{{{ head.html }}}</a></li>
-				{{/each}}
-			</ol>
-		</div>
-	</aside>
-	{{/if}}
+  <aside class="side" id="side" aria-label="Docs" transition:persist="sidebar">
+    {{#each groups as group}}
+      <div class="grp">
+        <div class="grp-label">{{ group.title }}</div>
+        {{#each group.pages as link}}
+          <a
+            href="{{ link.path }}"
+            {{#if link.current}} aria-current="{{ link.current }}"{{/if}}
+          >{{ link.title }}</a>
+        {{/each}}
+      </div>
+    {{/each}}
+    <a class="side-llms" href="/llms.txt"><span>For AI tools</span><code
+      >llms.txt</code></a>
+  </aside>
+  <main class="doc">
+    <div class="subbar">
+      <button
+        class="pill"
+        type="button"
+        data-menu
+        aria-controls="side"
+        aria-expanded="false"
+      >
+        <svg
+          class="menu-open"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        ><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+        <svg
+          class="menu-close"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        ><path d="M6 6l12 12M18 6 6 18" /></svg>Menu
+      </button>
+      {{#if heads.length}}
+        <button
+          class="pill otp"
+          type="button"
+          data-toc
+          aria-controls="toc"
+          aria-expanded="false"
+        >
+          On this page<svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          ><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+      {{/if}}
+    </div>
+    <div class="doc-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><a
+          href="/intro/"
+        >Docs</a><span>/</span><span>{{ $page.params.group }}</span></nav>
+      {{#partial src="copy-page" href=md}}
+    </div>
+    <h1>{{ $page.title }}</h1>
+    <article class="prose">
+      {{{ $page.content }}}
+    </article>
+    <nav class="pager" aria-label="Pages">
+      {{#if near.prev}}<a href="{{ near.prev.path }}" rel="prev"><small
+          >Previous</small><b>{{ near.prev.title }}</b></a>{{/if}}
+      {{#if near.next}}<a
+          class="next"
+          href="{{ near.next.path }}"
+          rel="next"
+        ><small>Next</small><b>{{ near.next.title }}</b></a>{{/if}}
+    </nav>
+    <div class="edit">
+      <a href="{{ $utils.source($page.path) }}"><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        ><path d="M4 20h4L19 9l-4-4L4 16v4Z" /><path
+            d="m13.5 6.5 4 4"
+          /></svg>Edit this page on GitHub</a>
+    </div>
+  </main>
+  {{#if heads.length}}
+    <aside class="toc" id="toc" aria-label="On this page">
+      <div class="toc-box">
+        <div class="toc-label">On this page</div>
+        <ol>
+          {{#each heads as head}}
+            <li><a href="#{{ head.id }}">{{{ head.html }}}</a></li>
+          {{/each}}
+        </ol>
+      </div>
+    </aside>
+  {{/if}}
 </div>

@@ -61,26 +61,26 @@ The manifest version is the current version of a unit. The tag of that version i
 
 For each unit, bump applies the first rule that matches:
 
-| # | Manifest and tags | Result |
-| --- | --- | --- |
-| 1 | A tag in the history of HEAD has a higher version than the manifest. | Error: `"<tag>" is released, but the manifest says <version>`. |
-| 2 | The tag of the manifest version is in the history of HEAD. | Normal. That tag is the anchor. |
-| 3 | The tag of the manifest version exists, but is not in the history of HEAD. | Error: `The "<tag>" release commit is not in the history of HEAD; merge it first`. |
-| 4 | The manifest version is `0.0.0`. | First release. Reason `first`. |
-| 5 | Any other case. | No anchor. Error, or with `--adopt`, reason `adopted`. |
+| #   | Manifest and tags                                                          | Result                                                                             |
+| --- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 1   | A tag in the history of HEAD has a higher version than the manifest.       | Error: `"<tag>" is released, but the manifest says <version>`.                     |
+| 2   | The tag of the manifest version is in the history of HEAD.                 | Normal. That tag is the anchor.                                                    |
+| 3   | The tag of the manifest version exists, but is not in the history of HEAD. | Error: `The "<tag>" release commit is not in the history of HEAD; merge it first`. |
+| 4   | The manifest version is `0.0.0`.                                           | First release. Reason `first`.                                                     |
+| 5   | Any other case.                                                            | No anchor. Error, or with `--adopt`, reason `adopted`.                             |
 
 bump ignores tags that are higher than the manifest but not in the history of HEAD. They belong to other branches.
 
 Examples for a unit named `app`:
 
-| `app` manifest | Tags of `app` | Rule |
-| --- | --- | --- |
-| `0.0.0` | none | 4: first release |
-| `3.4.0` | `app@3.4.0`, in the history of HEAD | 2: normal |
-| `3.4.0` | none, or only `app@3.3.0` | 5: no anchor |
-| `3.4.0` | `app@3.4.0`, only on another branch | 3: error |
-| `3.4.0` | `app@3.4.0` and `app@3.5.0`, both in the history of HEAD | 1: error |
-| `0.0.0` | `app@1.0.0`, in the history of HEAD | 1: error |
+| `app` manifest | Tags of `app`                                            | Rule             |
+| -------------- | -------------------------------------------------------- | ---------------- |
+| `0.0.0`        | none                                                     | 4: first release |
+| `3.4.0`        | `app@3.4.0`, in the history of HEAD                      | 2: normal        |
+| `3.4.0`        | none, or only `app@3.3.0`                                | 5: no anchor     |
+| `3.4.0`        | `app@3.4.0`, only on another branch                      | 3: error         |
+| `3.4.0`        | `app@3.4.0` and `app@3.5.0`, both in the history of HEAD | 1: error         |
+| `0.0.0`        | `app@1.0.0`, in the history of HEAD                      | 1: error         |
 
 Rule 3 happens, for example, when the release commit was rebased or squashed, so that its tag points to a commit that HEAD does not contain:
 
@@ -183,14 +183,14 @@ When nothing is selected, bump prints `DONE Nothing to release` and exits with `
 
 Each released unit has one reason. It is the first that applies:
 
-| Reason | Meaning |
-| --- | --- |
-| `target` | You named it on the command line. |
-| `first` | Its version is `0.0.0`, with no tag. |
-| `adopted` | It has no anchor, and you gave `--adopt`. |
-| `changed` | Its files changed after its anchor. |
-| `all` | You gave `--all`. |
-| `dependent` | It depends on a released unit. |
+| Reason      | Meaning                                   |
+| ----------- | ----------------------------------------- |
+| `target`    | You named it on the command line.         |
+| `first`     | Its version is `0.0.0`, with no tag.      |
+| `adopted`   | It has no anchor, and you gave `--adopt`. |
+| `changed`   | Its files changed after its anchor.       |
+| `all`       | You gave `--all`.                         |
+| `dependent` | It depends on a released unit.            |
 
 A unit that bump selects only because of a dependency is always `dependent`, also when it changed. See [Lockstep and independent](/modes/#dependents).
 
@@ -220,16 +220,16 @@ bump replaces only the characters of each old value. The rest of the file stays 
 
 An internal dependency is a dependency on a package of the same ecosystem in the repository. bump keeps the prefix and the precision of a range, and puts in the new version:
 
-| Old range | New version | New range |
-| --- | --- | --- |
-| `^1.2.0` | `2.0.0` | `^2.0.0` |
-| `~1.2.3` | `1.3.0` | `~1.3.0` |
-| `=1.2.0` | `1.3.0` | `=1.3.0` |
-| `1.2` | `2.0.0` | `2.0` |
-| `^1.2` | `1.3.0` | `^1.3` |
-| `1` | `2.0.0` | `2` |
-| `1.2` | `1.3.0-next.0` | `1.3.0-next.0` |
-| `v1.2.0` | `1.3.0` | `1.3.0` |
+| Old range | New version    | New range      |
+| --------- | -------------- | -------------- |
+| `^1.2.0`  | `2.0.0`        | `^2.0.0`       |
+| `~1.2.3`  | `1.3.0`        | `~1.3.0`       |
+| `=1.2.0`  | `1.3.0`        | `=1.3.0`       |
+| `1.2`     | `2.0.0`        | `2.0`          |
+| `^1.2`    | `1.3.0`        | `^1.3`         |
+| `1`       | `2.0.0`        | `2`            |
+| `1.2`     | `1.3.0-next.0` | `1.3.0-next.0` |
+| `v1.2.0`  | `1.3.0`        | `1.3.0`        |
 
 A prerelease always uses all three numbers. bump updates a range also when the old range already allows the new version.
 

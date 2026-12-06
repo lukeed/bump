@@ -27,11 +27,11 @@
 
 And, of course, in mandatory bullet-point format:
 
-* Works with `package.json` _and_ `Cargo.toml` packages, even mixed in one repo
-* Lockstep (one version for all) or independent (each package or group on its own)
-* Only the version strings change ~ your comments & formatting stay put
-* Updates `Cargo.lock`, `package-lock.json`, `bun.lock` / `bun.lockb`, `pnpm-lock.yaml`, and `yarn.lock` (Yarn 2+) in the same commit
-* If anything fails, it undoes the files, the commit, _and_ the tags
+- Works with `package.json` _and_ `Cargo.toml` packages, even mixed in one repo
+- Lockstep (one version for all) or independent (each package or group on its own)
+- Only the version strings change ~ your comments & formatting stay put
+- Updates `Cargo.lock`, `package-lock.json`, `bun.lock` / `bun.lockb`, `pnpm-lock.yaml`, and `yarn.lock` (Yarn 2+) in the same commit
+- If anything fails, it undoes the files, the commit, _and_ the tags
 
 > **Heads up:** `bump` runs on [Bun](https://bun.sh) 1.4+ for now.
 
@@ -83,10 +83,10 @@ A `bump.json` _or_ `bump.jsonc` file is optional. Both allow comments & trailing
 ## API
 
 ```js
-import { version } from 'bump';
+import { version } from "bump";
 
-let result = await version('minor', {
-  cwd: 'path/to/repo',
+let result = await version("minor", {
+  cwd: "path/to/repo",
   dryrun: true,
   log: console.log,
 });
@@ -96,6 +96,7 @@ console.log(result.units);
 ```
 
 ### version(input, options?)
+
 Returns: `Promise<Result>`
 
 The `input` is a type or an exact version, same as the CLI.

@@ -47,15 +47,15 @@ bump never writes the config file.
 
 ## Keys
 
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| [`$schema`](#schema) | string | | The JSON schema, for editors. bump ignores it. |
-| [`independent`](#independent) | boolean | `false` | Give each package, or each group, its own version and tag. |
-| [`packages`](#packages) | string, or string[] | your workspace files | Directory globs of the packages. |
-| [`groups`](#groups) | object of string[] | `{}` | Packages that release together. Independent mode only. |
-| [`preid`](#preid) | string | `"next"` | The preid of a new prerelease line. |
-| [`tag`](#tag) | string | `"v{version}"`; `"{name}@{version}"` in independent mode | The tag name. |
-| [`message`](#message) | string | `"v{version}"`; `"release: {tags}"` in independent mode | The subject of the release commit. |
+| Key                           | Type                | Default                                                  | Description                                                |
+| ----------------------------- | ------------------- | -------------------------------------------------------- | ---------------------------------------------------------- |
+| [`$schema`](#schema)          | string              |                                                          | The JSON schema, for editors. bump ignores it.             |
+| [`independent`](#independent) | boolean             | `false`                                                  | Give each package, or each group, its own version and tag. |
+| [`packages`](#packages)       | string, or string[] | your workspace files                                     | Directory globs of the packages.                           |
+| [`groups`](#groups)           | object of string[]  | `{}`                                                     | Packages that release together. Independent mode only.     |
+| [`preid`](#preid)             | string              | `"next"`                                                 | The preid of a new prerelease line.                        |
+| [`tag`](#tag)                 | string              | `"v{version}"`; `"{name}@{version}"` in independent mode | The tag name.                                              |
+| [`message`](#message)         | string              | `"v{version}"`; `"release: {tags}"` in independent mode  | The subject of the release commit.                         |
 
 Any other key is an error.
 
@@ -65,7 +65,7 @@ The URL of the JSON schema:
 
 ```jsonc [bump.json]
 {
-  "$schema": "https://unpkg.com/bump/schema.json"
+  "$schema": "https://unpkg.com/bump/schema.json",
 }
 ```
 
@@ -81,7 +81,7 @@ Directory globs, relative to the root. A string is one glob.
 
 ```jsonc [bump.json]
 {
-  "packages": ["packages/*", "crates/*", "!packages/internal-*"]
+  "packages": ["packages/*", "crates/*", "!packages/internal-*"],
 }
 ```
 
@@ -106,8 +106,8 @@ Group names, each with a list of package names. The packages of a group release 
 {
   "independent": true,
   "groups": {
-    "web": ["@acme/ui", "@acme/app"]
-  }
+    "web": ["@acme/ui", "@acme/app"],
+  },
 }
 ```
 
@@ -124,7 +124,7 @@ The name of each release tag. See [Templates](#templates).
 ```jsonc [bump.json]
 {
   "independent": true,
-  "tag": "{name}-v{version}"
+  "tag": "{name}-v{version}",
 }
 ```
 
@@ -137,7 +137,7 @@ The subject of the release commit. See [Templates](#templates).
 ```jsonc [bump.json]
 {
   "independent": true,
-  "message": "chore: release {tags}"
+  "message": "chore: release {tags}",
 }
 ```
 
@@ -147,11 +147,11 @@ Each annotated tag uses its own tag name as its message.
 
 `tag` and `message` are templates. A placeholder in braces becomes a value:
 
-| Placeholder | Value | `tag` | `message` |
-| --- | --- | --- | --- |
-| `{version}` | The new version of the unit. | Required. | Lockstep mode only. |
-| `{name}` | The name of the unit: the package name, or the group name. | Required in independent mode. Not allowed in lockstep mode. | Not allowed. |
-| `{tags}` | The new tags, in release order, joined with `, `. | Not allowed. | Allowed. |
+| Placeholder | Value                                                      | `tag`                                                       | `message`           |
+| ----------- | ---------------------------------------------------------- | ----------------------------------------------------------- | ------------------- |
+| `{version}` | The new version of the unit.                               | Required.                                                   | Lockstep mode only. |
+| `{name}`    | The name of the unit: the package name, or the group name. | Required in independent mode. Not allowed in lockstep mode. | Not allowed.        |
+| `{tags}`    | The new tags, in release order, joined with `, `.          | Not allowed.                                                | Allowed.            |
 
 - Placeholders are case-sensitive: `{Version}` is an error.
 - A placeholder can occur more than one time.
@@ -173,24 +173,24 @@ $ bump patch
 FAIL "version" was removed: versions come from the manifests in "/private/tmp/acme/bump.json"
 ```
 
-| Problem | Error |
-| --- | --- |
-| `version` key | `"version" was removed: versions come from the manifests` |
-| `single` key | `"single" was removed: use "packages": ["."]` |
-| `all` key | `"all" was removed: use --all` |
-| Unknown key | `Unknown "workspaces" key` |
-| `independent` not a boolean | `"independent" must be a boolean` |
+| Problem                          | Error                                                         |
+| -------------------------------- | ------------------------------------------------------------- |
+| `version` key                    | `"version" was removed: versions come from the manifests`     |
+| `single` key                     | `"single" was removed: use "packages": ["."]`                 |
+| `all` key                        | `"all" was removed: use --all`                                |
+| Unknown key                      | `Unknown "workspaces" key`                                    |
+| `independent` not a boolean      | `"independent" must be a boolean`                             |
 | `packages` empty, or not strings | `"packages" must be a string or a non-empty array of strings` |
-| `groups` not an object | `"groups" must be an object` |
-| An empty group | `"groups.web" must be a non-empty array of package names` |
-| `groups` in lockstep mode | `"groups" needs "independent": true` |
-| Invalid `preid` | `Invalid "preid" value: "1rc"` |
-| Empty `tag` or `message` | `"tag" must be a non-empty string` |
-| Unknown placeholder | `Unknown "{name}" placeholder in "tag"` |
-| Missing placeholder | `Missing "{version}" placeholder in "tag"` |
-| Single brace | `Unmatched brace in "tag"` |
-| Invalid JSONC | `Invalid JSON in "<file>": <parser message>` |
-| Not an object | `"<file>" must hold a JSON object` |
+| `groups` not an object           | `"groups" must be an object`                                  |
+| An empty group                   | `"groups.web" must be a non-empty array of package names`     |
+| `groups` in lockstep mode        | `"groups" needs "independent": true`                          |
+| Invalid `preid`                  | `Invalid "preid" value: "1rc"`                                |
+| Empty `tag` or `message`         | `"tag" must be a non-empty string`                            |
+| Unknown placeholder              | `Unknown "{name}" placeholder in "tag"`                       |
+| Missing placeholder              | `Missing "{version}" placeholder in "tag"`                    |
+| Single brace                     | `Unmatched brace in "tag"`                                    |
+| Invalid JSONC                    | `Invalid JSON in "<file>": <parser message>`                  |
+| Not an object                    | `"<file>" must hold a JSON object`                            |
 
 Each message in the table ends with ` in "<file>"`, except the last two, which name the file at the start.
 
@@ -204,6 +204,6 @@ The package ships the schema as `bump/schema.json`. The URL `https://unpkg.com/b
 
 ```jsonc [bump.json]
 {
-  "$schema": "./node_modules/bump/schema.json"
+  "$schema": "./node_modules/bump/schema.json",
 }
 ```

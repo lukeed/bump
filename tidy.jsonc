@@ -1,0 +1,9 @@
+// https://tidy.lukeed.com/docs/configuration/
+{
+  "$schema": "https://tidy.lukeed.com/2.2.0/schema.json",
+  "ignore": "tidy-ignore",
+  "tabs": false,
+  "handlebars": {
+    "dialect": "tempura",
+  },
+}

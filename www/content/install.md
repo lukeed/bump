@@ -90,7 +90,7 @@ The config file is optional. When you add one, add a `$schema` line. Your editor
 ```jsonc [bump.json]
 {
   "$schema": "https://unpkg.com/bump/schema.json",
-  "independent": true
+  "independent": true,
 }
 ```
 

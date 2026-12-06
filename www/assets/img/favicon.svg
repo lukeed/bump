@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><style>rect{fill:#CB234A}@media (prefers-color-scheme:dark){rect{fill:#F66E60}}</style><rect x="1" y="8" width="4" height="4"/><rect x="6" y="3" width="4" height="4"/><rect x="11" y="8" width="4" height="4"/></svg>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 16 16"
+  shape-rendering="crispEdges"
+><style
+  >rect{fill:#CB234A}@media (prefers-color-scheme:dark){rect{fill:#F66E60}}</style><rect
+    x="1"
+    y="8"
+    width="4"
+    height="4"
+  /><rect x="6" y="3" width="4" height="4" /><rect
+    x="11"
+    y="8"
+    width="4"
+    height="4"
+  /></svg>

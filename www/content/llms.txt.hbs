@@ -6,8 +6,8 @@ bump releases the packages of a git repository. It finds the packages that chang
 {{#each $utils.nav($pages, '') as group}}
 
 ## {{{ group.title }}}
-{{#each group.pages as link}}
-{{#var page = $pages.find(p => p.path === link.path)}}
+  {{#each group.pages as link}}
+    {{#var page = $pages.find(p => p.path === link.path)}}
 - [{{{ link.title }}}]({{{ $utils.url.abs(page.alternates['text/markdown'] ?? page.path) }}}): {{{ $utils.plain(page.summary) }}}
-{{/each}}
+  {{/each}}
 {{/each}}

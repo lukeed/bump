@@ -39,7 +39,7 @@ Set `independent` in the config:
 
 ```jsonc [bump.json]
 {
-  "independent": true
+  "independent": true,
 }
 ```
 
@@ -67,9 +67,9 @@ bump lists the units so that each comes after the units it depends on. Among the
 
 The `tag` and `message` keys of the config set the tag name and the commit subject. Their defaults depend on the mode:
 
-| Mode | `tag` | `message` | Example tag | Example message |
-| --- | --- | --- | --- | --- |
-| Lockstep | `v{version}` | `v{version}` | `v1.3.0` | `v1.3.0` |
+| Mode        | `tag`              | `message`         | Example tag       | Example message                              |
+| ----------- | ------------------ | ----------------- | ----------------- | -------------------------------------------- |
+| Lockstep    | `v{version}`       | `v{version}`      | `v1.3.0`          | `v1.3.0`                                     |
 | Independent | `{name}@{version}` | `release: {tags}` | `@acme/cli@0.4.2` | `release: @acme/core@1.3.0, @acme/cli@0.4.2` |
 
 `{version}` is the new version, `{name}` is the unit name, and `{tags}` is the list of new tags. See [Templates](/config/#templates) for the rules of each placeholder, and [`tag`](/config/#tag) for how bump finds earlier releases by the tag name.
@@ -115,11 +115,11 @@ When a unit is released, bump also releases each unit that depends on it, direct
 
 The command's type is for the changed units and the targets, not for their dependents. A dependent gets:
 
-| Current version of the dependent | A dependency gets a prerelease | Type |
-| --- | --- | --- |
-| stable | no | `patch` |
-| stable | yes | `prepatch` |
-| prerelease | either | `prerelease` |
+| Current version of the dependent | A dependency gets a prerelease | Type         |
+| -------------------------------- | ------------------------------ | ------------ |
+| stable                           | no                             | `patch`      |
+| stable                           | yes                            | `prepatch`   |
+| prerelease                       | either                         | `prerelease` |
 
 See [Prereleases](/prereleases/#dependents) for the preid of a dependent.
 

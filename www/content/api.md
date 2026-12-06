@@ -8,7 +8,7 @@ order: 3
 The `bump` package exports the function that the CLI runs. Use it to release from a script, with the same rules and the same result.
 
 ```ts
-import { version, Interrupt } from 'bump';
+import { version, Interrupt } from "bump";
 ```
 
 The package runs on Bun 1.4 or later. See [Install](/install/).
@@ -16,15 +16,15 @@ The package runs on Bun 1.4 or later. See [Install](/install/).
 ## Example
 
 ```ts
-import { version } from 'bump';
+import { version } from "bump";
 
-let result = await version('minor', {
-  cwd: 'path/to/repo',
+let result = await version("minor", {
+  cwd: "path/to/repo",
   dryrun: true,
   log: (line, kind) => console.log(kind, line),
 });
 
-console.log(result.units.map(unit => unit.tag));
+console.log(result.units.map((unit) => unit.tag));
 ```
 
 For the repository of the [JSON output](/json/#example) example, this prints:
@@ -54,21 +54,21 @@ A type (`major`, `minor`, `patch`, `premajor`, `preminor`, `prepatch`, `prerelea
 
 Type: `Options`
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `cwd` | `string` | `'.'` | The directory to start from. The same as `--cwd`. |
-| `targets` | `string[]` | `[]` | Package or group names to release. Independent mode only. See [Targets](/cli/#targets). |
-| `all` | `boolean` | `false` | Release every unit, changed or not. The same as `--all`. |
-| `preid` | `string` | | The preid of a new prerelease line. The same as `--preid`. |
-| `adopt` | `boolean` | `false` | Release the units that have no tag, as changed. The same as `--adopt`. |
-| `dryrun` | `boolean` | `false` | Do every check, and write nothing. The same as `--dryrun`. |
-| `log` | `function` | | Gets each log line and its kind. See [Log](#log). |
-| `color` | `boolean` | `false` | Add ANSI colors to the log lines. |
-| `independent` | `boolean` | | Replaces [`independent`](/config/#independent) of the config file. |
-| `packages` | `string \| string[]` | | Replaces [`packages`](/config/#packages) of the config file. |
-| `groups` | `Record<string, string[]>` | | Replaces [`groups`](/config/#groups) of the config file. |
-| `tag` | `string` | | Replaces [`tag`](/config/#tag) of the config file. |
-| `message` | `string` | | Replaces [`message`](/config/#message) of the config file. |
+| Option        | Type                       | Default | Description                                                                             |
+| ------------- | -------------------------- | ------- | --------------------------------------------------------------------------------------- |
+| `cwd`         | `string`                   | `'.'`   | The directory to start from. The same as `--cwd`.                                       |
+| `targets`     | `string[]`                 | `[]`    | Package or group names to release. Independent mode only. See [Targets](/cli/#targets). |
+| `all`         | `boolean`                  | `false` | Release every unit, changed or not. The same as `--all`.                                |
+| `preid`       | `string`                   |         | The preid of a new prerelease line. The same as `--preid`.                              |
+| `adopt`       | `boolean`                  | `false` | Release the units that have no tag, as changed. The same as `--adopt`.                  |
+| `dryrun`      | `boolean`                  | `false` | Do every check, and write nothing. The same as `--dryrun`.                              |
+| `log`         | `function`                 |         | Gets each log line and its kind. See [Log](#log).                                       |
+| `color`       | `boolean`                  | `false` | Add ANSI colors to the log lines.                                                       |
+| `independent` | `boolean`                  |         | Replaces [`independent`](/config/#independent) of the config file.                      |
+| `packages`    | `string \| string[]`       |         | Replaces [`packages`](/config/#packages) of the config file.                            |
+| `groups`      | `Record<string, string[]>` |         | Replaces [`groups`](/config/#groups) of the config file.                                |
+| `tag`         | `string`                   |         | Replaces [`tag`](/config/#tag) of the config file.                                      |
+| `message`     | `string`                   |         | Replaces [`message`](/config/#message) of the config file.                              |
 
 bump still reads the config file. An option replaces the same key of the file, and the other keys of the file stay. The same rules apply to an option as to its key in the file.
 
@@ -80,18 +80,18 @@ There is no `json` or `quiet` option. The function always returns the result, an
 
 With `log`, bump calls it once for each line, with the line and its kind:
 
-| Kind | Lines |
-| --- | --- |
+| Kind     | Lines                                                                  |
+| -------- | ---------------------------------------------------------------------- |
 | `'plan'` | The `BUMP` and `EDIT` lines, and the member lines below a `BUMP` line. |
-| `'done'` | The `DONE` line, and the `Tagged` line below it. |
-| `'warn'` | Each line of a `WARN` block. |
+| `'done'` | The `DONE` line, and the `Tagged` line below it.                       |
+| `'warn'` | Each line of a `WARN` block.                                           |
 
 The CLI prints `plan` and `done` lines on stdout and `warn` lines on stderr. To do the same:
 
 ```ts
-await version('patch', {
+await version("patch", {
   log: (line, kind) => {
-    if (kind === 'warn') console.error(line);
+    if (kind === "warn") console.error(line);
     else console.log(line);
   },
 });
@@ -107,7 +107,7 @@ bump throws an `Error` with the same message that the CLI prints after `FAIL`. S
 
 ```ts
 try {
-  await version('minor', { cwd: 'path/to/repo' });
+  await version("minor", { cwd: "path/to/repo" });
 } catch (err) {
   console.error((err as Error).message);
   process.exitCode = 1;
@@ -119,7 +119,7 @@ Some messages name a CLI flag or `bump.json`, such as `Cannot use --preid with "
 An error in an option that replaces a config key ends with `in the options`:
 
 ```ts
-await version('minor', { independent: true, tag: 'v{version}' });
+await version("minor", { independent: true, tag: "v{version}" });
 // Error: Missing "{name}" placeholder in "tag" in the options
 ```
 
@@ -139,14 +139,14 @@ When a step of the release fails, bump undoes the release before it throws. The 
 While bump writes the files, commits, and tags, it listens for `SIGINT` and `SIGTERM`. A signal does not stop the process then. bump finishes the current step, undoes the release, and throws an `Interrupt`. Your code decides what to do next:
 
 ```ts
-import { version, Interrupt } from 'bump';
+import { version, Interrupt } from "bump";
 
 try {
-  await version('patch');
+  await version("patch");
 } catch (err) {
   if (err instanceof Interrupt) {
     console.error(err.message);
-    process.exit(err.signal === 'SIGINT' ? 130 : 143);
+    process.exit(err.signal === "SIGINT" ? 130 : 143);
   }
   throw err;
 }
@@ -157,13 +157,21 @@ The message is `Stopped by SIGINT` or `Stopped by SIGTERM`, then the undo line. 
 ## Types
 
 ```ts
-export type Type = 'major' | 'minor' | 'patch' | 'premajor' | 'preminor' | 'prepatch' | 'prerelease';
+export type Type =
+  | "major"
+  | "minor"
+  | "patch"
+  | "premajor"
+  | "preminor"
+  | "prepatch"
+  | "prerelease";
 
-export type Ecosystem = 'npm' | 'cargo';
+export type Ecosystem = "npm" | "cargo";
 
-export type Kind = 'plan' | 'done' | 'warn';
+export type Kind = "plan" | "done" | "warn";
 
-export type Reason = 'target' | 'first' | 'adopted' | 'changed' | 'all' | 'dependent';
+export type Reason =
+  "target" | "first" | "adopted" | "changed" | "all" | "dependent";
 
 export type Config = {
   $schema?: string;
@@ -175,7 +183,7 @@ export type Config = {
   message?: string;
 };
 
-export type Options = Omit<Config, '$schema' | 'preid'> & {
+export type Options = Omit<Config, "$schema" | "preid"> & {
   cwd?: string;
   targets?: string[];
   all?: boolean;
@@ -188,7 +196,7 @@ export type Options = Omit<Config, '$schema' | 'preid'> & {
 
 export type Result = {
   dryrun: boolean;
-  type: Type | 'exact';
+  type: Type | "exact";
   commit: string | null;
   message: string | null;
   units: Result.Unit[];
@@ -199,7 +207,7 @@ export type Result = {
 export namespace Result {
   type Unit = {
     name: string | null;
-    type: Type | 'exact';
+    type: Type | "exact";
     tag: string;
     from: string;
     to: string;
@@ -225,27 +233,30 @@ export namespace Result {
 }
 
 export class Interrupt extends Error {
-  signal: 'SIGINT' | 'SIGTERM';
-  constructor(signal: 'SIGINT' | 'SIGTERM');
+  signal: "SIGINT" | "SIGTERM";
+  constructor(signal: "SIGINT" | "SIGTERM");
 }
 
-export function version(input: Type | string, options?: Options): Promise<Result>;
+export function version(
+  input: Type | string,
+  options?: Options,
+): Promise<Result>;
 ```
 
 `Config` is the shape of the [config file](/config/). Use it to type a config that you build in code:
 
 ```ts
-import type { Config } from 'bump';
+import type { Config } from "bump";
 
-let config: Config = { independent: true, tag: '{name}@{version}' };
+let config: Config = { independent: true, tag: "{name}@{version}" };
 ```
 
 See [JSON output](/json/#fields) for each field of `Result`.
 
 ## Package exports
 
-| Export | File |
-| --- | --- |
-| `bump` | `index.js`, with the types in `index.d.ts` |
-| `bump/schema.json` | The JSON schema of the config file. See [Schema file](/config/#schema-file). |
-| `bump/package.json` | The package manifest. |
+| Export              | File                                                                         |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `bump`              | `index.js`, with the types in `index.d.ts`                                   |
+| `bump/schema.json`  | The JSON schema of the config file. See [Schema file](/config/#schema-file). |
+| `bump/package.json` | The package manifest.                                                        |

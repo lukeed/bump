@@ -206,8 +206,8 @@ FAIL Crates "acme-cli", "acme-core" share [workspace.package] version; name them
 {
   "independent": true,
   "groups": {
-    "acme": ["acme-core"]
-  }
+    "acme": ["acme-core"],
+  },
 }
 ```
 
@@ -297,12 +297,12 @@ FAIL Missing "yarn" binary to update "/private/tmp/acme/yarn.lock"
 
 These errors come from the manifests:
 
-| Error | Cause |
-| --- | --- |
-| `No packages found` | No glob of `packages`, and no workspace file, matches a directory with a manifest. See [`packages`](/config/#packages). |
-| `No versioned packages found` | No package has a version. |
-| `Invalid version "1.2" in "<file>"` | A version is not a full semver version. |
-| `Two packages are named "@acme/ui": "<file>" and "<file>"` | Two manifests have the same name. |
+| Error                                                      | Cause                                                                                                                   |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `No packages found`                                        | No glob of `packages`, and no workspace file, matches a directory with a manifest. See [`packages`](/config/#packages). |
+| `No versioned packages found`                              | No package has a version.                                                                                               |
+| `Invalid version "1.2" in "<file>"`                        | A version is not a full semver version.                                                                                 |
+| `Two packages are named "@acme/ui": "<file>" and "<file>"` | Two manifests have the same name.                                                                                       |
 
 A manifest without a name is not an error. bump skips it with a warning. Here `packages/core/package.json` has no `name`, and the only other package, `@acme/docs`, has no version:
 
@@ -316,12 +316,12 @@ FAIL No versioned packages found
 
 When a step of the release fails, bump undoes the release. See [Undo](/how-it-works/#undo). The message names the step and the cause:
 
-| Message | Cause |
-| --- | --- |
-| `Could not commit: <output>` | A git hook, such as `pre-commit`, failed, or git has no identity. |
-| `Could not create tag "v1.2.1": <output>` | git could not make the tag. Often, tag signing failed. |
+| Message                                          | Cause                                                               |
+| ------------------------------------------------ | ------------------------------------------------------------------- |
+| `Could not commit: <output>`                     | A git hook, such as `pre-commit`, failed, or git has no identity.   |
+| `Could not create tag "v1.2.1": <output>`        | git could not make the tag. Often, tag signing failed.              |
 | `Could not update "package-lock.json": <output>` | The lockfile command failed. See [Lockfiles](/lockfiles/#failures). |
-| `Stopped by SIGINT`, `Stopped by SIGTERM` | A signal stopped the release. The exit code is `130` or `143`. |
+| `Stopped by SIGINT`, `Stopped by SIGTERM`        | A signal stopped the release. The exit code is `130` or `143`.      |
 
 `<output>` is the first `error:` or `fatal:` line of the output of git or of the tool, without that prefix. Without such a line, it is the first line.
 

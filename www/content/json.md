@@ -95,15 +95,15 @@ With `--quiet`, warnings still go to stderr.
 
 ## Fields
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `dryrun` | boolean | `true` with `--dryrun`. |
-| `type` | string | The type that you gave, such as `"minor"`, or `"exact"` for an exact version. |
-| `commit` | string or `null` | The full SHA of the release commit. `null` for a dry run, and when nothing is released. |
-| `message` | string or `null` | The subject of the release commit. For a dry run, the subject that bump would use. `null` when nothing is released. |
-| `units` | array | The released units, in release order. Empty when nothing is released. |
-| `ranges` | array | Every range edit, in the order of the log. |
-| `files` | string[] | Every file that bump wrote, sorted. For a dry run, every file that it would write, and each npm lockfile that it would run a command for, changed or not. |
+| Field     | Type             | Description                                                                                                                                               |
+| --------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dryrun`  | boolean          | `true` with `--dryrun`.                                                                                                                                   |
+| `type`    | string           | The type that you gave, such as `"minor"`, or `"exact"` for an exact version.                                                                             |
+| `commit`  | string or `null` | The full SHA of the release commit. `null` for a dry run, and when nothing is released.                                                                   |
+| `message` | string or `null` | The subject of the release commit. For a dry run, the subject that bump would use. `null` when nothing is released.                                       |
+| `units`   | array            | The released units, in release order. Empty when nothing is released.                                                                                     |
+| `ranges`  | array            | Every range edit, in the order of the log.                                                                                                                |
+| `files`   | string[]         | Every file that bump wrote, sorted. For a dry run, every file that it would write, and each npm lockfile that it would run a command for, changed or not. |
 
 There is no `prerelease` field. A version with a `-` part, such as `1.3.0-next.0`, is a prerelease.
 
@@ -111,37 +111,37 @@ All paths are relative to the top level of the git repository, and use `/`.
 
 ### `units[]`
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string or `null` | The group name or the package name. `null` in lockstep mode. |
-| `type` | string | The type that bump applied to this unit. A dependent gets `patch`, `prepatch`, or `prerelease`, not the type that you gave. `"exact"` for an exact version. See [Dependents](/modes/#dependents). |
-| `tag` | string | The new tag. |
-| `from` | string | The current version. |
-| `to` | string | The new version. |
-| `reason` | string | Why bump selected the unit: `target`, `first`, `adopted`, `changed`, `all`, or `dependent`. See [Reasons](/how-it-works/#reasons). |
-| `packages` | array | The members, in release order. |
+| Field      | Type             | Description                                                                                                                                                                                       |
+| ---------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`     | string or `null` | The group name or the package name. `null` in lockstep mode.                                                                                                                                      |
+| `type`     | string           | The type that bump applied to this unit. A dependent gets `patch`, `prepatch`, or `prerelease`, not the type that you gave. `"exact"` for an exact version. See [Dependents](/modes/#dependents). |
+| `tag`      | string           | The new tag.                                                                                                                                                                                      |
+| `from`     | string           | The current version.                                                                                                                                                                              |
+| `to`       | string           | The new version.                                                                                                                                                                                  |
+| `reason`   | string           | Why bump selected the unit: `target`, `first`, `adopted`, `changed`, `all`, or `dependent`. See [Reasons](/how-it-works/#reasons).                                                                |
+| `packages` | array            | The members, in release order.                                                                                                                                                                    |
 
 ### `units[].packages[]`
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | The package name. |
-| `ecosystem` | string | `"npm"` for a `package.json`, `"cargo"` for a `Cargo.toml`. |
-| `dir` | string | The package directory. The root is `"."`. |
-| `publish` | boolean | `false` for an npm package with `"private": true`, and for a crate with `publish = false` or `publish = []`. Else `true`. |
+| Field       | Type    | Description                                                                                                               |
+| ----------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `name`      | string  | The package name.                                                                                                         |
+| `ecosystem` | string  | `"npm"` for a `package.json`, `"cargo"` for a `Cargo.toml`.                                                               |
+| `dir`       | string  | The package directory. The root is `"."`.                                                                                 |
+| `publish`   | boolean | `false` for an npm package with `"private": true`, and for a crate with `publish = false` or `publish = []`. Else `true`. |
 
 bump does not publish. Use `publish` to decide which packages your script publishes.
 
 ### `ranges[]`
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `file` | string | The manifest that holds the range. |
-| `package` | string or `null` | The package that lists the dependency. `null` for `[workspace.dependencies]` in a `Cargo.toml`. |
-| `dependency` | string | The name of the dependency. |
-| `field` | string | The npm field, such as `"dependencies"`, or the Cargo table, such as `"dependencies"`, `"workspace.dependencies"`, or `"target.'cfg(unix)'.dependencies"`. |
-| `from` | string | The old range. |
-| `to` | string | The new range. |
+| Field        | Type             | Description                                                                                                                                                |
+| ------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `file`       | string           | The manifest that holds the range.                                                                                                                         |
+| `package`    | string or `null` | The package that lists the dependency. `null` for `[workspace.dependencies]` in a `Cargo.toml`.                                                            |
+| `dependency` | string           | The name of the dependency.                                                                                                                                |
+| `field`      | string           | The npm field, such as `"dependencies"`, or the Cargo table, such as `"dependencies"`, `"workspace.dependencies"`, or `"target.'cfg(unix)'.dependencies"`. |
+| `from`       | string           | The old range.                                                                                                                                             |
+| `to`         | string           | The new range.                                                                                                                                             |
 
 ### `files`
 

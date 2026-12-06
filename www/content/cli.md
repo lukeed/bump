@@ -25,15 +25,15 @@ bump minor --json
 
 The first argument is required. It is a type or an exact version.
 
-| Type | From `1.2.3` | From `1.3.0-next.2` |
-| --- | --- | --- |
-| `major` | `2.0.0` | `2.0.0` |
-| `minor` | `1.3.0` | `1.3.0` |
-| `patch` | `1.2.4` | `1.3.0` |
-| `premajor` | `2.0.0-next.0` | `2.0.0-next.0` |
-| `preminor` | `1.3.0-next.0` | `1.4.0-next.0` |
-| `prepatch` | `1.2.4-next.0` | `1.3.1-next.0` |
-| `prerelease` | `1.2.4-next.0` | `1.3.0-next.3` |
+| Type         | From `1.2.3`   | From `1.3.0-next.2` |
+| ------------ | -------------- | ------------------- |
+| `major`      | `2.0.0`        | `2.0.0`             |
+| `minor`      | `1.3.0`        | `1.3.0`             |
+| `patch`      | `1.2.4`        | `1.3.0`             |
+| `premajor`   | `2.0.0-next.0` | `2.0.0-next.0`      |
+| `preminor`   | `1.3.0-next.0` | `1.4.0-next.0`      |
+| `prepatch`   | `1.2.4-next.0` | `1.3.1-next.0`      |
+| `prerelease` | `1.2.4-next.0` | `1.3.0-next.3`      |
 
 The types are case-insensitive, so `PATCH` is the same as `patch`. See [Prereleases](/prereleases/) for the preid rules.
 
@@ -69,17 +69,17 @@ bump releases each target, changed or not, and each unit that depends on a targe
 
 ## Options
 
-| Option | Alias | Value | Description |
-| --- | --- | --- | --- |
-| `--all` | `-A` | | Release every unit, changed or not. |
-| `--preid` | | `<id>` | The preid of a new prerelease line. The default is the `preid` of the [config](/config/#preid), else `next`. See [Prereleases](/prereleases/). |
-| `--adopt` | | | Release the units that have no tag for their manifest version, as changed. See [No tag found](/errors/#no-tag-found). |
-| `--dryrun` | `-D` | | Do every check, print the release, and write nothing. |
-| `--json` | | | Print the result as JSON on stdout. See [JSON output](/json/). |
-| `--quiet` | `-q` | | Print only the new tags, the warnings, and the failures. See [Quiet](#quiet). |
-| `--cwd` | `-C` | `<dir>` | The directory to start from. The default is `.`. |
-| `--version` | `-v` | | Print `bump, v<version>`, and exit. |
-| `--help` | `-h` | | Print the [help text](#help-text), and exit. |
+| Option      | Alias | Value   | Description                                                                                                                                    |
+| ----------- | ----- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--all`     | `-A`  |         | Release every unit, changed or not.                                                                                                            |
+| `--preid`   |       | `<id>`  | The preid of a new prerelease line. The default is the `preid` of the [config](/config/#preid), else `next`. See [Prereleases](/prereleases/). |
+| `--adopt`   |       |         | Release the units that have no tag for their manifest version, as changed. See [No tag found](/errors/#no-tag-found).                          |
+| `--dryrun`  | `-D`  |         | Do every check, print the release, and write nothing.                                                                                          |
+| `--json`    |       |         | Print the result as JSON on stdout. See [JSON output](/json/).                                                                                 |
+| `--quiet`   | `-q`  |         | Print only the new tags, the warnings, and the failures. See [Quiet](#quiet).                                                                  |
+| `--cwd`     | `-C`  | `<dir>` | The directory to start from. The default is `.`.                                                                                               |
+| `--version` | `-v`  |         | Print `bump, v<version>`, and exit.                                                                                                            |
+| `--help`    | `-h`  |         | Print the [help text](#help-text), and exit.                                                                                                   |
 
 `--cwd` can point to any directory in the repository. bump searches upward from it for the config file. See [Config file](/config/#config-file).
 
@@ -107,11 +107,11 @@ FAIL Option --all takes no value
 
 These combinations are errors:
 
-| Combination | Error |
-| --- | --- |
-| `--all` with targets | `Cannot combine --all with targets` |
-| `--preid` with `major`, `minor`, `patch`, or an exact version | `Cannot use --preid with "patch"` |
-| Targets in lockstep mode | `Targets need "independent": true in bump.json` |
+| Combination                                                   | Error                                           |
+| ------------------------------------------------------------- | ----------------------------------------------- |
+| `--all` with targets                                          | `Cannot combine --all with targets`             |
+| `--preid` with `major`, `minor`, `patch`, or an exact version | `Cannot use --preid with "patch"`               |
+| Targets in lockstep mode                                      | `Targets need "independent": true in bump.json` |
 
 A preid must match `^[A-Za-z][0-9A-Za-z-]*$`: a letter, then only letters, digits, and `-`. Else bump stops with `Invalid --preid value: "1rc"`.
 
@@ -119,13 +119,13 @@ A preid must match `^[A-Za-z][0-9A-Za-z-]*$`: a letter, then only letters, digit
 
 Each line of the log starts with a 4-letter label:
 
-| Label | Stream | Meaning |
-| --- | --- | --- |
+| Label  | Stream | Meaning                                                                                              |
+| ------ | ------ | ---------------------------------------------------------------------------------------------------- |
 | `BUMP` | stdout | A unit to release: its name, its current and new versions, and its [reason](/how-it-works/#reasons). |
-| `EDIT` | stdout | A dependency range that changes. |
-| `DONE` | stdout | The result: the commit and the tags, the end of a dry run, or nothing to release. |
-| `WARN` | stderr | A warning. The release continues. |
-| `FAIL` | stderr | An error. bump changed nothing, or undid its changes. |
+| `EDIT` | stdout | A dependency range that changes.                                                                     |
+| `DONE` | stdout | The result: the commit and the tags, the end of a dry run, or nothing to release.                    |
+| `WARN` | stderr | A warning. The release continues.                                                                    |
+| `FAIL` | stderr | An error. bump changed nothing, or undid its changes.                                                |
 
 With `--json`, every log line goes to stderr, and stdout holds only the JSON.
 
@@ -202,12 +202,12 @@ When stdout closes early, as in `bump patch | head -1`, bump ignores it and fini
 
 ## Exit codes
 
-| Code | Meaning |
-| --- | --- |
-| `0` | bump made a release, finished a dry run, or found nothing to release. `--help` and `--version` also exit with `0`. |
-| `1` | An error. See [Errors](/errors/). |
-| `130` | A `SIGINT` (for example, Ctrl+C) stopped the release. bump undid it first. |
-| `143` | A `SIGTERM` stopped the release. bump undid it first. |
+| Code  | Meaning                                                                                                            |
+| ----- | ------------------------------------------------------------------------------------------------------------------ |
+| `0`   | bump made a release, finished a dry run, or found nothing to release. `--help` and `--version` also exit with `0`. |
+| `1`   | An error. See [Errors](/errors/).                                                                                  |
+| `130` | A `SIGINT` (for example, Ctrl+C) stopped the release. bump undid it first.                                         |
+| `143` | A `SIGTERM` stopped the release. bump undid it first.                                                              |
 
 ```console
 $ bump patch

@@ -8,8 +8,5 @@
     "skipLibCheck": true,
     "types": ["bun", "node"]
   },
-  "include": [
-    "src",
-    "index.d.ts"
-  ]
+  "include": ["src", "index.d.ts"]
 }

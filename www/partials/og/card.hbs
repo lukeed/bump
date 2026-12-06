@@ -1,25 +1,64 @@
 {{#var docs = !!$page.params.group}}
-{{#var title = docs ? $page.title : 'Version, commit, and tag the packages that changed.'}}
+{{#var title = docs
+  ? $page.title
+  : "Version, commit, and tag the packages that changed."}}
 {{#var long = title.length > 22}}
 <style>
-	@font-face { font-family: Mona Sans; src: url(fonts/mona-sans-800.woff) format('woff'); font-weight: 800 }
-	@font-face { font-family: Mona Sans; src: url(fonts/mona-sans-500.woff) format('woff'); font-weight: 500 }
-	@font-face { font-family: JetBrains Mono; src: url(fonts/jetbrains-mono-700.woff) format('woff'); font-weight: 700 }
+  @font-face {
+    font-family: Mona Sans;
+    src: url(fonts/mona-sans-800.woff) format("woff");
+    font-weight: 800;
+  }
+  @font-face {
+    font-family: Mona Sans;
+    src: url(fonts/mona-sans-500.woff) format("woff");
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: JetBrains Mono;
+    src: url(fonts/jetbrains-mono-700.woff) format("woff");
+    font-weight: 700;
+  }
 </style>
-<div style="display: flex; flex-direction: column; position: relative; width: 1200px; height: 630px; padding: 64px 76px; box-sizing: border-box; background: #0A0811">
-	<img src="img/horizon.png" width="1200" height="630" style="position: absolute; left: 0; top: 0"/>
-	<div style="display: flex; justify-content: space-between; align-items: center">
-		<div style="display: flex; align-items: center">
-			{{#partial src="mark" size=58 fill="#F08A5D"}}
-			<div style="display: flex; margin-left: 18px; color: #F6F1E9; font-family: Mona Sans; font-weight: 800; font-size: 48px; letter-spacing: -1.5px">bump</div>
-		</div>
-		{{#if docs}}
-		<div style="display: flex; padding: 10px 20px; border-radius: 999px; border: 2px solid #3A3150; color: #D9D2E6; font-family: JetBrains Mono; font-weight: 700; font-size: 22px; letter-spacing: 2px; text-transform: uppercase">{{ $page.params.group }}</div>
-		{{/if}}
-	</div>
-	<div style="display: flex; margin-top: {{ docs ? 84 : 70 }}px; max-width: 1040px; color: #F6F1E9; font-family: Mona Sans; font-weight: 800; font-size: {{ docs ? (long ? 84 : 104) : 76 }}px; letter-spacing: {{ docs ? -3.5 : -2.5 }}px; line-height: 1.04">{{ title }}</div>
-	{{#if docs}}
-	<div style="display: flex; margin-top: 22px; max-width: 920px; color: #B9B0C8; font-family: Mona Sans; font-weight: 500; font-size: 28px; line-height: 1.4">{{ $utils.excerpt($utils.plain($page.summary), 110) }}</div>
-	{{/if}}
-	<div style="display: flex; margin-top: 26px; color: #8F86A3; font-family: JetBrains Mono; font-weight: 700; font-size: 22px">{{ $page.url.replace(/^https?:\/\//, '').replace(/\/$/, '') }}</div>
+<div
+  style="display: flex; flex-direction: column; position: relative; width: 1200px; height: 630px; padding: 64px 76px; box-sizing: border-box; background: #0A0811"
+>
+  <img
+    src="img/horizon.png"
+    width="1200"
+    height="630"
+    style="position: absolute; left: 0; top: 0"
+  />
+  <div
+    style="display: flex; justify-content: space-between; align-items: center"
+  >
+    <div style="display: flex; align-items: center">
+      {{#partial src="mark" size=58 fill="#F08A5D"}}
+      <div
+        style="display: flex; margin-left: 18px; color: #F6F1E9; font-family: Mona Sans; font-weight: 800; font-size: 48px; letter-spacing: -1.5px"
+      >bump</div>
+    </div>
+    {{#if docs}}
+      <div
+        style="display: flex; padding: 10px 20px; border-radius: 999px; border: 2px solid #3A3150; color: #D9D2E6; font-family: JetBrains Mono; font-weight: 700; font-size: 22px; letter-spacing: 2px; text-transform: uppercase"
+      >{{ $page.params.group }}</div>
+    {{/if}}
+  </div>
+  <div
+    style="display: flex; margin-top: {{
+      docs ? 84 : 70
+    }}px; max-width: 1040px; color: #F6F1E9; font-family: Mona Sans; font-weight: 800; font-size: {{
+      docs ? (long ? 84 : 104) : 76
+    }}px; letter-spacing: {{
+      docs ? -3.5 : -2.5
+    }}px; line-height: 1.04"
+  >{{ title }}</div>
+  {{#if docs}}
+    <div
+      style="display: flex; margin-top: 22px; max-width: 920px; color: #B9B0C8; font-family: Mona Sans; font-weight: 500; font-size: 28px; line-height: 1.4"
+    >{{ $utils.excerpt($utils.plain($page.summary), 110) }}</div>
+  {{/if}}
+  <div
+    style="display: flex; margin-top: 26px; color: #8F86A3; font-family: JetBrains Mono; font-weight: 700; font-size: 22px"
+  >{{ $page.url.replace(/^https?:\/\//, "").replace(/\/$/, "") }}</div>
 </div>

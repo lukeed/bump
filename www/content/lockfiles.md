@@ -9,13 +9,13 @@ A lockfile can record the versions of your own packages and the ranges between t
 
 ## Which lockfiles
 
-| Lockfile | How bump updates it |
-| --- | --- |
-| `Cargo.lock` | bump edits the text. |
-| `package-lock.json` | bump runs `npm`. |
-| `bun.lock` or `bun.lockb` | bump runs `bun`. |
-| `pnpm-lock.yaml` | bump runs `pnpm`. |
-| `yarn.lock`, Yarn 2 or later | bump runs `yarn`. |
+| Lockfile                     | How bump updates it  |
+| ---------------------------- | -------------------- |
+| `Cargo.lock`                 | bump edits the text. |
+| `package-lock.json`          | bump runs `npm`.     |
+| `bun.lock` or `bun.lockb`    | bump runs `bun`.     |
+| `pnpm-lock.yaml`             | bump runs `pnpm`.    |
+| `yarn.lock`, Yarn 2 or later | bump runs `yarn`.    |
 
 bump updates only a lockfile that git tracks. A lockfile that git does not track stays as it is.
 
@@ -45,12 +45,12 @@ When git does not track `Cargo.lock`, bump does not write it. Cargo makes it aga
 
 The npm lockfile formats belong to their package managers. So bump runs the package manager to update them, and does not edit them as text. It runs each command in the [root](/config/#config-file):
 
-| Lockfile | Command |
-| --- | --- |
-| `package-lock.json` | `npm install --package-lock-only --ignore-scripts` |
-| `bun.lock` or `bun.lockb` | `bun install --lockfile-only --ignore-scripts` |
-| `pnpm-lock.yaml` | `pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile` |
-| `yarn.lock`, Yarn 2 or later | `yarn install --mode=update-lockfile --no-immutable` |
+| Lockfile                     | Command                                                              |
+| ---------------------------- | -------------------------------------------------------------------- |
+| `package-lock.json`          | `npm install --package-lock-only --ignore-scripts`                   |
+| `bun.lock` or `bun.lockb`    | `bun install --lockfile-only --ignore-scripts`                       |
+| `pnpm-lock.yaml`             | `pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile` |
+| `yarn.lock`, Yarn 2 or later | `yarn install --mode=update-lockfile --no-immutable`                 |
 
 - bump runs them only when the release changes an npm package: a new version, or a new range in a `package.json`. A release of only crates runs none of them.
 - With more than one lockfile, bump runs each command, in the order of the table.

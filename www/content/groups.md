@@ -15,8 +15,8 @@ Set `independent`, and list the members of each group by package name:
 {
   "independent": true,
   "groups": {
-    "web": ["@acme/ui", "@acme/app"]
-  }
+    "web": ["@acme/ui", "@acme/app"],
+  },
 }
 ```
 
@@ -107,14 +107,14 @@ See [No tag found](/errors/#no-tag-found) for the two ways out.
 
 Each of these stops bump before it writes a file:
 
-| Problem | Message |
-| --- | --- |
-| A member is not a package. | `Unknown package "@acme/nope" in group "web"` |
-| A member has no version. | `Package "@acme/docs" in group "web" has no version` |
-| A package is in two groups. | `Package "@acme/ui" is in groups "web" and "ui"` |
-| The group has the name of a package that is not its member. | `Group "@acme/core" has the name of a package that is not its member` |
-| The members have different versions. | `The members of "web" must share one version`, then each member and its version |
-| A group is empty. | `"groups.web" must be a non-empty array of package names in "<file>"` |
-| `groups` in lockstep mode. | `"groups" needs "independent": true in "<file>"` |
+| Problem                                                     | Message                                                                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| A member is not a package.                                  | `Unknown package "@acme/nope" in group "web"`                                   |
+| A member has no version.                                    | `Package "@acme/docs" in group "web" has no version`                            |
+| A package is in two groups.                                 | `Package "@acme/ui" is in groups "web" and "ui"`                                |
+| The group has the name of a package that is not its member. | `Group "@acme/core" has the name of a package that is not its member`           |
+| The members have different versions.                        | `The members of "web" must share one version`, then each member and its version |
+| A group is empty.                                           | `"groups.web" must be a non-empty array of package names in "<file>"`           |
+| `groups` in lockstep mode.                                  | `"groups" needs "independent": true in "<file>"`                                |
 
 Crates that share `[workspace.package] version` have more rules. See [Cargo workspaces](/cargo/#shared-versions).

@@ -24,11 +24,11 @@ DONE Committed d90797e v1.3.0-next.0
 
 From a stable `1.2.3`:
 
-| Type | New version |
-| --- | --- |
-| `premajor` | `2.0.0-next.0` |
-| `preminor` | `1.3.0-next.0` |
-| `prepatch` | `1.2.4-next.0` |
+| Type         | New version                            |
+| ------------ | -------------------------------------- |
+| `premajor`   | `2.0.0-next.0`                         |
+| `preminor`   | `1.3.0-next.0`                         |
+| `prepatch`   | `1.2.4-next.0`                         |
 | `prerelease` | `1.2.4-next.0`, the same as `prepatch` |
 
 ## Continue a line
@@ -75,13 +75,13 @@ DONE Committed cbfb77e v1.3.0
      Tagged v1.3.0
 ```
 
-| Current | Type | New version | Rule |
-| --- | --- | --- | --- |
-| `1.3.0-next.2` | `patch` | `1.3.0` | Always graduates. |
-| `1.3.0-next.2` | `minor` | `1.3.0` | Graduates when the patch number is `0`. |
-| `1.3.1-next.0` | `minor` | `1.4.0` | |
-| `2.0.0-next.3` | `major` | `2.0.0` | Graduates when the minor and patch numbers are `0`. |
-| `1.3.0-next.2` | `major` | `2.0.0` | |
+| Current        | Type    | New version | Rule                                                |
+| -------------- | ------- | ----------- | --------------------------------------------------- |
+| `1.3.0-next.2` | `patch` | `1.3.0`     | Always graduates.                                   |
+| `1.3.0-next.2` | `minor` | `1.3.0`     | Graduates when the patch number is `0`.             |
+| `1.3.1-next.0` | `minor` | `1.4.0`     |                                                     |
+| `2.0.0-next.3` | `major` | `2.0.0`     | Graduates when the minor and patch numbers are `0`. |
+| `1.3.0-next.2` | `major` | `2.0.0`     |                                                     |
 
 ## Which preid
 
@@ -93,7 +93,7 @@ When a type starts a line, bump takes the first of:
 
 ```jsonc [bump.json]
 {
-  "preid": "beta"
+  "preid": "beta",
 }
 ```
 

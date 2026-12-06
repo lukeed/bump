@@ -1,4 +1,7 @@
-/** GLSL helpers that every effect shader shares: ordered dither thresholds, value noise, OKLCH to sRGB, and a rounded box. */
+/**
+ * GLSL helpers that every effect shader shares: ordered dither thresholds,
+ * value noise, OKLCH to sRGB, and a rounded box.
+ */
 export const LIB = `
 precision highp float;
 float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }
@@ -26,87 +29,128 @@ float roundedBox(vec2 p, vec2 size, float r) {
 `;
 
 export type Program = {
-	gl: WebGLRenderingContext;
-	uniform(name: string): WebGLUniformLocation | null;
-	dispose(): void;
+  gl: WebGLRenderingContext;
+  uniform(name: string): WebGLUniformLocation | null;
+  dispose(): void;
 };
 
 /**
- * A WebGL program that draws `frag` over the whole canvas, or undefined when WebGL is not available.
- * @example let p = program(canvas, 'void main() { gl_FragColor = vec4(1.0); }');
+ * A WebGL program that draws `frag` over the whole canvas, or undefined when
+ * WebGL is not available.
+ *
+ * @example
+ *   let p = program(canvas, "void main() { gl_FragColor = vec4(1.0); }");
  */
-export function program(canvas: HTMLCanvasElement, frag: string): Program | undefined {
-	let gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });
-	if (!gl) return;
-	let compile = (type: number, src: string) => {
-		let shader = gl.createShader(type);
-		if (!shader) throw new Error('Cannot create a shader');
-		gl.shaderSource(shader, src);
-		gl.compileShader(shader);
-		if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? 'Cannot compile a shader');
-		return shader;
-	};
-	let prog = gl.createProgram();
-	gl.attachShader(prog, compile(gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }'));
-	gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, LIB + frag));
-	gl.linkProgram(prog);
-	if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) ?? 'Cannot link a program');
-	gl.useProgram(prog);
-	gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-	let at = gl.getAttribLocation(prog, 'p');
-	gl.enableVertexAttribArray(at);
-	gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-	let cache = new Map<string, WebGLUniformLocation | null>();
-	return {
-		gl,
-		uniform(name) {
-			if (!cache.has(name)) cache.set(name, gl.getUniformLocation(prog, name));
-			return cache.get(name) ?? null;
-		},
-		dispose() {
-			gl.getExtension('WEBGL_lose_context')?.loseContext();
-		},
-	};
+export function program(
+  canvas: HTMLCanvasElement,
+  frag: string,
+): Program | undefined {
+  let gl = canvas.getContext("webgl", {
+    premultipliedAlpha: true,
+    antialias: false,
+    alpha: true,
+  });
+  if (!gl) return;
+  let compile = (type: number, src: string) => {
+    let shader = gl.createShader(type);
+    if (!shader) throw new Error("Cannot create a shader");
+    gl.shaderSource(shader, src);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+      throw new Error(gl.getShaderInfoLog(shader) ?? "Cannot compile a shader");
+    return shader;
+  };
+  let prog = gl.createProgram();
+  gl.attachShader(
+    prog,
+    compile(
+      gl.VERTEX_SHADER,
+      "attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }",
+    ),
+  );
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, LIB + frag));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
+    throw new Error(gl.getProgramInfoLog(prog) ?? "Cannot link a program");
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array([-1, -1, 3, -1, -1, 3]),
+    gl.STATIC_DRAW,
+  );
+  let at = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(at);
+  gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  let cache = new Map<string, WebGLUniformLocation | null>();
+  return {
+    gl,
+    uniform(name) {
+      if (!cache.has(name)) cache.set(name, gl.getUniformLocation(prog, name));
+      return cache.get(name) ?? null;
+    },
+    dispose() {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    },
+  };
 }
 
 let probe: CanvasRenderingContext2D | null | undefined;
 
 /**
- * The sRGB color of a CSS custom property (or any CSS color), as three channels from 0 to 1.
- * @example rgb(document.body, '--spot-2') //=> [0.66, 0.31, 0.58]
+ * The sRGB color of a CSS custom property (or any CSS color), as three channels
+ * from 0 to 1.
+ *
+ * @example
+ *   rgb(document.body, "--spot-2"); //=> [0.66, 0.31, 0.58]
  */
 export function rgb(el: Element, name: string): [number, number, number] {
-	let value = name.startsWith('--') ? getComputedStyle(el).getPropertyValue(name).trim() : name;
-	probe ??= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
-	if (!probe) return [0, 0, 0];
-	probe.clearRect(0, 0, 1, 1);
-	probe.fillStyle = '#000';
-	probe.fillStyle = value || '#000';
-	probe.fillRect(0, 0, 1, 1);
-	let [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
-	return [r / 255, g / 255, b / 255];
+  let value = name.startsWith("--")
+    ? getComputedStyle(el).getPropertyValue(name).trim()
+    : name;
+  probe ??= Object.assign(document.createElement("canvas"), {
+    width: 1,
+    height: 1,
+  }).getContext("2d", { willReadFrequently: true });
+  if (!probe) return [0, 0, 0];
+  probe.clearRect(0, 0, 1, 1);
+  probe.fillStyle = "#000";
+  probe.fillStyle = value || "#000";
+  probe.fillRect(0, 0, 1, 1);
+  let [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+  return [r / 255, g / 255, b / 255];
 }
 
 /**
  * Whether the visitor asked for less motion.
- * @example if (reduced()) return;
+ *
+ * @example
+ *   if (reduced()) return;
  */
 export function reduced(): boolean {
-	return matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /**
- * Size `canvas` to `width` × `height` CSS pixels at `dpr`, in whole device pixels.
- * @example let { W, H } = fit(canvas, 640, 360, 2);
+ * Size `canvas` to `width` × `height` CSS pixels at `dpr`, in whole device
+ * pixels.
+ *
+ * @example
+ *   let { W, H } = fit(canvas, 640, 360, 2);
  */
-export function fit(canvas: HTMLCanvasElement, width: number, height: number, dpr: number): { W: number; H: number } {
-	let W = Math.round(width * dpr), H = Math.round(height * dpr);
-	if (canvas.width !== W || canvas.height !== H) {
-		canvas.width = W;
-		canvas.height = H;
-		canvas.style.width = width + 'px';
-		canvas.style.height = height + 'px';
-	}
-	return { W, H };
+export function fit(
+  canvas: HTMLCanvasElement,
+  width: number,
+  height: number,
+  dpr: number,
+): { W: number; H: number } {
+  let W = Math.round(width * dpr),
+    H = Math.round(height * dpr);
+  if (canvas.width !== W || canvas.height !== H) {
+    canvas.width = W;
+    canvas.height = H;
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+  }
+  return { W, H };
 }

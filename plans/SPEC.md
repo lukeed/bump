@@ -70,17 +70,17 @@ Every positional after the first is a target. See §9.3 for target rules.
 
 ### 4.3 Options
 
-| Option | Alias | Value | Meaning |
-|---|---|---|---|
-| `--all` | `-A` | — | Release every unit, changed or not. |
-| `--preid` | | `<id>` | The preid for a new prerelease line (§10.3). |
-| `--adopt` | | — | Release units that have no anchor, as changed (§8.3). |
-| `--dryrun` | `-D` | — | Do every check and computation, print the result, write nothing. |
-| `--json` | | — | Print the result as JSON on stdout (§13.2). |
-| `--quiet` | `-q` | — | Print only the new tags, one per line, and warnings and failures (§13.1). |
-| `--cwd` | `-C` | `<dir>` | The directory to start from. Default `.`. |
-| `--version` | `-v` | — | Print `bump, v<version>` and exit 0. |
-| `--help` | `-h` | — | Print the help text (§4.5) and exit 0. |
+| Option      | Alias | Value   | Meaning                                                                   |
+| ----------- | ----- | ------- | ------------------------------------------------------------------------- |
+| `--all`     | `-A`  | —       | Release every unit, changed or not.                                       |
+| `--preid`   |       | `<id>`  | The preid for a new prerelease line (§10.3).                              |
+| `--adopt`   |       | —       | Release units that have no anchor, as changed (§8.3).                     |
+| `--dryrun`  | `-D`  | —       | Do every check and computation, print the result, write nothing.          |
+| `--json`    |       | —       | Print the result as JSON on stdout (§13.2).                               |
+| `--quiet`   | `-q`  | —       | Print only the new tags, one per line, and warnings and failures (§13.1). |
+| `--cwd`     | `-C`  | `<dir>` | The directory to start from. Default `.`.                                 |
+| `--version` | `-v`  | —       | Print `bump, v<version>` and exit 0.                                      |
+| `--help`    | `-h`  | —       | Print the help text (§4.5) and exit 0.                                    |
 
 Parsing rules:
 
@@ -157,23 +157,23 @@ The file is optional. Without it, all defaults apply. Both names are parsed as J
   "independent": true,
   "packages": ["packages/*", "crates/*", "!packages/internal-*"],
   "groups": {
-    "web": ["@acme/ui", "@acme/app"]
+    "web": ["@acme/ui", "@acme/app"],
   },
   "preid": "next",
   "tag": "{name}@{version}",
-  "message": "release: {tags}"
+  "message": "release: {tags}",
 }
 ```
 
-| Key | Type | Default | Rule |
-|---|---|---|---|
-| `$schema` | string | — | Ignored. Lets editors validate the file against `schema.json` (§13.4). |
-| `independent` | boolean | `false` | Selects the mode. |
-| `packages` | string, or non-empty string[] | workspace discovery (§6.2) | Directory globs (§6.1). A string is one pattern. |
-| `groups` | object of non-empty string[] | `{}` | Independent mode only (§7.2). |
-| `preid` | string | `"next"` | Must follow §10.4. |
-| `tag` | string | lockstep `"v{version}"`, independent `"{name}@{version}"` | §5.3. |
-| `message` | string | lockstep `"v{version}"`, independent `"release: {tags}"` | §5.3. |
+| Key           | Type                          | Default                                                   | Rule                                                                   |
+| ------------- | ----------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `$schema`     | string                        | —                                                         | Ignored. Lets editors validate the file against `schema.json` (§13.4). |
+| `independent` | boolean                       | `false`                                                   | Selects the mode.                                                      |
+| `packages`    | string, or non-empty string[] | workspace discovery (§6.2)                                | Directory globs (§6.1). A string is one pattern.                       |
+| `groups`      | object of non-empty string[]  | `{}`                                                      | Independent mode only (§7.2).                                          |
+| `preid`       | string                        | `"next"`                                                  | Must follow §10.4.                                                     |
+| `tag`         | string                        | lockstep `"v{version}"`, independent `"{name}@{version}"` | §5.3.                                                                  |
+| `message`     | string                        | lockstep `"v{version}"`, independent `"release: {tags}"`  | §5.3.                                                                  |
 
 Validation, each an error that names the key:
 
@@ -334,27 +334,27 @@ For each unit in scope (§8.4), with manifest version `M`:
 
 Apply the first rule that matches:
 
-| # | Condition | Result |
-|---|---|---|
-| 1 | A reachable tag has a version greater than `M`. | Error: `"<tag>" is released, but the manifest says <M>`. |
-| 2 | The tag for `M` is reachable. | **Normal.** That tag is the anchor. |
-| 3 | The tag for `M` exists, but is not reachable. | Error: `The "<tag>" release commit is not in the history of HEAD; merge it first`. |
-| 4 | `M` is `0.0.0`. | **First release.** Reason `first`. All members count as changed. |
-| 5 | Else. | **No anchor.** Error (§8.3), or with `--adopt`, reason `adopted`, and all members count as changed. |
+| #   | Condition                                       | Result                                                                                              |
+| --- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 1   | A reachable tag has a version greater than `M`. | Error: `"<tag>" is released, but the manifest says <M>`.                                            |
+| 2   | The tag for `M` is reachable.                   | **Normal.** That tag is the anchor.                                                                 |
+| 3   | The tag for `M` exists, but is not reachable.   | Error: `The "<tag>" release commit is not in the history of HEAD; merge it first`.                  |
+| 4   | `M` is `0.0.0`.                                 | **First release.** Reason `first`. All members count as changed.                                    |
+| 5   | Else.                                           | **No anchor.** Error (§8.3), or with `--adopt`, reason `adopted`, and all members count as changed. |
 
 Rules 1 and 3 have no override. Tags that are higher than `M` but not reachable are ignored: they belong to other branches.
 
 Example for unit `app`:
 
-| `app` manifest | Tags for `app` | Rule |
-|---|---|---|
-| `0.0.0` | none | 4 |
-| `3.4.0` | `app@3.4.0`, reachable | 2 |
-| `3.4.0` | none, or only `app@3.3.0` | 5 |
-| `3.4.0` | `app@3.4.0`, only on another branch | 3 |
-| `3.4.0` | `app@3.4.0` and `app@3.5.0`, both reachable | 1 |
-| `3.4.0` | only `app@3.5.0`, reachable | 1 |
-| `0.0.0` | `app@1.0.0`, reachable | 1 |
+| `app` manifest | Tags for `app`                              | Rule |
+| -------------- | ------------------------------------------- | ---- |
+| `0.0.0`        | none                                        | 4    |
+| `3.4.0`        | `app@3.4.0`, reachable                      | 2    |
+| `3.4.0`        | none, or only `app@3.3.0`                   | 5    |
+| `3.4.0`        | `app@3.4.0`, only on another branch         | 3    |
+| `3.4.0`        | `app@3.4.0` and `app@3.5.0`, both reachable | 1    |
+| `3.4.0`        | only `app@3.5.0`, reachable                 | 1    |
+| `0.0.0`        | `app@1.0.0`, reachable                      | 1    |
 
 `--adopt` has no effect on units that have an anchor. When no unit needs it, it does nothing.
 
@@ -471,30 +471,30 @@ This order is used for the log, `{tags}`, tag creation, and `--json`.
 
 From `1.2.3`:
 
-| Type | Result |
-|---|---|
-| `major` | `2.0.0` |
-| `minor` | `1.3.0` |
-| `patch` | `1.2.4` |
-| `premajor` | `2.0.0-<preid>.0` |
-| `preminor` | `1.3.0-<preid>.0` |
-| `prepatch` | `1.2.4-<preid>.0` |
+| Type         | Result                                     |
+| ------------ | ------------------------------------------ |
+| `major`      | `2.0.0`                                    |
+| `minor`      | `1.3.0`                                    |
+| `patch`      | `1.2.4`                                    |
+| `premajor`   | `2.0.0-<preid>.0`                          |
+| `preminor`   | `1.3.0-<preid>.0`                          |
+| `prepatch`   | `1.2.4-<preid>.0`                          |
 | `prerelease` | `1.2.4-<preid>.0` (the same as `prepatch`) |
 
 ### 10.2 From a prerelease
 
 From `1.3.0-next.2`:
 
-| Type | Result | Rule |
-|---|---|---|
-| `patch` | `1.3.0` | Graduate: remove the prerelease. |
-| `minor` | `1.3.0` | Graduate if the patch is `0`. From `1.3.1-next.0`, it gives `1.4.0`. |
-| `major` | `2.0.0` | Graduate if minor and patch are `0`. From `2.0.0-next.3`, it gives `2.0.0`. |
-| `premajor` | `2.0.0-<preid>.0` | Always start a new line. |
-| `preminor` | `1.4.0-<preid>.0` | Always start a new line. |
-| `prepatch` | `1.3.1-<preid>.0` | Always start a new line. |
-| `prerelease` | `1.3.0-next.3` | Continue the line. |
-| `prerelease --preid rc` | `1.3.0-rc.0` | A different preid starts a new line on the same version. |
+| Type                    | Result            | Rule                                                                        |
+| ----------------------- | ----------------- | --------------------------------------------------------------------------- |
+| `patch`                 | `1.3.0`           | Graduate: remove the prerelease.                                            |
+| `minor`                 | `1.3.0`           | Graduate if the patch is `0`. From `1.3.1-next.0`, it gives `1.4.0`.        |
+| `major`                 | `2.0.0`           | Graduate if minor and patch are `0`. From `2.0.0-next.3`, it gives `2.0.0`. |
+| `premajor`              | `2.0.0-<preid>.0` | Always start a new line.                                                    |
+| `preminor`              | `1.4.0-<preid>.0` | Always start a new line.                                                    |
+| `prepatch`              | `1.3.1-<preid>.0` | Always start a new line.                                                    |
+| `prerelease`            | `1.3.0-next.3`    | Continue the line.                                                          |
+| `prerelease --preid rc` | `1.3.0-rc.0`      | A different preid starts a new line on the same version.                    |
 
 For the prerelease forms that §10.4 accepts, these rules match node-semver `inc()`.
 
@@ -520,11 +520,11 @@ First compute the new versions of all seeds. Then compute the dependents as a fi
 1. Each dependent is **pre-triggered** if a unit it depends on directly has a new version that is a prerelease. A dependent's new version is a prerelease when its current version is a prerelease, or when it is pre-triggered. Start with no dependent pre-triggered, and repeat until nothing changes. The result does not depend on the order, because the flag only goes from false to true.
 2. Then apply:
 
-| Dependent's current version | Pre-triggered | Applied type | Preid |
-|---|---|---|---|
-| stable | no | `patch` | — |
-| stable | yes | `prepatch` | see below |
-| prerelease | either | `prerelease` | its own current preid; `--preid` does not apply to dependents |
+| Dependent's current version | Pre-triggered | Applied type | Preid                                                         |
+| --------------------------- | ------------- | ------------ | ------------------------------------------------------------- |
+| stable                      | no            | `patch`      | —                                                             |
+| stable                      | yes           | `prepatch`   | see below                                                     |
+| prerelease                  | either        | `prerelease` | its own current preid; `--preid` does not apply to dependents |
 
 The preid of a stable, pre-triggered dependent: collect the preids of the new versions of every seed and every already-prerelease dependent that it depends on, directly or through other selected units. Skip each preid that does not follow §10.4. If there is exactly one preid, use it. Else use the command preid (§10.3).
 
@@ -559,22 +559,22 @@ For every package (released or not, versioned or not) and every internal depende
 
 ### 11.2 npm
 
-| Field | Kind |
-|---|---|
-| `dependencies` | runtime |
-| `peerDependencies` | runtime |
+| Field                  | Kind    |
+| ---------------------- | ------- |
+| `dependencies`         | runtime |
+| `peerDependencies`     | runtime |
 | `optionalDependencies` | runtime |
-| `devDependencies` | dev |
+| `devDependencies`      | dev     |
 
 The dependency name is the object key.
 
 ### 11.3 Cargo
 
-| Table | Kind |
-|---|---|
-| `dependencies`, `build-dependencies` | runtime |
+| Table                                                          | Kind    |
+| -------------------------------------------------------------- | ------- |
+| `dependencies`, `build-dependencies`                           | runtime |
 | `target.<cfg>.dependencies`, `target.<cfg>.build-dependencies` | runtime |
-| `dev-dependencies`, `target.<cfg>.dev-dependencies` | dev |
+| `dev-dependencies`, `target.<cfg>.dev-dependencies`            | dev     |
 
 Forms of an entry:
 
@@ -596,15 +596,15 @@ If it does not match, keep the range as it is. This covers `workspace:*`, `works
 
 If it matches, the new range is the same prefix (`^`, `~`, `=`, or none) and the new version, with the same precision. The new range has no surrounding whitespace and no `v`.
 
-| Old range | New version | New range |
-|---|---|---|
-| `^1.2.0` | `2.0.0` | `^2.0.0` |
-| `~1.2.3` | `1.3.0` | `~1.3.0` |
-| `1.2` | `2.0.0` | `2.0` |
-| `^1.2` | `1.3.0` | `^1.3` |
-| `1` | `2.0.0` | `2` |
-| `1.2` | `1.3.0-next.0` | `1.3.0-next.0` (a prerelease always uses all three numbers) |
-| `v1.2.0` | `1.3.0` | `1.3.0` |
+| Old range | New version    | New range                                                   |
+| --------- | -------------- | ----------------------------------------------------------- |
+| `^1.2.0`  | `2.0.0`        | `^2.0.0`                                                    |
+| `~1.2.3`  | `1.3.0`        | `~1.3.0`                                                    |
+| `1.2`     | `2.0.0`        | `2.0`                                                       |
+| `^1.2`    | `1.3.0`        | `^1.3`                                                      |
+| `1`       | `2.0.0`        | `2`                                                         |
+| `1.2`     | `1.3.0-next.0` | `1.3.0-next.0` (a prerelease always uses all three numbers) |
+| `v1.2.0`  | `1.3.0`        | `1.3.0`                                                     |
 
 ## 12. File edits
 
@@ -661,12 +661,12 @@ npm lockfiles can record workspace versions and internal ranges. A stale lockfil
 
 When at least one npm package is released or gets a range edit, check the root (§5.1) for each lockfile that git tracks:
 
-| Lockfile | Command, run in the root |
-|---|---|
-| `package-lock.json` | `npm install --package-lock-only --ignore-scripts` |
-| `bun.lock` or `bun.lockb` | `bun install --lockfile-only --ignore-scripts` |
-| `pnpm-lock.yaml` | `pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile` |
-| `yarn.lock`, Yarn 2 or later | `yarn install --mode=update-lockfile --no-immutable` |
+| Lockfile                     | Command, run in the root                                             |
+| ---------------------------- | -------------------------------------------------------------------- |
+| `package-lock.json`          | `npm install --package-lock-only --ignore-scripts`                   |
+| `bun.lock` or `bun.lockb`    | `bun install --lockfile-only --ignore-scripts`                       |
+| `pnpm-lock.yaml`             | `pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile` |
+| `yarn.lock`, Yarn 2 or later | `yarn install --mode=update-lockfile --no-immutable`                 |
 
 - A lockfile that git does not track is not updated.
 - Yarn 1 has no lockfile-only mode. For a `yarn.lock` with Yarn 1 (`yarn --version` starts with `1.`), print a warning that the lockfile is not updated.
@@ -720,10 +720,30 @@ With `--quiet`, the CLI prints only `warn` lines and failures, and after a relea
       "to": "1.3.0",
       "reason": "changed",
       "packages": [
-        { "name": "@acme/fast-darwin-arm64", "ecosystem": "npm", "dir": "npm/darwin-arm64", "publish": true },
-        { "name": "@acme/fast-linux-x64-gnu", "ecosystem": "npm", "dir": "npm/linux-x64-gnu", "publish": true },
-        { "name": "@acme/fast", "ecosystem": "npm", "dir": ".", "publish": true },
-        { "name": "acme-fast", "ecosystem": "cargo", "dir": ".", "publish": true }
+        {
+          "name": "@acme/fast-darwin-arm64",
+          "ecosystem": "npm",
+          "dir": "npm/darwin-arm64",
+          "publish": true
+        },
+        {
+          "name": "@acme/fast-linux-x64-gnu",
+          "ecosystem": "npm",
+          "dir": "npm/linux-x64-gnu",
+          "publish": true
+        },
+        {
+          "name": "@acme/fast",
+          "ecosystem": "npm",
+          "dir": ".",
+          "publish": true
+        },
+        {
+          "name": "acme-fast",
+          "ecosystem": "cargo",
+          "dir": ".",
+          "publish": true
+        }
       ]
     },
     {
@@ -734,30 +754,49 @@ With `--quiet`, the CLI prints only `warn` lines and failures, and after a relea
       "to": "0.4.2",
       "reason": "dependent",
       "packages": [
-        { "name": "@acme/cli", "ecosystem": "npm", "dir": "packages/cli", "publish": true }
+        {
+          "name": "@acme/cli",
+          "ecosystem": "npm",
+          "dir": "packages/cli",
+          "publish": true
+        }
       ]
     }
   ],
   "ranges": [
-    { "file": "packages/cli/package.json", "package": "@acme/cli", "dependency": "@acme/fast", "field": "dependencies", "from": "^1.2.0", "to": "^1.3.0" }
+    {
+      "file": "packages/cli/package.json",
+      "package": "@acme/cli",
+      "dependency": "@acme/fast",
+      "field": "dependencies",
+      "from": "^1.2.0",
+      "to": "^1.3.0"
+    }
   ],
-  "files": ["Cargo.lock", "Cargo.toml", "npm/darwin-arm64/package.json", "npm/linux-x64-gnu/package.json", "package.json", "packages/cli/package.json"]
+  "files": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "npm/darwin-arm64/package.json",
+    "npm/linux-x64-gnu/package.json",
+    "package.json",
+    "packages/cli/package.json"
+  ]
 }
 ```
 
-| Field | Rule |
-|---|---|
-| `dryrun` | `true` with `--dryrun`. |
-| `type` | The command's input: one of the seven types, or `"exact"` for an exact version. |
-| `commit` | The full SHA of the release commit. `null` with `--dryrun` or when nothing is released. |
-| `message` | The commit subject. `null` when nothing is released. With `--dryrun`, the subject that would be used. |
-| `units` | The selected units, in unit order (§9.6). Empty when nothing is released. |
-| `units[].name` | `null` in lockstep mode. |
-| `units[].type` | The type applied to this unit (§9.5, §10.5), or `"exact"`. |
-| `units[].reason` | A reason of §9.4. |
-| `units[].packages` | The members, in member order (§9.6). |
-| `ranges` | Every range edit, in the order of the log. `package` is `null` for `[workspace.dependencies]`. `field` is the npm field name, or the Cargo table path with a target in single quotes (`dependencies`, `target.'cfg(unix)'.dependencies`, `workspace.dependencies`). |
-| `files` | Every written file (with `--dryrun`, every file that would be written), sorted in byte order. |
+| Field              | Rule                                                                                                                                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dryrun`           | `true` with `--dryrun`.                                                                                                                                                                                                                                             |
+| `type`             | The command's input: one of the seven types, or `"exact"` for an exact version.                                                                                                                                                                                     |
+| `commit`           | The full SHA of the release commit. `null` with `--dryrun` or when nothing is released.                                                                                                                                                                             |
+| `message`          | The commit subject. `null` when nothing is released. With `--dryrun`, the subject that would be used.                                                                                                                                                               |
+| `units`            | The selected units, in unit order (§9.6). Empty when nothing is released.                                                                                                                                                                                           |
+| `units[].name`     | `null` in lockstep mode.                                                                                                                                                                                                                                            |
+| `units[].type`     | The type applied to this unit (§9.5, §10.5), or `"exact"`.                                                                                                                                                                                                          |
+| `units[].reason`   | A reason of §9.4.                                                                                                                                                                                                                                                   |
+| `units[].packages` | The members, in member order (§9.6).                                                                                                                                                                                                                                |
+| `ranges`           | Every range edit, in the order of the log. `package` is `null` for `[workspace.dependencies]`. `field` is the npm field name, or the Cargo table path with a target in single quotes (`dependencies`, `target.'cfg(unix)'.dependencies`, `workspace.dependencies`). |
+| `files`            | Every written file (with `--dryrun`, every file that would be written), sorted in byte order.                                                                                                                                                                       |
 
 All paths are relative to the git top level and use `/`. There is no `prerelease` field: it follows from `to`.
 
@@ -766,7 +805,14 @@ With `--json`, an error is plain text on stderr and exit code 1, with nothing on
 ### 13.3 Library API
 
 ```ts
-export type Type = 'major' | 'minor' | 'patch' | 'premajor' | 'preminor' | 'prepatch' | 'prerelease';
+export type Type =
+  | "major"
+  | "minor"
+  | "patch"
+  | "premajor"
+  | "preminor"
+  | "prepatch"
+  | "prerelease";
 
 export type Config = {
   $schema?: string;
@@ -778,7 +824,7 @@ export type Config = {
   message?: string;
 };
 
-export type Options = Omit<Config, '$schema' | 'preid'> & {
+export type Options = Omit<Config, "$schema" | "preid"> & {
   cwd?: string;
   targets?: string[];
   all?: boolean;
@@ -786,13 +832,16 @@ export type Options = Omit<Config, '$schema' | 'preid'> & {
   adopt?: boolean;
   dryrun?: boolean;
   color?: boolean;
-  log?: (line: string, kind: 'plan' | 'done' | 'warn') => void;
+  log?: (line: string, kind: "plan" | "done" | "warn") => void;
 };
 
-export function version(input: Type | string, options?: Options): Promise<Result>;
+export function version(
+  input: Type | string,
+  options?: Options,
+): Promise<Result>;
 
 export class Interrupt extends Error {
-  signal: 'SIGINT' | 'SIGTERM';
+  signal: "SIGINT" | "SIGTERM";
 }
 ```
 
