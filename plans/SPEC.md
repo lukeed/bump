@@ -861,7 +861,7 @@ The build generates `schema.json` from the `Config` type in `index.d.ts`, with `
 
 ### 14.1 Preflight
 
-These checks run before anything is written. A dry run runs the same checks; only the dirty-tree check becomes a warning there.
+These checks run before anything is written. A dry run runs the same checks; only the dirty-tree check becomes a warning there. With `--dirty`, the check covers only the files that a release reads or writes.
 
 - Tracked files are clean: `git status --porcelain --untracked-files=no` is empty. If not, list the files.
 - No merge, rebase, cherry-pick, revert, or bisect is in progress. Check `MERGE_HEAD`, `CHERRY_PICK_HEAD`, `REVERT_HEAD`, `BISECT_LOG`, `rebase-merge`, and `rebase-apply` with `git rev-parse --git-path <name>`.

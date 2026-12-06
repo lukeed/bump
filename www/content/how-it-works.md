@@ -247,7 +247,7 @@ These checks run before bump writes a file:
 - Each new tag is a valid git ref name.
 - Each edit passes the parse check.
 
-A tracked file with changes stops a release. A dry run does the same checks, but a tracked file with changes gives only a warning. See [Dirty tree](/errors/#dirty-tree).
+A tracked file with changes stops a release. With `--dirty`, only a file that bump reads or writes stops it. A dry run does the same checks, but a tracked file with changes gives only a warning. See [Dirty tree](/errors/#dirty-tree).
 
 ## Commit and tags
 

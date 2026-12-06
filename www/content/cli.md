@@ -74,6 +74,7 @@ bump releases each target, changed or not, and each unit that depends on a targe
 | `--all`     | `-A`  |         | Release every unit, changed or not.                                                                                                            |
 | `--preid`   |       | `<id>`  | The preid of a new prerelease line. The default is the `preid` of the [config](/config/#preid), else `next`. See [Prereleases](/prereleases/). |
 | `--adopt`   |       |         | Release the units that have no tag for their manifest version, as changed. See [No tag found](/errors/#no-tag-found).                          |
+| `--dirty`   |       |         | Release with changes to other tracked files. They stay out of the release commit. See [Dirty tree](/errors/#dirty-tree).                       |
 | `--dryrun`  | `-D`  |         | Do every check, print the release, and write nothing.                                                                                          |
 | `--json`    |       |         | Print the result as JSON on stdout. See [JSON output](/json/).                                                                                 |
 | `--quiet`   | `-q`  |         | Print only the new tags, the warnings, and the failures. See [Quiet](#quiet).                                                                  |
@@ -232,6 +233,7 @@ $ bump --help
     -A, --all            Release every unit, changed or not
         --preid <id>     Preid for a new prerelease line  (default: "preid" of bump.json, else next)
         --adopt          Release units that have no tag, as changed
+        --dirty          Release with changes to other tracked files
     -D, --dryrun         Print the release, and write nothing
     -q, --quiet          Print only the new tags, and problems
         --json           Print the result as JSON on stdout

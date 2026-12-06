@@ -61,6 +61,7 @@ Type: `Options`
 | `all`         | `boolean`                  | `false` | Release every unit, changed or not. The same as `--all`.                                |
 | `preid`       | `string`                   |         | The preid of a new prerelease line. The same as `--preid`.                              |
 | `adopt`       | `boolean`                  | `false` | Release the units that have no tag, as changed. The same as `--adopt`.                  |
+| `dirty`       | `boolean`                  | `false` | Release with changes to other tracked files. The same as `--dirty`.                     |
 | `dryrun`      | `boolean`                  | `false` | Do every check, and write nothing. The same as `--dryrun`.                              |
 | `log`         | `function`                 |         | Gets each log line and its kind. See [Log](#log).                                       |
 | `color`       | `boolean`                  | `false` | Add ANSI colors to the log lines.                                                       |
