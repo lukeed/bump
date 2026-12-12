@@ -409,7 +409,7 @@ So an unrelated unit with no tag does not block `bump patch foo`.
 A unit is **changed** when a file that one of its members owns changed since the unit's anchor, by a commit that is not a release commit. Use `-z` on every git command that prints paths: without it, git quotes non-ASCII paths.
 
 1. **Changed files**: `git diff -z --name-only --no-renames <anchor> HEAD --`.
-2. **Owners**: for each file, find the deepest package directory (of any package, versioned or not) that holds the file. Every package in that directory owns the file. A file under no package directory is ignored. A root package (`.`) owns every file that no deeper package owns.
+2. **Owners**: for each file, find the deepest package directory (of any package, versioned or not) that holds the file. Every package in that directory owns the file. A file under no package directory is ignored. A root package (`.`) owns every file that no deeper package owns. The Cargo build inputs in the root directory of a virtual Cargo workspace (`Cargo.toml`, `Cargo.lock`, `rust-toolchain`, `rust-toolchain.toml`, `.cargo/config.toml`, `.cargo/config`) are also owned by the crates that inherit the version of that workspace. A workspace with a root crate has no such rule: the root crate owns the directory.
 3. **Release commits**: `git for-each-ref --format='%(refname:short)%00%(objectname)%00%(*objectname)' refs/tags`. Keep the tags that match the tag expression of any unit. The commit of a tag is `%(*objectname)` when it is not empty (an annotated tag, peeled), else `%(objectname)`.
 4. **Remove the changes that only release commits made**:
    - `git rev-list --no-merges <anchor>..HEAD` lists the commits. Split them into release commits and other commits.
