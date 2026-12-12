@@ -11,6 +11,16 @@ import type { Unit } from "./units";
 export type State =
   { kind: "normal"; anchor: string } | { kind: "first" } | { kind: "missing" };
 
+/** The build inputs of a virtual Cargo workspace, in its root folder. */
+const INPUTS = [
+  "Cargo.toml",
+  "Cargo.lock",
+  "rust-toolchain",
+  "rust-toolchain.toml",
+  join(".cargo", "config.toml"),
+  join(".cargo", "config"),
+];
+
 /**
  * Find the anchor tag of each unit in `scope`, by its manifest version and the
  * tags of the repository. Throws when a reachable tag is beyond the manifest,
@@ -67,9 +77,21 @@ export async function changed(
   let dirs = [...new Set(packages.map((pkg) => pkg.dir))].sort(
     (a, b) => b.length - a.length,
   );
+  let crates = new Set(
+    packages.flatMap((pkg) => (pkg.ecosystem === "cargo" ? [pkg.dir] : [])),
+  );
+  let inputs = new Map<string, Package[]>();
+  for (let pkg of packages) {
+    if (!pkg.inherits || crates.has(pkg.inherits)) continue;
+    for (let name of INPUTS) {
+      let file = join(pkg.inherits, name);
+      inputs.set(file, [...(inputs.get(file) ?? []), pkg]);
+    }
+  }
   let owners = (file: string) => {
     let dir = dirs.find((dir) => file === dir || file.startsWith(dir + sep));
-    return dir ? packages.filter((pkg) => pkg.dir === dir) : [];
+    let found = dir ? packages.filter((pkg) => pkg.dir === dir) : [];
+    return [...found, ...(inputs.get(file) ?? [])];
   };
 
   let releases = new Set<string>();

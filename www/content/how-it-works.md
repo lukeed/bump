@@ -140,7 +140,7 @@ A unit is **changed** when a file of one of its packages changed after the unit'
 
 ### Owners
 
-Each changed file belongs to the deepest package folder that holds it. Every package in that folder owns the file. A file in no package folder belongs to no unit: in the example repository, a change to the root `README.md` releases nothing. A package in the root folder owns every file that no deeper package owns.
+Each changed file belongs to the deepest package folder that holds it. Every package in that folder owns the file. A file in no package folder belongs to no unit: in the example repository, a change to the root `README.md` releases nothing. A package in the root folder owns every file that no deeper package owns. The build inputs of a virtual Cargo workspace, such as its `Cargo.lock`, belong to the crates that inherit its version. See [Changes in the workspace root](/cargo/#changes-in-the-workspace-root).
 
 ### Release commits
 

@@ -165,7 +165,16 @@ bump releases a crate with `publish = false` like any other crate. Use the field
 
 ## Changes in the workspace root
 
-A file belongs to the deepest package folder that holds it. A virtual root `Cargo.toml` is no package, so the root folder belongs to no crate. A change to `[workspace.package]` or `[workspace.dependencies]`, such as a new `edition`, releases nothing by itself. A root crate, as in rule 3 above, owns every file that no deeper crate owns. See [Owners](/how-it-works/#owners).
+A file belongs to the deepest package folder that holds it. A virtual root `Cargo.toml` is no package, so the root folder belongs to no crate. Cargo's build inputs are the exception. These files in the root folder belong to the crates that inherit the version of the workspace:
+
+- `Cargo.toml`
+- `Cargo.lock`
+- `rust-toolchain` and `rust-toolchain.toml`
+- `.cargo/config.toml` and `.cargo/config`
+
+Thus a new dependency in `Cargo.lock`, a new toolchain, or a change to `[workspace.dependencies]` releases the unit of those crates. When no crate inherits the version, these files belong to no crate. Other files in the root folder, such as `README.md` or `.github/`, release nothing.
+
+A root crate, as in rule 3 above, owns every file that no deeper crate owns. See [Owners](/how-it-works/#owners).
 
 ## Mixed npm and Cargo
 
