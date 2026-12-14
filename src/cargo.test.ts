@@ -440,3 +440,131 @@ describe("more cargo layouts", () => {
     expect(h.bump(r, "patch").code).toBe(0);
   });
 });
+
+describe("virtual workspace root", () => {
+  let virtual = (extra: Record<string, string> = {}) => {
+    let r = h.repo({
+      "bump.json": JSON.stringify({
+        independent: true,
+        packages: ["svc/crates/*"],
+        groups: { kit: ["a"] },
+      }),
+      "svc/Cargo.toml":
+        '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "1.0.0"\n',
+      "svc/Cargo.lock": lock(["a", "1.0.0"], ["b", "1.0.0"], ["c", "2.0.0"]),
+      "svc/crates/a/Cargo.toml": h.crate("a", "{ workspace = true }"),
+      "svc/crates/b/Cargo.toml": h.crate("b", "{ workspace = true }"),
+      "svc/crates/c/Cargo.toml": h.crate("c", "2.0.0"),
+      ...extra,
+    });
+    h.tag(r, "kit@1.0.0");
+    h.tag(r, "c@2.0.0");
+    return r;
+  };
+
+  test.each([
+    [
+      "Cargo.lock",
+      lock(["a", "1.0.0"], ["b", "1.0.0"], ["c", "2.0.0"], ["serde", "1.0.0"]),
+    ],
+    [
+      "Cargo.toml",
+      '[workspace]\nmembers = ["crates/*"]\nresolver = "3"\n\n[workspace.package]\nversion = "1.0.0"\n',
+    ],
+    ["rust-toolchain", "1.90\n"],
+    ["rust-toolchain.toml", '[toolchain]\nchannel = "1.90"\n'],
+    [".cargo/config.toml", '[build]\nrustflags = ["-Dwarnings"]\n'],
+    [".cargo/config", '[build]\nrustflags = ["-Dwarnings"]\n'],
+  ])(
+    "a change to %s releases the crates that inherit the version",
+    (file, text) => {
+      let r = virtual();
+      h.commit(r, { [`svc/${file}`]: text });
+      let run = h.bump(r, "patch");
+      expect(run.code).toBe(0);
+      expect(run.stdout).toStartWith(
+        "BUMP kit 1.0.0 → 1.0.1  (changed)\n     a, b\nDONE ",
+      );
+    },
+  );
+
+  test("other files in the root release nothing", () => {
+    let r = virtual();
+    h.commit(r, { "svc/README.md": "# svc\n", "svc/scripts/run.sh": "" });
+    expect(h.bump(r, "patch").stdout).toBe("DONE Nothing to release\n");
+  });
+
+  test("at the top of the repository, other files release nothing", () => {
+    let r = h.repo({
+      "bump.json": JSON.stringify({
+        independent: true,
+        groups: { kit: ["a"] },
+      }),
+      "Cargo.toml":
+        '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "1.0.0"\n',
+      "Cargo.lock": lock(["a", "1.0.0"], ["b", "1.0.0"]),
+      "crates/a/Cargo.toml": h.crate("a", "{ workspace = true }"),
+      "crates/b/Cargo.toml": h.crate("b", "{ workspace = true }"),
+    });
+    h.tag(r, "kit@1.0.0");
+    h.commit(r, { ".github/workflows/ci.yml": "on: push\n", "README.md": "" });
+    expect(h.bump(r, "patch").stdout).toBe("DONE Nothing to release\n");
+
+    h.commit(r, {
+      "Cargo.lock": lock(["a", "1.0.0"], ["b", "1.0.0"], ["serde", "1.0.0"]),
+    });
+    expect(h.bump(r, "patch").stdout).toStartWith(
+      "BUMP kit 1.0.0 → 1.0.1  (changed)\n     a, b\nDONE ",
+    );
+  });
+
+  test("a crate folder still owns its own files", () => {
+    let r = virtual();
+    h.commit(r, {
+      "svc/crates/c/rust-toolchain.toml": '[toolchain]\nchannel = "1.90"\n',
+    });
+    let run = h.bump(r, "patch");
+    expect(run.code).toBe(0);
+    expect(run.stdout).toStartWith("BUMP c 2.0.0 → 2.0.1  (changed)\nDONE ");
+  });
+
+  test("without an inherited version, the root has no owner", () => {
+    let r = h.repo({
+      "bump.json": JSON.stringify({ independent: true }),
+      "Cargo.toml": '[workspace]\nmembers = ["crates/*"]\n',
+      "Cargo.lock": lock(["a", "1.0.0"], ["b", "2.0.0"]),
+      "crates/a/Cargo.toml": h.crate("a", "1.0.0"),
+      "crates/b/Cargo.toml": h.crate("b", "2.0.0"),
+    });
+    h.tag(r, "a@1.0.0");
+    h.tag(r, "b@2.0.0");
+    h.commit(r, {
+      "Cargo.lock": lock(["a", "1.0.0"], ["b", "2.0.0"], ["serde", "1.0.0"]),
+    });
+    expect(h.bump(r, "patch").stdout).toBe("DONE Nothing to release\n");
+  });
+
+  test("in lockstep mode, a change to Cargo.lock releases the unit", () => {
+    let r = h.repo({
+      "Cargo.toml":
+        '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "1.0.0"\n',
+      "Cargo.lock": lock(["a", "1.0.0"]),
+      "crates/a/Cargo.toml": h.crate("a", "{ workspace = true }"),
+    });
+    h.tag(r, "v1.0.0");
+    h.commit(r, { "Cargo.lock": lock(["a", "1.0.0"], ["serde", "1.0.0"]) });
+    expect(h.bump(r, "patch").stdout).toStartWith(
+      "BUMP 1.0.0 → 1.0.1  (changed)\nDONE ",
+    );
+  });
+
+  test("the edits of a release commit to the root release nothing", () => {
+    let r = virtual();
+    h.commit(r, { "svc/crates/a/src/lib.rs": "" });
+    expect(h.bump(r, "minor").code).toBe(0);
+    expect(h.read(r, "svc/Cargo.lock")).toContain(
+      'name = "a"\nversion = "1.1.0"',
+    );
+    expect(h.bump(r, "patch").stdout).toBe("DONE Nothing to release\n");
+  });
+});
